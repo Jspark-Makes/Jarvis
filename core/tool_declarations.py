@@ -43,7 +43,7 @@ TOOL_DECLARATIONS = [
         "description": (
             "Opens an APPLICATION installed on the computer (Chrome, Spotify, "
             "WhatsApp, a game, a program). Use only when the user wants to launch "
-            "real software. Do NOT use this for JARVIS's own on-screen panels "
+            "real software. Do NOT use this for Neo's own on-screen panels "
             "(tasks, memory, globe, weather, system status, games library, etc.) "
             "— those come from the open_panel tool. Always call this tool — never "
             "just say you opened it."
@@ -125,7 +125,7 @@ TOOL_DECLARATIONS = [
     {
         "name": "agent_task",
         "description": (
-            "Plan and carry out a complex user-requested task using available JARVIS tools. "
+            "Plan and carry out a complex user-requested task using available Neo tools. "
             "Long-running plans start automatically in the background and report an approximate "
             "completion estimate; simple tasks still use their direct tool. "
             "Use only when the goal needs multiple distinct tool calls; for a simple action, "
@@ -149,7 +149,7 @@ TOOL_DECLARATIONS = [
                         "properties": {
                             "tool": {
                                 "type": "STRING",
-                                "description": "Name of an available JARVIS tool"
+                                "description": "Name of an available Neo tool"
                             },
                             "arguments": {
                                 "type": "STRING",
@@ -166,10 +166,10 @@ TOOL_DECLARATIONS = [
     {
         "name": "background_task",
         "description": (
-            "Runs a job in the BACKGROUND while JARVIS keeps talking. Long-running "
+            "Runs a job in the BACKGROUND while Neo keeps talking. Long-running "
             "operations are moved to the background automatically; use this tool "
             "when the user explicitly asks to start, list, or cancel background work. "
-            "Returns a task id and estimated duration; JARVIS is notified when it finishes. Actions: "
+            "Returns a task id and estimated duration; Neo is notified when it finishes. Actions: "
             "'run' (start a job: disk_scan | net_scan | weather), 'list' "
             "(status of all tasks), 'cancel' (stop one)."
         ),
@@ -246,18 +246,18 @@ TOOL_DECLARATIONS = [
     {
         "name": "open_panel",
         "description": (
-            "Opens a JARVIS HUD panel in the UI. Call this whenever the user asks to "
+            "Opens a Neo HUD panel in the UI. Call this whenever the user asks to "
             "open, show, or see any of the HUD panels: 'open system status', "
             "'show my tasks', 'open memory', 'open the mind journal', 'show calls', "
             "'open games', 'open the globe' or 'show earthquakes' (the 3D Earth "
             "panel), 'open calendar', 'open the plugin manager', 'open projects', "
             "'open settings', 'show activity', 'open reflection', 'open disk map', "
-            "'open network radar', 'open chat'. "
-            "IMPORTANT: these are JARVIS's OWN internal panels, NOT computer "
+            "'open network radar', 'open chat', or 'open hand gestures'. "
+            "IMPORTANT: these are Neo's OWN internal panels, NOT computer "
             "applications — use this tool, never open_app, when the user asks for "
             "one of them. Never just describe a panel; call this tool so it "
             "actually appears on screen. If the user asks to open the floating "
-            "companion, floating console, or mini JARVIS window, call this tool "
+            "companion, floating console, or mini Neo window, call this tool "
             "with view='floating'."
         ),
         "parameters": {
@@ -269,7 +269,7 @@ TOOL_DECLARATIONS = [
                         "Panel name: chat | tasks | memory | mind | calls | games | "
                         "quakes | weather | integrations | social | projects | calendar | "
                         "character | monitor | system | reflection | activity | diskmap | "
-                        "netradar | floating"
+                    "netradar | gestures | floating"
                     )
                 }
             },
@@ -280,7 +280,7 @@ TOOL_DECLARATIONS = [
         "name": "weather_report",
         "description": (
             "Gives a live weather report. Fetches real forecast data and displays it "
-            "on the JARVIS weather panel (current conditions + a 3-day outlook), "
+            "on the Neo weather panel (current conditions + a 3-day outlook), "
             "then speaks a summary. Use for ANY weather question — never just open "
             "a web search."
         ),
@@ -350,7 +350,7 @@ TOOL_DECLARATIONS = [
             "Delegates a coding task to OpenCode, which can edit files and execute "
             "commands in the selected working directory. Use this tool ONLY when "
             "the user explicitly asks to use OpenCode or names OpenCode. For all "
-            "other coding requests, use JARVIS's normal coding tools instead. "
+            "other coding requests, use Neo's normal coding tools instead. "
             "This action always requires the user's confirmation before it runs."
         ),
         "parameters": {
@@ -362,7 +362,7 @@ TOOL_DECLARATIONS = [
                 },
                 "dir": {
                     "type": "STRING",
-                    "description": "Optional working directory; defaults to the JARVIS project."
+                    "description": "Optional working directory; defaults to the Neo project."
                 },
             },
             "required": ["prompt"]
@@ -670,7 +670,7 @@ TOOL_DECLARATIONS = [
     {
         "name": "code_helper",
         "description": (
-            "JARVIS's normal tool for writing, editing, explaining, running, or "
+            "Neo's normal tool for writing, editing, explaining, running, or "
             "building code files. Use this for coding requests unless the user "
             "explicitly asks to use OpenCode."
         ),
@@ -694,7 +694,7 @@ TOOL_DECLARATIONS = [
     {
         "name": "dev_agent",
         "description": (
-            "JARVIS's normal tool for building complete multi-file projects from "
+            "Neo's normal tool for building complete multi-file projects from "
             "scratch: plans, writes files, installs deps, opens VSCode, runs and "
             "fixes errors. Use unless the user explicitly asks to use OpenCode."
         ),
@@ -819,7 +819,7 @@ TOOL_DECLARATIONS = [
         "name": "manage_monitor",
         "description": (
             "Add, remove, or list background monitoring topics. "
-            "JARVIS checks these topics once a day and alerts the user when there is a new development. "
+            "Neo checks these topics once a day and alerts the user when there is a new development. "
             "Use 'add' when the user says 'monitor X', 'track X', 'follow X'. "
             "Use 'remove' when the user says 'stop monitoring X'. "
             "Use 'list' when the user asks what is being monitored. "
@@ -891,7 +891,7 @@ TOOL_DECLARATIONS = [
             "Create a new image from a text prompt, or edit/reimagine a reference photo "
             "using the prompt. Use the user's attached image as reference_image when they "
             "say 'use this photo', 'based on this image', or similar. Output is saved in "
-            "Pictures/JARVIS Generated and previewed in the HUD. Supported references: "
+            "Pictures/Neo Generated and previewed in the HUD. Supported references: "
             "JPEG, PNG, WebP, up to 20 MB. Only use an image the user supplied or has "
             "permission to use."
         ),
@@ -1221,20 +1221,19 @@ TOOL_DECLARATIONS = [
         "description": (
             "Controls the wake-word privacy gate: when on, no microphone audio "
             "leaves the machine until the user says the wake phrase. Use for "
-            "'turn on the wake word', 'only listen after I say Jarvis', 'privacy "
-            "mode', 'stop using the wake word'. This is a privacy setting, not a "
-            "routine action."
+            "'turn on the wake word', 'only listen after I say Neo', or 'privacy "
+            "mode'. The phrase is fixed to Neo and cannot be disabled by voice."
         ),
         "parameters": {
             "type": "OBJECT",
             "properties": {
                 "action": {
                     "type": "STRING",
-                    "description": "enable | disable | status",
+                    "description": "enable | status; disable keeps the required Neo wake phrase",
                 },
                 "phrase": {
                     "type": "STRING",
-                    "description": "Optional wake phrase (default 'jarvis').",
+                    "description": "Fixed wake phrase: Neo.",
                 },
             },
             "required": [],
@@ -1242,26 +1241,26 @@ TOOL_DECLARATIONS = [
     },
     {
         "name": "player_fullscreen",
-        "description": "Toggle fullscreen for the currently open JARVIS video player.",
+        "description": "Toggle fullscreen for the currently open Neo video player.",
         "parameters": {"type": "OBJECT", "properties": {}},
     },
     {
         "name": "player_pause",
-        "description": "Toggle play or pause for the currently open JARVIS video player.",
+        "description": "Toggle play or pause for the currently open Neo video player.",
         "parameters": {"type": "OBJECT", "properties": {}},
     },
     {
         "name": "player_next_server",
-        "description": "Switch the currently open JARVIS video player to its next stream server.",
+        "description": "Switch the currently open Neo video player to its next stream server.",
         "parameters": {"type": "OBJECT", "properties": {}},
     },
     {
         "name": "selfcheck_scan",
         "description": (
-            "Scan JARVIS's own source code for problems: syntax errors, broken imports, "
+            "Scan Neo's own source code for problems: syntax errors, broken imports, "
             "oversized files and functions, stale TODO/FIXME markers, and dead (never-"
             "imported) modules. Read-only - changes nothing. Use when the user asks "
-            "JARVIS to check, inspect, or report on its own code or health."
+            "Neo to check, inspect, or report on its own code or health."
         ),
         "parameters": {"type": "OBJECT", "properties": {}},
     },
@@ -1272,7 +1271,7 @@ TOOL_DECLARATIONS = [
             "pre-validated Python syntax repairs. It never edits source by itself. "
             "Report unfixable findings for diagnosis; preview staged changes and "
             "get explicit user approval before calling selfcheck_apply. Use when "
-            "the user asks JARVIS to find and fix its own errors."
+            "the user asks Neo to find and fix its own errors."
         ),
         "parameters": {"type": "OBJECT", "properties": {}},
     },
@@ -1317,7 +1316,7 @@ TOOL_DECLARATIONS = [
     {
         "name": "selfcheck_apply",
         "description": (
-            "Apply a staged self-repair proposal to source. This rewrites JARVIS's own "
+            "Apply a staged self-repair proposal to source. This rewrites Neo's own "
             "code, so it requires explicit user confirmation; a snapshot is taken "
             "first and it can be undone."
         ),
@@ -1331,7 +1330,7 @@ TOOL_DECLARATIONS = [
         "name": "selfcheck_rollback",
         "description": (
             "Undo an applied self-repair by restoring a source snapshot. Use when the "
-            "user asks to undo or revert a code change JARVIS made to itself."
+            "user asks to undo or revert a code change Neo made to itself."
         ),
         "parameters": {
             "type": "OBJECT",
@@ -1549,7 +1548,7 @@ TOOL_DECLARATIONS += [
             "the active window and accessibility controls before and after each single action, "
             "stops repeated no-change actions, and shows its immediate plan and verification. "
             "It can use the existing folder-sandboxed shell for a single command. It asks on "
-            "the JARVIS approval banner before sending, purchasing, deleting, installing, "
+            "the Neo approval banner before sending, purchasing, deleting, installing, "
             "bypassing a warning, or other consequential actions, and never types credentials. "
             "Use this for requests such as 'use my computer to open Settings and find sound' "
             "or 'on my screen click the Downloads tab'. Do not use for file organization; "

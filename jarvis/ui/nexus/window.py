@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""JARVIS NEXUS — PySide6 shell + bridge.
+"""Neo NEXUS — PySide6 shell + bridge.
 
 Replaces the old PyQt6 HUD (`ui.py` + `web_ui/index.html`) as the main window.
 The interface itself lives in `index.html` (single file, dark glass aesthetic);
@@ -83,7 +83,7 @@ class TrayManager(QObject):
         self._icon.setIcon(self._draw_icon("#8495a8"))
         self._icon.activated.connect(self._activated)
         self._menu = QMenu()
-        self._menu.addSection("JARVIS")
+        self._menu.addSection("Neo")
         self.show_action = self._menu.addAction("Show Companion", self._show_companion)
         self.hide_action = self._menu.addAction("Hide Companion", self._hide_companion)
         self.open_action = self._menu.addAction("Open Assistant", self._open_assistant)
@@ -99,9 +99,9 @@ class TrayManager(QObject):
         self._menu.addAction("Settings", self._open_settings)
         self._menu.addAction("Restart Interface", self._restart_interface)
         self._menu.addSeparator()
-        self._menu.addAction("Exit JARVIS", self._exit)
+        self._menu.addAction("Exit Neo", self._exit)
         self._icon.setContextMenu(self._menu)
-        self._icon.setToolTip("JARVIS · Checking connection")
+        self._icon.setToolTip("Neo · Checking connection")
         if QSystemTrayIcon.isSystemTrayAvailable():
             self._icon.show()
         self._refresh_actions()
@@ -142,7 +142,7 @@ class TrayManager(QObject):
         else:
             color = "#8495a8"
         self._icon.setIcon(self._draw_icon(color))
-        self._icon.setToolTip(f"JARVIS · {self.status}")
+        self._icon.setToolTip(f"Neo · {self.status}")
         self.status_action.setText(f"AI Provider Status · {self.status}")
 
     def _refresh_actions(self) -> None:
@@ -199,7 +199,7 @@ class TrayManager(QObject):
         self._set_animations_paused(False)
 
     def _show_status(self) -> None:
-        QMessageBox.information(self.window, "JARVIS AI Provider",
+        QMessageBox.information(self.window, "Neo AI Provider",
                                 self.status, QMessageBox.StandardButton.Ok)
 
     def _open_settings(self) -> None:
@@ -392,7 +392,7 @@ class NexusWindow(QMainWindow):
         self._cam: Optional[CameraThread] = None
         self._push_events: list = []            # queued until the page is ready
 
-        self.setWindowTitle("JARVIS NEXUS")
+        self.setWindowTitle("Neo NEXUS")
         self._window_settings = QSettings("JarvisNexus", "workspace")
         screen = QApplication.primaryScreen()
         available = screen.availableGeometry() if screen else QRect(0, 0, 1280, 720)
@@ -617,7 +617,7 @@ class NexusWindow(QMainWindow):
         except Exception as exc:
             QMessageBox.warning(
                 self, "Cannot verify active tasks",
-                f"JARVIS could not check running tasks, so it will stay open.\n{exc}",
+                f"Neo could not check running tasks, so it will stay open.\n{exc}",
                 QMessageBox.StandardButton.Ok)
             return
         chat_busy = bool(self.api and self.api.chat.busy)
@@ -625,13 +625,13 @@ class NexusWindow(QMainWindow):
             detail = (f"{active} task(s) and an AI response are active."
                       if chat_busy else f"{active} task(s) are active.")
             answer = QMessageBox.question(
-                self, "Exit JARVIS?", detail + " Exit and stop them?",
+                self, "Exit Neo?", detail + " Exit and stop them?",
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No)
             if answer != QMessageBox.StandardButton.Yes:
                 return
         if self.on_exit is None:
-            self._push("log", {"text": "JARVIS is still starting. Try Exit again shortly."})
+            self._push("log", {"text": "Neo is still starting. Try Exit again shortly."})
             return
         try:
             self.on_exit()
@@ -862,7 +862,15 @@ class NexusUI:
         self._win.stateSig.emit(str(state))
 
     def write_log(self, text: str) -> None:
-        self._win.logSig.emit(str(text))
+        message = str(text)
+        self._win.logSig.emit(message)
+        if message.lstrip().startswith(("ERR:", "FATAL:")):
+            api = getattr(self._win, "api", None)
+            if api is not None:
+                api.submit("runtime.error", {"message": message}, lambda *_: None)
+
+    def speak_local(self, text: str) -> None:
+        self._win._push("voice.local.speak", {"text": str(text or "")[:1800]})
 
     def set_audio_level(self, level: float) -> None:
         self._win.audioSig.emit(float(level))

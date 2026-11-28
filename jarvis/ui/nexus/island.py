@@ -248,7 +248,7 @@ class IslandBridge(QObject):
 
     def __init__(self) -> None:
         super().__init__()
-        self._status = "JARVIS ONLINE"
+        self._status = "NEO ONLINE"
         self._state_word = "ONLINE"
         self._log_line = ""
         self._log_until = 0.0
@@ -297,8 +297,8 @@ class IslandBridge(QObject):
         if time.time() < self._log_until and self._log_line:
             self._set("_status", self._log_line, self.statusTextChanged)
         else:
-            self._set("_status", "JARVIS ONLINE" if self._state_word == "ONLINE"
-                      else "JARVIS " + self._state_word,
+            self._set("_status", "NEO ONLINE" if self._state_word == "ONLINE"
+                      else "NEO " + self._state_word,
                       self.statusTextChanged)
 
     def note_log(self, text: str) -> None:
@@ -765,7 +765,7 @@ class IslandView(QQuickView):
             flags |= Qt.WindowStaysOnTopHint
         self.setFlags(flags)
         self.setColor(QColor(0, 0, 0, 0))
-        self.setTitle("JARVIS")
+        self.setTitle("Neo")
         # Make the window a REAL top-level window at construction time.
         # QQuickView defers native-window creation until the QML root loads; a
         # window that is still non-native blocks inside the first show().
@@ -926,7 +926,7 @@ class IslandShell:
         try:
             data = result if isinstance(result, dict) else {}
             name = str(data.get("user_name") or "").strip()
-            buddy = str(data.get("assistant_name") or "JARVIS").strip()
+            buddy = "Neo"
             if name:
                 self.bridge.set_greeting(f"Hello, {name}.")
             else:
@@ -1243,7 +1243,7 @@ class IslandShell:
         elif etype == "reconfig":
             self.bridge.note_log("Reconfigure API key â€” open the window")
         elif etype == "player":
-            self.bridge.note_log("Media player â€” open the JARVIS window")
+            self.bridge.note_log("Media player â€” open the Neo window")
         elif etype == "phone":
             self.bridge.note_log("Phone remote " +
                                  ("connected" if data.get("up") else "offline"))
@@ -1534,7 +1534,7 @@ class IslandShell:
     def menu_action(self, kind: str) -> None:
         kind = str(kind or "").strip().lower()
         if kind in ("window", "3d", "settings"):
-            self.bridge.note_log("Opening the full JARVIS window")
+            self.bridge.note_log("Opening the full Neo window")
             self.hide()
             if self.on_summon:
                 page = {"3d": "explain3d", "settings": "settings"}.get(kind)

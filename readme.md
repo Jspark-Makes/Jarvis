@@ -1,5 +1,7 @@
-# ⚙️ JARVIS
+# ⚙️ NEO
 ### The Cross-Platform Personal AI Assistant
+
+[Neo website](https://jspark-makes.github.io/Jarvis/) · [Windows releases](https://github.com/Jspark-Makes/Jarvis/releases)
 
 A real-time voice AI that can hear, see, understand, and control your computer — on any OS. Supports Windows, macOS, and Linux. Built on the Gemini Live API for native audio streaming, delivering zero subscriptions and total digital autonomy.
 
@@ -7,7 +9,9 @@ A real-time voice AI that can hear, see, understand, and control your computer �
 
 ## ✨ Overview
 
-JARVIS is built to become *yours*. Pick the voice it speaks with, tune the colour of the whole HUD, and watch it power on with a boot chime and a swelling animation like a machine coming to life. The interface now breathes with you too — the waveform and the arc-reactor core pulse to your **real** voice while you speak and to JARVIS's own voice while it answers.
+NEO is built to become *yours*. Pick the voice it speaks with, tune the colour of the whole HUD, and watch it power on with a boot chime and a swelling animation like a machine coming to life. The interface now breathes with you too — the waveform and the arc-reactor core pulse to your **real** voice while you speak and to NEO's own voice while it answers.
+
+Created and maintained by **Jspark-Makes**. Voice wake detection uses the local phrase **“Neo”** and keeps audio gated if its Vosk model is unavailable. Error summaries can be sent to the locally configured email recipient; stack traces and credentials are not included. Feedback stays on this PC.
 
 Underneath sits a plugin engine you extend without ever touching the core, native audio that hears the emotion in your voice, knows when you're not talking to it, and can hold one conversation for hours.
 
@@ -22,16 +26,16 @@ It's not just an assistant — it's an extension of your digital life.
 |---|---|
 | 🎙️ Voice Picker | Choose from 5 native Gemini voices and switch live from the UI — no restart |
 | 🎨 Live Theming | Recolour the entire HUD from a hue wheel or hex — applied instantly across every panel |
-| 〰️ Reactive HUD | Waveform and reactor core pulse to real audio — your mic while listening, JARVIS while speaking |
+| 〰️ Reactive HUD | Waveform and reactor core pulse to real audio — your mic while listening, NEO while speaking |
 | 🧠 Recallable Memory | No size limit and nothing silently forgotten — the prompt carries what fits, the rest is looked up on demand from a local search |
-| 👁️ Memory Panel | See every fact JARVIS has stored about you, when it learned it, and delete any of it in one click |
+| 👁️ Memory Panel | See every fact NEO has stored about you, when it learned it, and delete any of it in one click |
 | ↩️ Undo | Take back what the assistant did — files it moved, renamed, created or wrote, and settings it changed |
 | ⚠️ Real Confirmation | Shutdown, restart and WiFi wait for a button **you** press — the model cannot confirm its own irreversible actions |
 | 🎧 Audio Device Picker | Choose the microphone and speakers by name, filtered to the short list your OS shows — and measured, so every entry actually works |
 | 🔗 Session Continuity | A dropped connection, a voice change or a device change no longer wipes the conversation |
 | 🔄 Update Check | On launch, checks a release manifest and tells you when a newer version exists — no telemetry, opt-out with one config key |
-| 🧩 Plugin System | Drop a single `.py` file into `plugins/` — JARVIS learns a new skill on next launch |
-| 📝 Learned Procedures | JARVIS writes down multi-step routines it worked out, and follows them in later sessions (`skills/*.md`) |
+| 🧩 Plugin System | Drop a single `.py` file into `plugins/` — NEO learns a new skill on next launch |
+| 📝 Learned Procedures | NEO writes down multi-step routines it worked out, and follows them in later sessions (`skills/*.md`) |
 | 🎙️ Real-time Voice | Ultra-low latency conversation in any language via Gemini Live API |
 | 💓 Affective Dialog | Hears the emotion in your voice and adapts its tone in response |
 | 🤫 Proactive Audio | Knows when you're not talking to it — background chatter never triggers a reply |
@@ -75,10 +79,10 @@ It's not just an assistant — it's an extension of your digital life.
 ---
 
 ## 🆕 What's New
-JARVIS is about making the assistant feel like *your own* machine. The upgrades here are all universal: no hardcoded values, no bundled asset files, and no assumptions about your language or operating system.
+NEO is about making the assistant feel like *your own* machine. The upgrades here are all universal: no hardcoded values, no bundled asset files, and no assumptions about your language or operating system.
 
 ### 📝 Learned Procedures — It Writes Down What It Worked Out
-JARVIS now keeps a `skills/` folder of short markdown notes describing how to do
+NEO now keeps a `skills/` folder of short markdown notes describing how to do
 multi-step tasks it figured out — an unusual file layout, an order of operations
 that matters, a workaround it found. It saves them itself through a `record_skill`
 tool, and they ride in the system prompt next session so the same task takes fewer
@@ -86,18 +90,18 @@ turns. A skill is **advisory only**: it cannot register a tool, run code, or wid
 a permission. It steers the model toward tools it already has. Edit the files by
 hand any time; they are read fresh at every launch.
 
-### 🎙️ Voice Picker — Give JARVIS the Voice You Want
-JARVIS is no longer stuck with one voice. Open **⚙ Customise Assistant** and choose between five native Gemini voices — **Charon, Puck, Kore, Fenrir, Aoede** — each with its own character. The switch is live: the session rebuilds itself the instant you apply, so the new voice takes over without you restarting anything, and session resumption keeps your conversation going. The voice names are language-neutral, so the picker reads the same in every locale.
+### 🎙️ Voice Picker — Give NEO the Voice You Want
+NEO is no longer stuck with one voice. Open **⚙ Customise Assistant** and choose between five native Gemini voices — **Charon, Puck, Kore, Fenrir, Aoede** — each with its own character. The switch is live: the session rebuilds itself the instant you apply, so the new voice takes over without you restarting anything, and session resumption keeps your conversation going. The voice names are language-neutral, so the picker reads the same in every locale.
 
 ### 🎨 Live Theming — Recolour the Entire Interface
 Drag the hue wheel (or type an exact hex code) and the whole HUD re-themes in real time — panels, borders, the reactor core, the waveform, every button. Make it classic arc-reactor cyan, Iron Man gold, hostile red, or anything in between. Your choice is saved and restored on the next launch.
 
 ### 〰️ Reactive HUD — The Interface Breathes With the Room
-The waveform and the arc-reactor core now respond to **real audio**, not a random animation. While JARVIS listens, they pulse to your microphone; while JARVIS speaks, they pulse to its own voice — louder speech, taller bars and a brighter, wider core. When the room goes quiet, everything settles back into a gentle idle ripple. It makes the assistant feel genuinely alive and connected to what's happening.
+The waveform and the arc-reactor core now respond to **real audio**, not a random animation. While NEO listens, they pulse to your microphone; while NEO speaks, they pulse to its own voice — louder speech, taller bars and a brighter, wider core. When the room goes quiet, everything settles back into a gentle idle ripple. It makes the assistant feel genuinely alive and connected to what's happening.
 
 Every launch now opens with a proper boot: a ~2.4-second cinematic **transform** sound — a reactor spinning up, servos locking into place, and a bright chord confirming "online" — plays as the HUD swells up from a dim point, rings spin up, and a bright pulse sweeps outward. It's synthesized entirely in code (no sound file to ship, identical on Windows, macOS and Linux), and you can turn it on or off any time from the **🔊 BOOT SOUND** toggle in the ⚙ controls. If a machine has no audio output, it simply stays silent — never an error.
 
-> The **🧩 Plugin System** (extend JARVIS with a single drop-in file), **💓 Affective Dialog**, **🤫 Proactive Audio**, and **♾️ Unlimited Sessions** are all here.
+> The **🧩 Plugin System** (extend NEO with a single drop-in file), **💓 Affective Dialog**, **🤫 Proactive Audio**, and **♾️ Unlimited Sessions** are all here.
 
 ---
 
@@ -131,7 +135,7 @@ It sits **after** identity and **before** memory, and that order matters. Identi
 first means changing the assistant's name in the UI still wins. Soul before memory
 means "how I want things done" colours "what you know", rather than the other way
 round. Learned procedures come last, so your standing instructions outrank a note
-JARVIS wrote for itself.
+NEO wrote for itself.
 
 It is deliberately **not** for facts about you. "My sister is called X" belongs in
 memory — memory carries a date on every entry, is ranked and budgeted so the
@@ -141,7 +145,7 @@ file is silent and harmless, so you can delete it if you would rather not have o
 
 ### 📝 Learned procedures — it writes down what it worked out
 
-A plugin is a *capability*: you write it, and JARVIS calls it. A skill is a
+A plugin is a *capability*: you write it, and NEO calls it. A skill is a
 *procedure*: a short markdown note saying how to combine tools it already has.
 That distinction is the entire design, and it is why skills are safe to let the
 assistant write itself.
@@ -151,7 +155,7 @@ widen a permission. It is text appended to the system prompt — the worst a bad
 one can do is give slightly worse advice. It is not a capability grant, so it
 does not need a capability gate.
 
-When JARVIS completes a genuinely multi-step task whose steps were not obvious —
+When NEO completes a genuinely multi-step task whose steps were not obvious —
 an unusual file layout, an order of operations that matters, a workaround it
 discovered — it calls `record_skill` and writes a file to `skills/`. Next session
 that procedure is in the prompt, and the task takes fewer turns.
@@ -188,7 +192,7 @@ to the assembled prompt in `main.py`, exactly the way the memory block is.
 
 ### ↩️ Undo — it can take back what it did
 
-JARVIS moves files, renames them, writes to them and changes your settings. None of that had a way back; if it misheard you, the only remedy was to fix it by hand.
+NEO moves files, renames them, writes to them and changes your settings. None of that had a way back; if it misheard you, the only remedy was to fix it by hand.
 
 Say **"undo"** — in any language — and it reverses its own last action:
 
@@ -218,13 +222,13 @@ if action in _DANGEROUS_ACTIONS:            # {"restart", "shutdown"}
 
 `confirmed` is a **tool parameter, which means the model fills it in.** Nothing stopped it sending `confirmed=yes` on the first call and nothing checked that a human was ever involved. It was a convention, not a gate. And its coverage was two actions — so `toggle_wifi`, which cuts the assistant's own connection to the Live API and therefore *cannot be asked to undo itself*, went through with no gate at all.
 
-The token is now issued by the interface. Shutdown, restart and WiFi put a banner on the HUD and **return immediately**; the action runs only if you press CONFIRM. Nothing blocks — JARVIS keeps talking while the banner is up — so this is **cheaper than the old gate**, which burned two tool round trips on every power command.
+The token is now issued by the interface. Shutdown, restart and WiFi put a banner on the HUD and **return immediately**; the action runs only if you press CONFIRM. Nothing blocks — NEO keeps talking while the banner is up — so this is **cheaper than the old gate**, which burned two tool round trips on every power command.
 
 > The split between the two mechanisms is about reversibility, not about how alarming a word sounds. Anything undoable is done at once; only the genuinely irreversible asks. An assistant that checks with you before turning the volume down is one you stop talking to.
 
 ### 🎧 It finally asks which microphone
 
-Both audio streams opened with no device argument at all, so they always took whatever the OS called "default" — and on Windows that *moves on its own* the moment you plug a headset in. "JARVIS can't hear me" almost always meant "JARVIS is listening to the webcam".
+Both audio streams opened with no device argument at all, so they always took whatever the OS called "default" — and on Windows that *moves on its own* the moment you plug a headset in. "NEO can't hear me" almost always meant "NEO is listening to the webcam".
 
 ⚙ → **🎧 AUDIO DEVICES** lets you pick the microphone and the speakers by name. Two things matter more than the dropdown:
 
@@ -264,7 +268,7 @@ It is held in memory only, deliberately: writing it to disk would make a fresh l
 ---
 
 ## 🔄 Automatic update check
-JARVIS ships with a small, dependency-free update checker (`core/version.py`).
+NEO ships with a small, dependency-free update checker (`core/version.py`).
 
 * It runs **once per launch on a background thread** — a slow or unreachable server
   never delays startup.
@@ -297,8 +301,8 @@ Disable it with `"update_check_enabled": false` in `config/api_keys.json`.
 ## ⚡ Quick Start
 
 ```bash
-git clone https://github.com/<your-username>/JARVIS.git
-cd JARVIS
+git clone https://github.com/<your-username>/NEO.git
+cd NEO
 pip install -r requirements.txt
 copy .env.example .env      # macOS/Linux: cp .env.example .env
 # edit .env -> GEMINI_API_KEY=your-key
@@ -347,7 +351,7 @@ moves them into `.env`, clears the JSON, and prints a redacted report.
 > Never commit `config/api_keys.json`. It is already in `.gitignore`.
 
 ### Video rendering (optional)
-JARVIS can submit a five-second composition to the JSON2Video cloud API. It
+NEO can submit a five-second composition to the JSON2Video cloud API. It
 places text over an HTTPS background image (the sample London image by default);
 this is not generative video synthesis. Copy `.env.example` to `.env` and set
 `JSON2VIDEO_API_KEY` to your account's API key. Keep `.env` local; it is ignored
@@ -360,14 +364,14 @@ notepad .env
 
 Each submission requires confirmation because it may consume paid quota. The
 API returns a project ID immediately while rendering continues asynchronously;
-JARVIS reports the ID and does not claim that rendering is complete.
+NEO reports the ID and does not claim that rendering is complete.
 
 ---
 
 ## 🗂️ Project Structure
 
 ```
-JARVIS/
+NEO/
 ├── main.py                   # Core loop — Gemini Live session, audio I/O, live audio levels, tool dispatch
 ├── SOUL.md                   # Your own standing instructions — read at every launch, yours to edit
 ├── ui.py                     # PyQt6 HUD — reactive waveform, boot animation, log panel, plugin manager, camera feed
@@ -436,6 +440,6 @@ and helper work can run on a non-Gemini model today; the voice loop cannot.
 
 ## ⚠️ License
 Licensed under **[Creative Commons BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)**
-(Licensor: The JARVIS Project).
+(Licensor: The NEO Project).
 Personal, educational, and developer use.
 ⭐ **Star the repository to support the project.**

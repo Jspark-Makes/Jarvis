@@ -217,6 +217,55 @@ class RealtimeAudioTests(unittest.TestCase):
         )
 
 
+class LiveConnectTimeoutTests(unittest.TestCase):
+    def test_live_connection_closes_after_success(self):
+        from main import _live_connection
+
+        class Context:
+            exited = False
+
+            async def __aenter__(self):
+                return "session"
+
+            async def __aexit__(self, *_args):
+                self.exited = True
+
+        context = Context()
+        client = type("Client", (), {"aio": type("Aio", (), {
+            "live": type("Live", (), {"connect": lambda *_a, **_k: context})()
+        })()})()
+
+        async def use_session():
+            async with _live_connection(client, model="test", config={}) as session:
+                self.assertEqual(session, "session")
+
+        asyncio.run(use_session())
+        self.assertTrue(context.exited)
+
+    def test_live_connection_handshake_times_out(self):
+        from main import _live_connection
+
+        class Context:
+            async def __aenter__(self):
+                await asyncio.sleep(0.1)
+
+            async def __aexit__(self, *_args):
+                return False
+
+        context = Context()
+        client = type("Client", (), {"aio": type("Aio", (), {
+            "live": type("Live", (), {"connect": lambda *_a, **_k: context})()
+        })()})()
+
+        async def use_session():
+            async with _live_connection(client, model="test", config={}):
+                self.fail("a timed-out handshake must not open a session")
+
+        with patch("main.LIVE_CONNECT_TIMEOUT", 0.01):
+            with self.assertRaises(TimeoutError):
+                asyncio.run(use_session())
+
+
 class OfflineSpeechTests(unittest.TestCase):
     def test_reply_uses_local_speech_when_live_session_is_down(self):
         import threading
@@ -242,6 +291,25 @@ class OfflineSpeechTests(unittest.TestCase):
         engine.say.assert_called_once_with("The offline model answered.")
         engine.runAndWait.assert_called_once_with()
         engine.stop.assert_called_once_with()
+
+    def test_local_speech_falls_back_to_web_speech_when_sapi_fails(self):
+        import threading
+
+        from main import JarvisLive
+
+        host = object.__new__(JarvisLive)
+        host.ui = Mock()
+        host._offline_tts_lock = threading.Lock()
+        host._speaking_lock = threading.Lock()
+        host._is_speaking = False
+        tts = Mock(init=Mock(side_effect=OSError("SAPI unavailable")))
+
+        with patch("main.threading.Thread") as worker, \
+                patch.dict(sys.modules, {"pyttsx3": tts}):
+            host._speak_local("Neo can speak.")
+            worker.call_args.kwargs["target"]()
+
+        host.ui.speak_local.assert_called_once_with("Neo can speak.")
 
 
 if __name__ == "__main__":

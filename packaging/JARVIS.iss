@@ -1,21 +1,21 @@
-#define AppName "JARVIS"
-#define AppVersion "0.1.9"
-#define AppPublisher "JARVIS"
-#define AppExeName "JARVIS.exe"
-#define AppSource "..\dist\JARVIS"
+#define AppName "Neo"
+#define AppVersion "0.1.10"
+#define AppPublisher "Jspark-Makes"
+#define AppExeName "Neo.exe"
+#define AppSource "..\dist\Neo"
 [Setup]
 AppId={{661E9A25-4C81-4938-9E28-C7E62F14F70B}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher={#AppPublisher}
-DefaultDirName={localappdata}\Programs\JARVIS
-DefaultGroupName=JARVIS
+DefaultDirName={localappdata}\Programs\Neo
+DefaultGroupName=Neo
 PrivilegesRequired=lowest
 ArchitecturesInstallIn64BitMode=x64compatible
 ArchitecturesAllowed=x64compatible
 OutputDir=..\dist\installer
-OutputBaseFilename=JARVIS-Setup-{#AppVersion}
-SetupIconFile=..\config\jarvis.ico
+OutputBaseFilename=Neo-Setup-{#AppVersion}
+SetupIconFile=..\config\neo.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/fast
 SolidCompression=yes
@@ -32,7 +32,7 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 [Files]
 Source: "{#AppSource}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
-Name: "{group}\JARVIS"; Filename: "{app}\{#AppExeName}"; WorkingDir: "{app}"
-Name: "{autodesktop}\JARVIS"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon; WorkingDir: "{app}"
+Name: "{group}\Neo"; Filename: "{app}\{#AppExeName}"; WorkingDir: "{app}"
+Name: "{autodesktop}\Neo"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon; WorkingDir: "{app}"
 [Run]
-Filename: "{app}\{#AppExeName}"; Description: "Launch JARVIS"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\{#AppExeName}"; Description: "Launch Neo"; Flags: postinstall nowait skipifsilent

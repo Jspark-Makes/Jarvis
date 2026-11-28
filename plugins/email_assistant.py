@@ -20,8 +20,12 @@ from email.header import decode_header
 from email.utils import parseaddr
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-EMAIL_CONFIG_FILE = BASE_DIR / "config" / "email_config.json"
+try:
+    from core.paths import data_path
+    EMAIL_CONFIG_FILE = data_path("config", "email_config.json")
+except Exception:
+    BASE_DIR = Path(__file__).resolve().parent.parent
+    EMAIL_CONFIG_FILE = BASE_DIR / "config" / "email_config.json"
 
 PLUGIN = {
     "name": "email_assistant",

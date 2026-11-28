@@ -166,7 +166,7 @@ def download() -> dict:
     url, expected = latest.get("download_url", ""), latest.get("sha256", "")
     if urlparse(url).scheme != "https" or not re.fullmatch(r"[a-f0-9]{64}", expected):
         return {"ok": False, "error": "The release URL or checksum did not pass validation."}
-    out = data_path("downloads", f"JARVIS-Setup-{latest['latest_version']}.exe")
+    out = data_path("downloads", f"Neo-Setup-{latest['latest_version']}.exe")
     with _lock:
         _download = {"status": "downloading", "progress": 0,
                      "path": "", "size": int(latest.get("size") or 0)}

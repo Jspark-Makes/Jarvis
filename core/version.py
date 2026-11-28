@@ -32,7 +32,7 @@ from dataclasses import dataclass
 # ── Version ──────────────────
 # The only place the version is defined. Bump this on every release and the
 # update checker, the UI and the logs all follow.
-APP_NAME        = "JARVIS"
+APP_NAME        = "Neo"
 APP_VERSION     = "1.0.0"
 
 # Where to look for the newest version. Point this at a GitHub repository's

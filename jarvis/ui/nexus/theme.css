@@ -912,3 +912,46 @@ input,textarea,select{background:#0f1318!important;border-color:#2a323c!importan
 .settings-tab.on{background:#1b2633;border-color:#344c65;color:#f1f6fb}
 .settings-api-actions{flex-wrap:wrap;align-items:center}
 #secretHint{flex:1 1 200px;min-width:150px}
+
+/* Neo visual identity: vivid blue-violet accents, used sparingly over midnight. */
+:root{
+  --void:#090b18;--void-2:#0d1224;--accent:#438bfa;--accent-soft:#79dfff;
+  --blue:#7954d8;--ice:#f5f7ff;--ink:#edf0ff;--dim:#9aa6c1;--faint:#687494;
+  --line:rgba(121,153,255,.19);--line-soft:rgba(121,153,255,.11);
+  --panel:rgba(16,22,43,.88);
+}
+.app{background:
+  radial-gradient(ellipse at 50% -18%,rgba(67,139,250,.20),transparent 57%),
+  radial-gradient(ellipse at 92% 82%,rgba(232,75,196,.085),transparent 48%),
+  radial-gradient(ellipse at 8% 76%,rgba(121,84,216,.11),transparent 45%),#090b18}
+.bggrid{background-image:linear-gradient(rgba(121,153,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(121,153,255,.035) 1px,transparent 1px);opacity:.35}
+.brand-mark img{position:absolute;inset:-3px;width:42px;height:42px;object-fit:cover;mix-blend-mode:screen;filter:drop-shadow(0 0 9px rgba(67,139,250,.32))}
+.brand-mark .pulse{display:none}
+.brand-text b,.island-name b{letter-spacing:.22em;color:#f5f7ff}
+.brand-text span{color:#79dfff}
+.topbar>.island{display:none}
+.island{border-color:rgba(121,84,216,.42);background:linear-gradient(115deg,rgba(16,22,43,.97),rgba(18,20,46,.96));box-shadow:0 12px 40px rgba(0,0,0,.42),0 0 32px rgba(67,139,250,.10),inset 0 1px rgba(255,255,255,.08)}
+.island::before{background:linear-gradient(100deg,rgba(67,139,250,.12),transparent 38%,rgba(232,75,196,.07))}
+.reactor .core{background:linear-gradient(135deg,#79dfff,#e84bc4);box-shadow:0 0 14px rgba(121,84,216,.88)}
+.panel{border-color:rgba(121,153,255,.17);background:linear-gradient(145deg,rgba(19,27,51,.92),rgba(13,17,34,.88));box-shadow:inset 0 1px rgba(255,255,255,.045),0 14px 38px rgba(0,0,0,.25)}
+.panel::after{background:linear-gradient(125deg,rgba(67,139,250,.055),transparent 32%,transparent 70%,rgba(232,75,196,.035))}
+.panel-head{border-bottom-color:rgba(121,153,255,.12)}
+.panel-title i,.pill i{background:linear-gradient(135deg,#79dfff,#438bfa);box-shadow:0 0 8px rgba(67,139,250,.65)}
+.panel:nth-child(3n+1){--card-edge:rgba(67,139,250,.30)}
+.panel:nth-child(3n+2){--card-edge:rgba(121,84,216,.32)}
+.panel:nth-child(3n){--card-edge:rgba(232,75,196,.24)}
+.cards>.panel,.homegrid>.panel,.page>.panel{border-color:var(--card-edge,rgba(121,153,255,.18))}
+.btn,.ibtn,.chip,.pill{transition:transform .16s ease,border-color .16s ease,background-color .16s ease,box-shadow .16s ease}
+.btn{border-color:rgba(121,153,255,.20);background:rgba(29,37,66,.8);color:#e8edff}
+.btn.acc{border-color:rgba(67,139,250,.55);background:linear-gradient(110deg,#2864d8,#7954d8);color:#fff;box-shadow:0 5px 18px rgba(67,100,216,.2)}
+.btn:hover,.ibtn:hover{transform:translateY(-1px);border-color:rgba(121,223,255,.58);box-shadow:0 5px 18px rgba(67,139,250,.14)}
+.chip,.pill{border-color:rgba(121,153,255,.18);background:rgba(24,30,55,.72)}
+.tile,.selcard{border-color:rgba(121,153,255,.15);background:linear-gradient(145deg,rgba(25,33,61,.82),rgba(17,22,42,.84))}
+.hero h1{background:linear-gradient(100deg,#f5f7ff 8%,#79dfff 55%,#e84bc4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a.on,.nav a:hover{border-color:rgba(67,139,250,.4);background:linear-gradient(100deg,rgba(67,139,250,.16),rgba(121,84,216,.10));color:#f5f7ff}
+.modal{border-color:rgba(121,153,255,.28);background:linear-gradient(145deg,#151c35,#101426)}
+input,textarea,select{border-color:rgba(121,153,255,.22)!important}
+input:focus,textarea:focus,select:focus{border-color:#438bfa!important;box-shadow:0 0 0 2px rgba(67,139,250,.16)}
+.arrival{background:radial-gradient(ellipse at 50% 45%,#151432,#090b18 70%)}
+.arrival-title{color:#f5f7ff;text-shadow:0 0 18px rgba(67,139,250,.6)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

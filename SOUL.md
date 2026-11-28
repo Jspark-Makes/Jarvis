@@ -1,4 +1,4 @@
-# SOUL.md — Who JARVIS Is, and How You Like Things Done
+# SOUL.md — Who Neo Is, and How You Like Things Done
 
 This file is **yours**. It is read at every launch and folded into the system
 prompt, before the memory block and before the learned procedures. Edit it in any
@@ -78,7 +78,7 @@ excited about routine work.
 
 ## Your own rules
 
-Add anything below that you want JARVIS to hold to — house style, project
+Add anything below that you want Neo to hold to — house style, project
 conventions, how you like documents formatted, words you never want to hear.
 Lines starting with `-` read best. Everything under this heading is yours; the
 sections above are the defaults that shipped with the project.

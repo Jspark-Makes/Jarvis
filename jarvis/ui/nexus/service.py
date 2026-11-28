@@ -315,7 +315,7 @@ class _Chat:
     """Stream text through the shared router with explicit Gemini/Ollama policy."""
 
     PROMPT = (
-        "You are JARVIS NEXUS, the user's personal desktop AI. "
+        "You are Neo, the user's personal desktop AI created by Jspark-Makes. "
         "Be concise, precise and warm. Use plain text; no markdown headings."
     )
     GEMINI_RETRY_SECONDS = 90.0
@@ -1201,6 +1201,39 @@ class NexusAPI:
             pass
 
     def route(self, method: str, payload: dict) -> dict:   # noqa: PLR0912
+        if method == "runtime.error":
+            from core.selfcheck.monitor import record_error
+            message = str((payload or {}).get("message") or "Application error")[:2000]
+            event = record_error(message, component="neo.ui", severity="high")
+            return {"ok": True, "error_id": event["error_id"]}
+        if method == "feedback.submit":
+            from datetime import datetime, timezone
+            from core.paths import data_path
+            from jarvis_core.memory.redact import redact
+            message = redact(str((payload or {}).get("message") or "")).strip()[:3000]
+            if len(message) < 4:
+                return {"ok": False, "error": "Please add a little more detail."}
+            target = data_path("feedback", "feedback.jsonl")
+            with target.open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps({
+                    "created_at": datetime.now(timezone.utc).isoformat(),
+                    "message": message,
+                    "app_version": __import__("jarvis.version", fromlist=["__version__"]).__version__,
+                }, ensure_ascii=False) + "\n")
+            from core.selfcheck.email_reporter import enqueue
+            enqueue({"error_id": __import__("uuid").uuid4().hex,
+                     "ts": time.time(), "component": "feedback",
+                     "severity": "low", "message": message})
+            return {"ok": True, "message": "Feedback saved here and queued for email delivery."}
+        if method == "error_report.status":
+            from core.selfcheck.email_reporter import status
+            return status()
+        if method == "error_report.set_recipient":
+            from core.selfcheck.email_reporter import retry_pending, set_recipient
+            result = set_recipient(str((payload or {}).get("recipient") or ""))
+            if result.get("ok"):
+                retry_pending()
+            return result
         if method == "confirm.resolve":
             from core import confirm
             data = payload if isinstance(payload, dict) else {}
@@ -1311,7 +1344,7 @@ class NexusAPI:
             if sub == "run":
                 task = str(data.get("task") or "").strip()
                 if not task:
-                    return {"ok": False, "error": "Describe what you want JARVIS to do in the open app."}
+                    return {"ok": False, "error": "Describe what you want Neo to do in the open app."}
                 def progress(event: dict) -> None:
                     if self._push:
                         self._push("computer.progress", event)
@@ -1364,7 +1397,15 @@ class NexusAPI:
             from core.local_voice import readiness
             from memory.config_manager import load_api_keys
             issue = readiness()
-            return {"ok": not issue, "ready": not issue,
+            speech_ready = not issue
+            from core.local_fallback import is_available
+            model_ready = is_available()
+            if not issue and not model_ready:
+                issue = "Vosk is ready, but Ollama is not running. Start Ollama and make sure its configured model is installed."
+            return {"ok": not issue and model_ready,
+                    "ready": not issue and model_ready,
+                    "speech_ready": speech_ready,
+                    "model_ready": model_ready,
                     "error": issue, "provider": "Vosk + Ollama · local only",
                     "model_path": str(load_api_keys().get("vosk_model_path") or "")}
         if method == "voice.local.configure":
@@ -1581,6 +1622,15 @@ class NexusAPI:
                 return {"ok": False, "error": issue}
         except Exception as exc:
             return {"ok": False, "error": f"Offline voice setup failed: {exc}"}
+        from core.local_fallback import is_available
+        if not is_available():
+            error = "Ollama is not running. Start Ollama and make sure its configured model is installed."
+            if self._push:
+                self._push("voice.local.error", {"error": error})
+                self._push("voice.local.speak", {
+                    "text": "I can hear you, but the offline AI is not running. Start Ollama and try again."
+                })
+            return {"ok": False, "error": error}
         with self._local_voice_lock:
             if self._local_voice_stop is not None:
                 return {"ok": False, "error": "Offline voice is already listening."}
@@ -1601,7 +1651,12 @@ class NexusAPI:
                     self._push("voice.local.transcript", {"text": transcript})
                 answer = self.chat.send({"text": transcript, "local_only": True})
                 if not answer.get("ok"):
-                    raise RuntimeError(answer.get("error") or "Local Ollama could not answer.")
+                    error = answer.get("error") or "Local Ollama could not answer."
+                    if self._push:
+                        self._push("voice.local.speak", {
+                            "text": "I heard you, but the offline AI did not answer. Check Ollama and try again."
+                        })
+                    raise RuntimeError(error)
                 reply = str(answer.get("reply") or "").strip()
                 if reply:
                     try:
@@ -1730,7 +1785,7 @@ class NexusAPI:
     def _needs_confirmation(payload: dict, action: str) -> dict:
         from jarvis.security import approvals as ap
         token = str(payload.get("token") or "").strip()
-        label = "Lock this workstation" if action == "lock" else "Exit JARVIS NEXUS"
+        label = "Lock this workstation" if action == "lock" else "Exit Neo"
         if not token:
             # First step: issue a single-use token tied to this very action.
             approval = ap.mint(action, payload={}, label=label)

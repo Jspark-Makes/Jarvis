@@ -1,6 +1,6 @@
-# JARVIS — Architecture
+# Neo — Architecture
 
-This document describes the independent JARVIS core and how it sits next to the
+This document describes the independent Neo core and how it sits next to the
 existing NEXUS runtime. It is written to be read before changing code, not after.
 
 ---
@@ -43,6 +43,18 @@ The folders `agents/`, `vision/`, `voice/`, `automation/` and
 separate legacy voice and screen-analysis features elsewhere in the repository;
 those are not yet adapters owned by the independent core. See
 `docs/FEATURE_MATRIX.md` for the current coverage and remaining work.
+
+## Neo-specific behavior
+
+- The live voice lane gates microphone audio on the local Vosk wake phrase
+  `Neo`. It fails closed when the recognizer/model is unavailable.
+- Enabled plugins and live tool declarations are supplied to the assistant
+  when a voice session connects. Hand gestures open through the Dynamic Island
+  gesture panel and still require camera consent.
+- Runtime errors remain in the local Self Repair history. Redacted email
+  summaries use the existing local SMTP account and the recipient stored in the
+  ignored local `config/error_reporting.json`; failed deliveries are retried on
+  the next launch. Feedback is stored locally.
 ```
 
 ### 2.1 Dependency direction

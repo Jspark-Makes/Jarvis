@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import sys
 import threading
 import time
@@ -107,6 +108,12 @@ def record_error(message: str, *, component: str = "runtime",
             callback(dict(event))
         except Exception:
             pass
+    if _installed and not os.environ.get("NEO_DISABLE_ERROR_EMAIL"):
+        try:
+            from core.selfcheck.email_reporter import enqueue
+            enqueue(event)
+        except Exception:
+            pass
     return event
 
 
@@ -173,6 +180,11 @@ def install() -> None:
             _previous_thread_hook = threading.excepthook
             threading.excepthook = _thread_hook
         _installed = True
+    try:
+        from core.selfcheck.email_reporter import retry_pending
+        retry_pending()
+    except Exception:
+        pass
 
 
 def install_asyncio(loop: asyncio.AbstractEventLoop) -> None:

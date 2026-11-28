@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>JARVIS NEXUS</title>
+<title>NEO NEXUS</title>
 <link rel="stylesheet" href="theme.css">
 <script>
   try {
@@ -29,7 +29,7 @@
     <i style="left:28%;top:86%;animation-delay:-8s;opacity:.35"></i>
     <i style="left:61%;top:88%;animation-delay:-5s"></i>
   </div>
-  <div class="arrival" id="arrival" role="status" aria-label="JARVIS starting">
+  <div class="arrival" id="arrival" role="status" aria-label="NEO starting">
     <div class="arrival-energy"></div>
     <div class="arrival-scene">
       <div class="arrival-robot" aria-hidden="true">
@@ -40,7 +40,7 @@
         </div>
         <div class="arrival-body"><span></span></div>
       </div>
-      <div class="arrival-title">JARVIS</div>
+      <div class="arrival-title">NEO</div>
       <div class="arrival-caption">ESTABLISHING LOCAL SYSTEM LINK</div>
     </div>
     <div class="arrival-horizon"></div>
@@ -49,15 +49,8 @@
   <!-- ================= HEADER ================= -->
   <header class="topbar">
     <div class="brand" id="brandHome">
-      <div class="brand-mark">
-        <svg viewBox="0 0 36 36" fill="none">
-          <path d="M18 2.6 31.4 10.3v15.4L18 33.4 4.6 25.7V10.3Z" stroke="rgba(96,224,248,.34)" stroke-width="1"/>
-          <path d="M18 7.2 27.3 12.5v10.9L18 28.7 8.7 23.4V12.5Z" stroke="rgba(96,224,248,.16)" stroke-width="1"/>
-          <circle cx="18" cy="18" r="3.2" fill="rgba(63,231,255,.18)"/>
-        </svg>
-        <span class="pulse"></span>
-      </div>
-      <div class="brand-text"><b>JARVIS</b><span>NEXUS</span></div>
+      <div class="brand-mark"><img src="assets/neo-mark.png" alt="Neo"/><span class="pulse"></span></div>
+      <div class="brand-text"><b>NEO</b><span>PERSONAL AI</span></div>
       <div class="brand-sep"></div>
       <div class="brand-meta">PERSONAL AI SYSTEM<b id="brandBuild">CORE ONLINE</b></div>
     </div>
@@ -66,7 +59,7 @@
     <div class="island" id="island">
       <div class="island-row">
         <div class="reactor"><span class="halo"></span><span class="ring1"></span><span class="ring2"></span><span class="core"></span></div>
-        <div class="island-name"><b>JARVIS</b><span id="islState">ONLINE</span></div>
+        <div class="island-name"><b>NEO</b><span id="islState">ONLINE</span></div>
         <div class="island-div"></div>
         <div class="wave" id="islWave"></div>
         <div class="island-div"></div>
@@ -159,7 +152,7 @@
           <div class="hero-copy">
             <div class="kicker" id="greetKicker">GOOD EVENING, SIR</div>
             <h1>How can I help you?</h1>
-            <div class="hero-sub"><i></i><span>JARVIS IS READY</span><em>·</em><span id="heroState">ALL SYSTEMS NOMINAL</span></div>
+            <div class="hero-sub"><i></i><span>NEO IS READY</span><em>·</em><span id="heroState">ALL SYSTEMS NOMINAL</span></div>
           </div>
           <div class="mic-wrap">
             <button class="mic-btn" id="micBtn" title="Send a command / open chat">
@@ -263,14 +256,14 @@
 
       <div class="page" id="page-computer">
         <div class="page-head">
-          <div><div class="eyebrow">LOCAL DESKTOP AGENT</div><h1>Computer Use</h1><p>JARVIS observes the active window, plans one step, acts, then checks the result. Screenshots stay on this PC and are used only with local vision models.</p></div>
+          <div><div class="eyebrow">LOCAL DESKTOP AGENT</div><h1>Computer Use</h1><p>NEO observes the active window, plans one step, acts, then checks the result. Screenshots stay on this PC and are used only with local vision models.</p></div>
           <div class="page-actions"><span class="chip ok"><i></i>OLLAMA · LOCAL ONLY</span></div>
         </div>
         <div style="display:grid;grid-template-columns:minmax(300px,.85fr) minmax(340px,1.15fr);gap:14px;flex:1;min-height:0">
           <article class="panel card" style="display:flex;flex-direction:column;gap:12px;min-height:0;padding:18px">
             <div class="panel-head"><div class="panel-title"><i></i>DESKTOP TASK</div><span class="panel-note">MAX 10 VERIFIED ACTIONS</span></div>
             <label class="fld"><span>WINDOW</span><select id="computerWindow"><option value="">Active window</option></select></label>
-            <label class="fld" style="flex:1"><span>WHAT SHOULD JARVIS DO?</span><textarea id="computerTask" rows="5" maxlength="800" placeholder="Example: Use my computer to open Settings and find the sound output options." style="width:100%;resize:vertical;min-height:120px"></textarea></label>
+            <label class="fld" style="flex:1"><span>WHAT SHOULD NEO DO?</span><textarea id="computerTask" rows="5" maxlength="800" placeholder="Example: Use my computer to open Settings and find the sound output options." style="width:100%;resize:vertical;min-height:120px"></textarea></label>
             <div class="row"><button class="btn" id="computerRefresh">REFRESH WINDOW</button><button class="btn acc" id="computerRun">RUN TASK</button><button class="btn warn" id="computerCancel" disabled>STOP</button></div>
             <div class="subtle" id="computerStatus">Ready · window contents stay on this PC and go only to localhost Ollama.</div>
             <div id="computerActions" class="tlist" style="flex:1;min-height:100px;overflow:auto"></div>
@@ -302,7 +295,7 @@
 
       <div class="page" id="page-selfrepair">
         <div class="page-head">
-          <div><div class="eyebrow">DIAGNOSE · VERIFY · RECOVER</div><h1>Self-Repair</h1><p>JARVIS records sanitized errors, analyzes them only when asked, and keeps source changes behind the approval banner.</p></div>
+          <div><div class="eyebrow">DIAGNOSE · VERIFY · RECOVER</div><h1>Self-Repair</h1><p>NEO records sanitized errors, analyzes them only when asked, and keeps source changes behind the approval banner.</p></div>
           <div class="page-actions"><span class="chip ok" id="srHealth"><i></i>MONITORING</span></div>
         </div>
         <div class="row" style="flex-wrap:wrap;gap:8px">
@@ -344,7 +337,7 @@
           </div>
           <div class="msgs" id="msgs"></div>
           <div class="composer">
-            <input id="chatInput" placeholder="Ask JARVIS anything…" autocomplete="off">
+            <input id="chatInput" placeholder="Ask NEO anything…" autocomplete="off">
             <button class="btn acc" id="chatSend">SEND</button>
           </div>
         </article>
@@ -367,14 +360,14 @@
               <div class="grow"></div>
             </div>
             <div class="local-voice-card">
-              <div><b>OFFLINE VOICE · OLLAMA</b><span>Microphone audio stays on this PC. Tap to start; JARVIS stops after a pause or when you tap finish.</span></div>
+              <div><b>OFFLINE VOICE · OLLAMA</b><span>Microphone audio stays on this PC. Tap to start; NEO stops after a pause or when you tap finish.</span></div>
               <button class="btn acc" id="localVoiceBtn">START LOCAL VOICE</button>
             </div>
             <div class="row" style="margin-top:10px;align-items:end">
               <label class="fld grow"><span>EXTRACTED VOSK MODEL FOLDER</span><input id="voskModelPath" type="text" placeholder="Paste the extracted model folder path"></label>
               <button class="btn" id="voskSaveModel">SAVE MODEL</button>
             </div>
-            <p class="hinttext">First setup needs an extracted Vosk model. After setup, speech recognition, JARVIS tools, Ollama replies and local speech run on this PC.</p>
+            <p class="hinttext">Say “Neo” to open the voice gate. Wake detection runs locally; install the Vosk speech model below to enable it. Other microphone audio stays gated.</p>
             <div class="local-voice-status" id="localVoiceStatus" aria-live="polite">CHECKING LOCAL VOICE…</div>
             <h3 style="margin-top:18px"><i></i>VOICE</h3>
             <div class="row" id="voicePills"></div>
@@ -531,7 +524,7 @@
               <button class="btn" id="commTest">RE-CHECK</button>
             </div>
           </article>
-          <p class="hinttext">JARVIS never sends a message, e-mail or call without an explicit approval. Sending happens from the Gemini tool path with a permission token — configured channels use them as-is.</p>
+          <p class="hinttext">NEO never sends a message, e-mail or call without an explicit approval. Sending happens from the Gemini tool path with a permission token — configured channels use them as-is.</p>
         </div>
       </div>
 
@@ -571,7 +564,7 @@
       <!-- ============ SECURITY ============ -->
       <div class="page" id="page-explain3d">
         <div class="ex3d-head">
-          <div><div class="ex3d-eyebrow">JARVIS LEARNING LAB</div><h1>3D Explain</h1>
+          <div><div class="ex3d-eyebrow">NEO LEARNING LAB</div><h1>3D Explain</h1>
             <p>Explore a model, select a component, and learn how the parts work together.</p></div>
           <div class="ex3d-provider" id="ex3dProvider">MODEL ROUTER · READY</div>
         </div>
@@ -598,7 +591,7 @@
               <div id="ex3dCanvas"></div>
               <svg id="ex3dLeaders" aria-hidden="true"></svg>
               <div id="ex3dLabels"></div>
-              <div class="ex3d-empty" id="ex3dEmpty">Select a demonstration above or ask JARVIS to build a scene.</div>
+              <div class="ex3d-empty" id="ex3dEmpty">Select a demonstration above or ask NEO to build a scene.</div>
               <div class="ex3d-actions">
                 <button class="btn mini" id="ex3dExplode" title="Separate components">EXPLODE</button>
                 <button class="btn mini" id="ex3dXray" title="Toggle transparent mode">X-RAY</button>
@@ -655,7 +648,7 @@
           <h3><i></i>SYSTEM ACTIONS <small>require UI-minted approval tokens</small></h3>
           <div class="row">
             <button class="btn warn" id="btnLock">LOCK WORKSTATION</button>
-            <button class="btn bad" id="btnClose">EXIT JARVIS</button>
+            <button class="btn bad" id="btnClose">EXIT NEO</button>
             <span class="subtle">Both open a confirmation banner; the token is issued by this UI and consumed once.</span>
           </div>
         </article>
@@ -698,10 +691,10 @@
             </div>
           </article>
           <article class="panel card" data-settings-section="appearance">
-            <h3><i></i>JARVIS PERSONALITY <small>preferences stay in local app data</small></h3>
+            <h3><i></i>NEO PERSONALITY <small>preferences stay in local app data</small></h3>
             <div class="grid3">
               <label class="fld"><span>PRESET</span><select id="personalityPreset">
-                <option value="classic jarvis">Classic JARVIS</option><option value="professional">Professional</option>
+                <option value="classic jarvis">Neo Original</option><option value="professional">Professional</option>
                 <option value="friendly">Friendly</option><option value="technical">Technical</option><option value="minimal">Minimal</option>
               </select></label>
               <label class="fld"><span>RESPONSE LENGTH <b id="personalityLengthLabel">40</b></span><input type="range" id="personalityLength" min="0" max="100" value="40"></label>
@@ -746,7 +739,7 @@
             </div>
           </article>
           <article class="panel card" data-settings-section="updates">
-            <h3><i></i>JARVIS UPDATES <small>verified HTTPS release packages</small></h3>
+            <h3><i></i>NEO UPDATES <small>verified HTTPS release packages</small></h3>
             <div class="grid4">
               <div class="tile"><span>INSTALLED</span><b id="updateInstalled">—</b></div>
               <div class="tile"><span>LATEST</span><b id="updateLatest">—</b></div>
@@ -755,7 +748,7 @@
             </div>
             <div class="row" style="flex-wrap:wrap;margin-top:10px">
               <label class="fld"><span>CHANNEL</span><select id="updateChannel"><option value="stable">Stable</option><option value="beta">Beta</option><option value="development">Development</option></select></label>
-              <label class="fld check"><input type="checkbox" id="updateAuto"><span>CHECK WHEN JARVIS STARTS</span></label>
+              <label class="fld check"><input type="checkbox" id="updateAuto"><span>CHECK WHEN NEO STARTS</span></label>
               <button class="btn" id="updateSave">SAVE</button>
               <button class="btn" id="updateCheck">CHECK FOR UPDATES</button>
               <button class="btn acc" id="updateDownload">DOWNLOAD &amp; VERIFY</button>
@@ -814,6 +807,16 @@
             <h3><i></i>SYSTEM</h3>
             <div class="grid4" id="sysInfo"></div>
           </article>
+          <article class="panel card" data-settings-section="system">
+            <h3><i></i>FEEDBACK <small>saved here · email queued</small></h3>
+            <label class="fld"><span>IDEA, PROBLEM OR SUGGESTION</span><textarea id="neoFeedback" maxlength="3000" rows="3" placeholder="Tell us what happened or what would make Neo better."></textarea></label>
+            <div class="row" style="margin-top:10px"><button class="btn acc" id="neoFeedbackSend">SEND FEEDBACK</button><span class="subtle" id="neoFeedbackStatus">Feedback is saved locally and queued to the configured report email.</span></div>
+          </article>
+          <article class="panel card" data-settings-section="system">
+            <h3><i></i>ERROR EMAIL <small>redacted error summaries</small></h3>
+            <div class="row"><label class="fld grow"><span>REPORT TO</span><input id="neoErrorEmail" type="email" autocomplete="off" placeholder="Your email address"></label><button class="btn acc" id="neoErrorEmailSave">SAVE</button></div>
+            <p class="hinttext" id="neoErrorEmailStatus">Checking local email setup…</p>
+          </article>
         </div>
       </div>
     </section>
@@ -838,7 +841,7 @@
 <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
 <script>
 "use strict";
-/* ============ JARVIS NEXUS application ============ */
+/* ============ NEO NEXUS application ============ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtTime=t=>{const d=new Date((t||Date.now()/1000)*1000);return d.toTimeString().slice(0,8)};
@@ -870,7 +873,7 @@ function setChatProvider(provider,model){
   pill.title=String(model||"");
 }
 (function bootBridge(){
-  if(!window.qt||!qt.webChannelTransport){toast("Stand-alone view","Run JARVIS (python main.py) for live data.",true);return}
+  if(!window.qt||!qt.webChannelTransport){toast("Stand-alone view","Run NEO (python main.py) for live data.",true);return}
   new QWebChannel(qt.webChannelTransport,ch=>{
     bridge=ch.objects.nexus;
     bridge.resp.connect(s=>{try{const m=JSON.parse(s);const r=App.pend.get(m.req);App.pend.delete(m.req);r&&r(m.data)}catch(e){}});
@@ -893,6 +896,7 @@ function onEvent(type,data){
       if(provider&&data.provider)provider.textContent=String(data.provider).toUpperCase();
       break}
     case "selfrepair.updated":{
+      if(data.error_id&&data.status==="detected")toast("Neo detected an error",String(data.component||"App")+": "+String(data.message||"Open Self Repair for details."),true);
       const status=$("#srStatus");if(status)status.textContent=String(data.progress||data.message||data.status||"Repair status updated.");
       if(App.page==="selfrepair")refreshSelfRepair();
       break}
@@ -903,7 +907,7 @@ function onEvent(type,data){
         const detail=[String(data.reason||""),String(data.observation||"")].filter(Boolean).join(" · ");
         const row=document.createElement("div");row.className="trow";row.innerHTML="<span class='ic'>"+esc(String(data.step||"•"))+"</span><div class='grow'><b>"+esc(String(data.action||"Action"))+"</b><small>"+esc(detail||"Action finished; checking the updated window.")+"</small></div>";
         $("#computerActions").prepend(row);
-      }else if(data.status==="ask_user")$("#computerStatus").textContent="Paused · "+String(data.question||"JARVIS needs clarification before continuing.");
+      }else if(data.status==="ask_user")$("#computerStatus").textContent="Paused · "+String(data.question||"NEO needs clarification before continuing.");
       else if(data.status==="done")$("#computerStatus").textContent=String(data.message||"Task complete.");
       break}
     case "computer.finished":{
@@ -931,12 +935,12 @@ function onEvent(type,data){
       utterance.onerror=()=>{toast("Offline voice","Windows could not play its local speech voice.",true);api("voice.local.state",{state:"ERROR"})};
       window.speechSynthesis.speak(utterance);break}
     case "panel":activate(String(data.view||"home"),true);break;
-    case "content":openModal(data.title||"JARVIS","<div style='white-space:pre-wrap;line-height:1.8;color:var(--ink)'>"+esc(data.text||"")+"</div>");break;
+    case "content":openModal(data.title||"NEO","<div style='white-space:pre-wrap;line-height:1.8;color:var(--ink)'>"+esc(data.text||"")+"</div>");break;
     case "player":openModal(data.title||"Media player",
         "<video controls autoplay style='width:100%' src='"+esc(data.url)+"'></video><p class='hinttext' style='margin-top:8px'>If playback fails, open externally.</p>",
         [{label:"OPEN IN BROWSER",primary:true,fn:()=>api("files.open",{path:data.url})}]);break;
     case "player.hide":closeModal();break;
-    case "brief.image":openModal("JARVIS · image","<img class='full' src='"+(data.src||"")+"'>");break;
+    case "brief.image":openModal("NEO · image","<img class='full' src='"+(data.src||"")+"'>");break;
     case "camera.frame":{
       if(!$("#camShot")&&!$("#overlay").classList.contains("on")){
         openModal("Camera","<img id='camShot' class='full' src='"+(data.src||"")+"'>");
@@ -949,7 +953,7 @@ function onEvent(type,data){
     case "chat.delta":{
       if(App.chatLive){
         const text=String(data.text||"");
-        App.chatLive.innerHTML=esc(text)+"<small>"+esc(App.chatProvider||"JARVIS")+" · STREAMING</small>";
+        App.chatLive.innerHTML=esc(text)+"<small>"+esc(App.chatProvider||"NEO")+" · STREAMING</small>";
         $("#msgs").scrollTop=1e6;
       }
       break}
@@ -972,7 +976,7 @@ function onEvent(type,data){
       const close=$("#closeBehavior");if(close)close.value=data.close_behavior||"companion";
       break}
     case "phone":toast("Phone bridge",data.up?"connected":"disconnected");break;
-    case "reconfig":openModal("Configuration needed","<div class='setupcard'><b>RECONFIGURE JARVIS</b><p>The live session is waiting for configuration.<br>Open SETTINGS → API SECRETS, set your keys, then restart.</p></div>",
+    case "reconfig":openModal("Configuration needed","<div class='setupcard'><b>RECONFIGURE NEO</b><p>The live session is waiting for configuration.<br>Open SETTINGS → API SECRETS, set your keys, then restart.</p></div>",
         [{label:"OPEN SETTINGS",primary:true,fn:()=>{closeModal();activate("settings")}}]);break;
     case "arcs":toast("Flight route","Route overlay updated");break;
     case "study":openModal("Study mode · "+(data.action||""),"<div style='white-space:pre-wrap;color:var(--ink)'>"+esc(JSON.stringify(data.payload||{},null,1))+"</div>");break;
@@ -1140,8 +1144,8 @@ $("#sandboxWorkspace").addEventListener("change",refreshSandboxFiles);
 $("#sandboxCreate").addEventListener("click",async()=>{const r=await api("sandbox.create",{label:"Sandbox task"});if(r&&r.ok){await refreshSandbox();$("#sandboxWorkspace").value=r.workspace}else toast("Sandbox",r&&r.error||"Could not create workspace.",true)});
 $("#sandboxReset").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value;if(!id)return toast("Sandbox","Select a workspace first.",true);if(!confirm("Remove all files in this temporary workspace?"))return;const r=await api("sandbox.reset",{workspace:id});$("#sandboxOutput").textContent=r&&r.ok?"Workspace reset.":(r&&r.error)||"Reset failed.";await refreshSandbox()});
 $("#sandboxDelete").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value;if(!id)return toast("Sandbox","Select a workspace first.",true);if(!confirm("Permanently delete this temporary workspace and its contents?"))return;const r=await api("sandbox.delete",{workspace:id,confirmed:true});$("#sandboxOutput").textContent=r&&r.ok?"Workspace deleted.":(r&&r.error)||"Delete failed.";await refreshSandbox()});
-$("#sandboxImport").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value,source=$("#sandboxSource").value.trim();if(!id||!source)return toast("Sandbox","Select a workspace and enter a project folder path.",true);if(!confirm("Allow JARVIS to read this folder and copy up to 200 MB of non-secret project files into the temporary workspace? .env, keys, browser profiles, virtual environments and dependency folders are skipped."))return;const r=await api("sandbox.import",{workspace:id,source,confirmed:true});$("#sandboxOutput").textContent=r&&r.ok?"Copied "+r.files+" files into the workspace.":(r&&r.error)||"Copy failed.";await refreshSandbox()});
-$("#sandboxExport").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value,files=$$("#sandboxFiles input[data-sandbox-path]:checked").map(el=>el.dataset.sandboxPath);if(!id||!files.length)return toast("Sandbox","Select one or more files to export.",true);if(!confirm("Copy the selected workspace files to Documents\\JARVIS Exports?"))return;const r=await api("sandbox.export",{workspace:id,files,confirmed:true});$("#sandboxOutput").textContent=r&&r.ok?"Exported "+r.exported.length+" file(s) to "+r.folder:(r&&r.error)||"Export failed."});
+$("#sandboxImport").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value,source=$("#sandboxSource").value.trim();if(!id||!source)return toast("Sandbox","Select a workspace and enter a project folder path.",true);if(!confirm("Allow NEO to read this folder and copy up to 200 MB of non-secret project files into the temporary workspace? .env, keys, browser profiles, virtual environments and dependency folders are skipped."))return;const r=await api("sandbox.import",{workspace:id,source,confirmed:true});$("#sandboxOutput").textContent=r&&r.ok?"Copied "+r.files+" files into the workspace.":(r&&r.error)||"Copy failed.";await refreshSandbox()});
+$("#sandboxExport").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value,files=$$("#sandboxFiles input[data-sandbox-path]:checked").map(el=>el.dataset.sandboxPath);if(!id||!files.length)return toast("Sandbox","Select one or more files to export.",true);if(!confirm("Copy the selected workspace files to Documents\\NEO Exports?"))return;const r=await api("sandbox.export",{workspace:id,files,confirmed:true});$("#sandboxOutput").textContent=r&&r.ok?"Exported "+r.exported.length+" file(s) to "+r.folder:(r&&r.error)||"Export failed."});
 $("#sandboxRun").addEventListener("click",async()=>{const workspace=$("#sandboxWorkspace").value,image=$("#sandboxImage").value,command=$("#sandboxCommand").value.trim();if(!workspace||!image||!command)return toast("Sandbox","Select a workspace and local Docker image, then enter a command.",true);const network=$("#sandboxNetwork").checked;if(network&&!confirm("Allow this container to use the network for this run? Only the workspace folder is mounted."))return; if(/\b(pip|npm|pnpm|yarn|apt|apk|choco|winget)\s+(install|add)\b/i.test(command)&&!confirm("This command appears to install software inside the container. Continue?"))return;$("#sandboxOutput").textContent="Running in Docker…";const r=await api("sandbox.run",{workspace,image,command,network_approved:network,timeout:300});$("#sandboxOutput").textContent=(r&&r.stdout||"")+(r&&r.stderr?"\n"+r.stderr:"")||((r&&r.ok)?"Task completed with no output.":(r&&r.error)||"Task failed.");await refreshSandbox()});
 $("#sandboxStop").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value;if(!id)return;const r=await api("sandbox.stop",{workspace:id});$("#sandboxOutput").textContent=(r&&r.message)||"Stopping task…"});
 /* ---- SELF REPAIR ---- */
@@ -1235,7 +1239,7 @@ async function srAction(command,payload){
 $("#srScan").addEventListener("click",()=>srAction("scan"));
 $("#srDiagnose").addEventListener("click",()=>{
   if(!App.selfrepair.selectedError){srSetStatus("Select an error first.",true);return}
-  if(!window.confirm("Analyze this sanitized error record and a short source excerpt with Gemini when online? If Gemini is unavailable, JARVIS may use configured local Ollama. The AI result is unverified."))return;
+  if(!window.confirm("Analyze this sanitized error record and a short source excerpt with Gemini when online? If Gemini is unavailable, NEO may use configured local Ollama. The AI result is unverified."))return;
   srAction("diagnose",{error_id:App.selfrepair.selectedError});
 });
 $("#srRepair").addEventListener("click",()=>srAction("repair"));
@@ -1254,7 +1258,7 @@ $("#srRollback").addEventListener("click",()=>$("#srSnapshot").value?
 $("#srLogs").addEventListener("click",async()=>{
   const r=await api("selfrepair.logs",{limit:200});
   if(!r||!r.ok){srSetStatus((r&&r.error)||"Could not read logs.",true);return}
-  openModal("JARVIS · recent logs","<pre style='white-space:pre-wrap;max-height:65vh;overflow:auto'>"+esc((r.lines||[]).join("\n"))+"</pre>");
+  openModal("NEO · recent logs","<pre style='white-space:pre-wrap;max-height:65vh;overflow:auto'>"+esc((r.lines||[]).join("\n"))+"</pre>");
 });
 $("#srExport").addEventListener("click",async()=>{
   const r=await api("selfrepair.export",{});
@@ -1287,7 +1291,7 @@ async function refreshAll(){
     if(u&&u.ok&&u.auto_check){
       api("updates.check",{}).then(update=>{
         if(update&&update.ok&&update.available)
-          toast("JARVIS update available","Version "+update.latest_version+" · open Settings → JARVIS Updates.");
+          toast("NEO update available","Version "+update.latest_version+" · open Settings → NEO Updates.");
       });
     }
   });
@@ -1550,7 +1554,7 @@ PAGE_LOADERS.chat=async function(){
         if(row.role==="assistant"&&lastUser)attachKeep(msg,lastUser,String(row.text||""));
       }
     }else{
-      $("#msgs").innerHTML=`<div class='msg ai'>Chat uses Gemini first, then your configured NVIDIA, OpenAI, or Anthropic provider. When offline, it goes straight to your installed Ollama model. Voice sessions continue separately in the background.<small>JARVIS</small></div>`;
+      $("#msgs").innerHTML=`<div class='msg ai'>Chat uses Gemini first, then your configured NVIDIA, OpenAI, or Anthropic provider. When offline, it goes straight to your installed Ollama model. Voice sessions continue separately in the background.<small>NEO</small></div>`;
     }
   }
 };
@@ -1591,7 +1595,7 @@ async function sendChat(){
   App.chatLive=null;
   App.chatBusy=false;
   $("#chatSend").disabled=false;
-  if(r.ok){App.chatProvider=String(r.provider||"");setChatProvider(r.provider,r.model);tl.innerHTML=esc(r.reply||"")+"<small>"+esc(String(r.provider||"JARVIS").toUpperCase())+"</small>";attachKeep(tl,text,String(r.reply||""))}
+  if(r.ok){App.chatProvider=String(r.provider||"");setChatProvider(r.provider,r.model);tl.innerHTML=esc(r.reply||"")+"<small>"+esc(String(r.provider||"NEO").toUpperCase())+"</small>";attachKeep(tl,text,String(r.reply||""))}
   else{tl.className="msg err";tl.textContent=r.error||"Chat failed";toast("Chat",r.error||"failed",true)}
 }
 $("#chatSend").addEventListener("click",sendChat);
@@ -1621,7 +1625,7 @@ $("#voskSaveModel").addEventListener("click",async()=>{
   const button=$("#voskSaveModel");button.disabled=true;
   const result=await api("voice.local.configure",{model_path:$("#voskModelPath").value});
   button.disabled=false;
-  if(result.ok){$("#localVoiceStatus").textContent="READY · VOSK + OLLAMA · LOCAL ONLY";toast("Offline voice","Vosk model is ready. Recognition and replies stay on this PC.")}
+  if(result.ok){await loadVoice();toast("Offline voice","Checking Vosk and the local AI model.")}
   else toast("Offline voice",result.error||"Could not set the model folder.",true);
 });
 $("#localVoiceBtn").addEventListener("click",async()=>{
@@ -2000,14 +2004,14 @@ $("#updateDownload").addEventListener("click",async()=>{
   },650);
 });
 $("#updateInstall").addEventListener("click",async()=>{
-  if(!window.confirm("Open the verified JARVIS installer now? It may close the running application."))return;
+  if(!window.confirm("Open the verified NEO installer now? It may close the running application."))return;
   const r=await api("updates.install",{});
   $("#updateStatus").textContent=(r&&r.message)||(r&&r.error)||"Installer could not be opened.";
 });
 $("#updateNotes").addEventListener("click",async()=>{
   const r=await api("updates.status",{});
   const notes=r&&r.latest&&r.latest.release_notes;
-  openModal("JARVIS · release notes","<pre style='white-space:pre-wrap;max-height:65vh;overflow:auto'>"+esc(notes||"No release notes are available yet.")+"</pre>");
+  openModal("NEO · release notes","<pre style='white-space:pre-wrap;max-height:65vh;overflow:auto'>"+esc(notes||"No release notes are available yet.")+"</pre>");
 });
 let activeSettingsTab="ai";
 function selectSettingsTab(name){
@@ -2026,7 +2030,7 @@ $$('#page-settings [data-settings-tab]').forEach(tab=>
 PAGE_LOADERS.settings=async function(){
   selectSettingsTab(activeSettingsTab);
   loadSecrets();loadPerms();loadAutonomy();sysInfo();loadTheme();loadPersonality();
-  loadUpdateSettings();
+  loadUpdateSettings();loadNeoErrorEmail();
   const routing=await api("settings.getAIRouting",{});
   if(routing&&routing.ok){
     $("#aiRoutingMode").value=routing.mode||"automatic";
@@ -2235,7 +2239,7 @@ async function testApiProvider(provider,activate=false){
     });
     if(!route||!route.ok){hint.textContent=(route&&route.error)||"NVIDIA passed its test but could not be activated.";return}
     $("#aiRoutingMode").value="nvidia";
-    hint.textContent="NVIDIA API is connected and active for JARVIS chat.";
+    hint.textContent="NVIDIA API is connected and active for NEO chat.";
     toast("NVIDIA API","Connection confirmed and NVIDIA is active.");
     return;
   }
@@ -2410,6 +2414,33 @@ setAccent("#3fe7ff");
   document.body.classList.add("boot-sequence");
   setTimeout(finish,2850);
 })();
+const feedbackButton=$("#neoFeedbackSend");
+if(feedbackButton)feedbackButton.addEventListener("click",async()=>{
+  const field=$("#neoFeedback"),status=$("#neoFeedbackStatus");
+  feedbackButton.disabled=true;status.textContent="Saving here and queuing email…";
+  try{
+    const result=await api("feedback.submit",{message:field.value});
+    status.textContent=result&&result.ok?result.message:(result&&result.error)||"Feedback could not be saved.";
+    if(result&&result.ok)field.value="";
+  }catch(_){status.textContent="Feedback could not be saved. Please try again."}
+  finally{feedbackButton.disabled=false}
+});
+async function loadNeoErrorEmail(){
+  let result;
+  try{result=await api("error_report.status",{})}catch(_){$("#neoErrorEmailStatus").textContent="Error email status is unavailable.";return}
+  if(!result||!result.ok){$("#neoErrorEmailStatus").textContent="Error email status is unavailable.";return}
+  $("#neoErrorEmail").value=result.recipient||"";
+  const waiting=(result.pending||0)+(result.queued||0);
+  $("#neoErrorEmailStatus").textContent=result.enabled?(result.last_error?"Last email attempt failed ("+result.last_error+"). "+waiting+" report(s) queued locally.":waiting?waiting+" redacted report(s) queued for email delivery.":result.last_sent?"Configured · last report sent "+result.last_sent:"Configured · reports send when the internet connection is available."):result.recipient?"Recipient saved. Add SMTP details in local email settings to activate delivery.":"Choose a destination; Neo will use the existing local email setup.";
+}
+$("#neoErrorEmailSave").addEventListener("click",async()=>{
+  const status=$("#neoErrorEmailStatus");status.textContent="Saving in local app settings…";
+  try{
+    const result=await api("error_report.set_recipient",{recipient:$("#neoErrorEmail").value});
+    if(result&&result.ok){toast("Error email","Recipient saved privately on this PC.");await loadNeoErrorEmail()}
+    else status.textContent=(result&&result.error)||"Could not save the recipient.";
+  }catch(_){status.textContent="Could not save the recipient. Please try again."}
+});
 </script>
 <script type="module" src="three_explain.js"></script>
 </body>

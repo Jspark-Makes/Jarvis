@@ -4,6 +4,7 @@ config/release.json
 config/update.json
 config/api_keys.*.json
 config/email_config.json
+config/error_reporting.json
 # OpenSky client credentials (clientId/clientSecret) — a live account secret.
 credentials.json
 credentials.*.json
@@ -66,5 +67,6 @@ Thumbs.db
 desktop.ini
 *.bak
 logs/
+feedback/
 generated_docs/
 jarvis.lock

@@ -14,24 +14,14 @@ DESIGN
     After detection, a short "open" window lets the real request through, then the
     gate re-closes.
 
-    Detection is a battery of optional, local-only backends, tried in order of
-    quality. Each is entirely optional — absence is a normal state, not an error:
-
-      1. Porcupine (pvporcupine) — best accuracy, needs an access key
-      2. Vosk (vosk)             — offline STT, needs a small model dir
-      3. Energy+phrase heuristic  — always available, least accurate
-
-    The heuristic exists so the feature is never "available only if you install
-    extra stuff." It is deliberately conservative: it needs a sustained loud
-    utterance AND, when a cheap offline recogniser can confirm, the phrase. False
-    negatives (you had to say it twice) are far better than false positives
-    (it woke up during a phone call).
+    Vosk provides local phrase recognition. If the recognizer or its model is
+    unavailable, the gate stays closed; audio energy alone never opens it.
 
     Nothing here sends audio anywhere. That is the whole point.
 
 CONFIG (api_keys.json)
     wake_word_enabled : bool   — gate on/off (HUD toggle writes this)
-    wake_word_phrase  : str    — default "jarvis"
+    wake_word_phrase  : str    — fixed to "neo"
 
 THREADING
     detect() is called from the PortAudio callback thread and does only local,
@@ -42,17 +32,13 @@ from __future__ import annotations
 
 import threading
 import time
+import re
 
-_DEFAULT_PHRASE = "jarvis"
+_DEFAULT_PHRASE = "neo"
 
 # How long the gate stays open after a detection, letting a full spoken request
-# through before re-arming. Long enough for "Hey JARVIS, what's the weather?",
-# short enough that it isn't open all session.
+# through before re-arming.
 _OPEN_WINDOW_SECS = 12.0
-
-# The heuristic branch only fires after this much continuous energy above
-# threshold, to reject incidental noise (a cough, a door).
-_MIN_UTTERANCE_SECS = 0.35
 
 _lock = threading.Lock()
 _state = {
@@ -96,19 +82,6 @@ def close_gate() -> None:
         _state["open_until"] = 0.0
 
 
-def _energy_score(samples) -> float:
-    """Normalised RMS of an int16 frame, 0..1. Cheap and backend-free."""
-    try:
-        import numpy as np
-        arr = np.frombuffer(samples, dtype=np.int16).astype("float32")
-        if arr.size == 0:
-            return 0.0
-        rms = float(np.sqrt((arr ** 2).mean()))
-        return min(1.0, rms / 32768.0 * 8.0)   # scale so normal speech ~0.3-0.7
-    except Exception:
-        return 0.0
-
-
 # ── optional recogniser backends (each may simply be absent) ──────────────────
 
 _recognizer = None
@@ -135,7 +108,8 @@ def _get_recognizer():
 
 
 def _text_contains_phrase(text: str, phrase: str) -> bool:
-    return phrase.lower() in (text or "").lower()
+    return bool(re.search(r"\b" + re.escape(phrase.lower()) + r"\b",
+                          (text or "").lower()))
 
 
 def detect(samples, sample_rate: int = 16000) -> bool:
@@ -162,25 +136,8 @@ def detect(samples, sample_rate: int = 16000) -> bool:
                     hit = True
         except Exception:
             pass
-    else:
-        # Heuristic floor: sustained loud speech, and (if the phrase happens to
-        # be a single short word) nothing more we can verify locally. This keeps
-        # the feature usable without any install; it is intentionally easy to
-        # trigger rather than easy to false-trigger.
-        score = _energy_score(samples)
-        if score >= 0.18:
-            with _lock:
-                # Require a couple of consecutive loud frames' worth of time.
-                _state.setdefault("_loud_since", 0.0)
-                now = time.monotonic()
-                if not _state["_loud_since"]:
-                    _state["_loud_since"] = now
-                elif (now - _state["_loud_since"]) >= _MIN_UTTERANCE_SECS:
-                    hit = True
-                    _state["_loud_since"] = 0.0
-        else:
-            with _lock:
-                _state["_loud_since"] = 0.0
+    # Fail closed: loud audio is not proof that the user said the wake phrase.
+    # If Vosk/model setup is unavailable, keep the microphone gated.
 
     if hit:
         with _lock:
@@ -194,7 +151,7 @@ def backend_name() -> str:
     rec = _get_recognizer()
     if rec and rec[0] == "vosk":
         return "vosk"
-    return "energy-heuristic"
+    return "unavailable"
 
 
 def status() -> dict:

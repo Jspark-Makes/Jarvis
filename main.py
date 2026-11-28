@@ -45,6 +45,7 @@ if _platform.system() == "Windows":
 # ─────────────────────────────────────────────────────────────────────────────
 
 import asyncio
+from contextlib import asynccontextmanager
 import re
 import threading
 import time
@@ -189,7 +190,7 @@ monitor_check_all   = _lazy("actions.background_monitor", "check_all")
 _fetch_news_sync    = _lazy("actions.web_search", "_news")
 from memory.config_manager     import (
     get_brief_enabled, get_voice, get_input_device, get_output_device,
-    get_noise_gate_enabled, get_noise_gate_level, get_always_listening,
+    get_noise_gate_enabled, get_noise_gate_level,
 )
 from core.plugin_loader        import discover_plugins
 from core.tool_declarations    import TOOL_DECLARATIONS
@@ -288,6 +289,23 @@ API_CONFIG_PATH = USER_DATA_DIR / "config" / "api_keys.json"
 PROMPT_PATH     = BASE_DIR / "core" / "prompt.txt"
 LIVE_MODEL          = "gemini-3.8-live"
 LIVE_API_VERSION    = "v1beta"
+LIVE_CONNECT_TIMEOUT = 15.0
+
+
+@asynccontextmanager
+async def _live_connection(client, *, model: str, config):
+    """Bound the WebSocket handshake so missing internet cannot leave voice stuck."""
+    context = client.aio.live.connect(model=model, config=config)
+    session = await asyncio.wait_for(
+        context.__aenter__(), timeout=LIVE_CONNECT_TIMEOUT
+    )
+    try:
+        yield session
+    except BaseException as exc:
+        if not await context.__aexit__(type(exc), exc, exc.__traceback__):
+            raise
+    else:
+        await context.__aexit__(None, None, None)
 CHANNELS            = 1
 SEND_SAMPLE_RATE    = 16000
 RECEIVE_SAMPLE_RATE = 24000
@@ -342,7 +360,7 @@ def _load_system_prompt() -> str:
         return PROMPT_PATH.read_text(encoding="utf-8")
     except Exception:
         return (
-            "You are JARVIS, Tony Stark's AI assistant. "
+            "You are Neo, a private desktop AI assistant created by Jspark-Makes. "
             "Be concise, direct, and always use the provided tools to complete tasks. "
             "Never simulate or guess results — always call the appropriate tool."
         )
@@ -377,7 +395,7 @@ class JarvisLive:
     def __init__(self, ui: JarvisUI):
         app_logging.event("session_init")
         self.ui             = ui
-        self._asst_name     = "JARVIS"   # updated each session from config
+        self._asst_name     = "Neo"   # fixed product name
         self.session              = None
         self.audio_in_queue       = None
         self.out_queue            = None
@@ -482,23 +500,16 @@ class JarvisLive:
         except Exception:
             pass
         try:
-            # 🎧 Always-listening (the default experience): the microphone streams
-            # continuously and JARVIS hears what is spoken to it without a wake
-            # phrase. The wake-word gate is a privacy mode for users who want the
-            # stronger guarantee that no audio leaves until they address it — so
-            # when always_listening is on it force-disables the gate regardless
-            # of any stale wake_word_enabled value in the config.
-            try:
-                _always = get_always_listening()
-            except Exception:
-                _always = True
-            if _always:
-                wake_word.configure(False)
-            else:
-                wake_word.configure(
-                    bool(_cfg.get("wake_word_enabled", False)),
-                    str(_cfg.get("wake_word_phrase", "") or ""),
-                )
+            # Only forward microphone audio after locally hearing Neo's wake word.
+            wake_word.configure(True, "neo")
+            if _cfg.get("wake_word_phrase") != "neo" or not _cfg.get("wake_word_enabled"):
+                _cfg["wake_word_phrase"] = "neo"
+                _cfg["wake_word_enabled"] = True
+                try:
+                    from memory.config_manager import CONFIG_FILE
+                    CONFIG_FILE.write_text(json.dumps(_cfg, indent=4), encoding="utf-8")
+                except Exception:
+                    pass
         except Exception as e:
             print(f"[WakeWord] config load failed: {e}")
         try:
@@ -882,7 +893,7 @@ class JarvisLive:
         try:
             handled = command_router.route(text)
             if handled:
-                self.ui.write_log(f"JARVIS: {handled}")
+                self.ui.write_log(f"Neo: {handled}")
                 self.speak(handled)
                 return
         except Exception as _route_err:
@@ -927,7 +938,7 @@ class JarvisLive:
         if self._shutdown_requested:
             return
         self._shutdown_requested = True
-        self.ui.write_log("SYS: Goodbye requested; closing JARVIS.")
+        self.ui.write_log("SYS: Goodbye requested; closing Neo.")
         loop = self._loop
         if loop is None or not loop.is_running():
             self.ui.write_log(f"{self._asst_name}: Goodbye.")
@@ -1017,7 +1028,7 @@ class JarvisLive:
                     self.speak(local_fallback.format_result_for_speech(
                         reply.get("name", ""), out))
                 elif reply.get("type") == "text" and reply.get("text"):
-                    self.ui.write_log(f"JARVIS: {reply['text']}")
+                    self.ui.write_log(f"Neo: {reply['text']}")
                     self.speak(reply["text"])
                 else:
                     self.ui.write_log("ERR: Offline model returned an empty reply.")
@@ -1136,6 +1147,12 @@ class JarvisLive:
                     engine.stop()
             except Exception as exc:
                 self.ui.write_log(f"ERR: Offline voice output failed: {exc}")
+                try:
+                    self.ui.speak_local(text[:1800])
+                except Exception as fallback_exc:
+                    self.ui.write_log(
+                        f"ERR: Local speech fallback failed: {type(fallback_exc).__name__}"
+                    )
             finally:
                 self.set_speaking(False)
 
@@ -1153,10 +1170,10 @@ class JarvisLive:
         # Load customization from config
         try:
             _cfg = json.loads(open(API_CONFIG_PATH, encoding="utf-8").read())
-            self._asst_name = (_cfg.get("assistant_name") or "JARVIS").strip()
+            self._asst_name = "Neo"
             _user_name = (_cfg.get("user_name") or "").strip()
         except Exception:
-            self._asst_name = "JARVIS"
+            self._asst_name = "Neo"
             _user_name = ""
 
         memory     = load_memory()
@@ -1188,6 +1205,28 @@ class JarvisLive:
         )
 
         parts = [time_ctx, identity_ctx]
+
+        # The attached function schemas are the live source of truth; add the
+        # currently enabled plugin names so Neo can explain what is available.
+        try:
+            enabled_plugins = [str(item["name"]) for item in self._plugin_registry.list_for_ui()
+                               if item.get("valid") and item.get("enabled")]
+            controller = getattr(self.ui, "_launcher_controller", None)
+            adapter = getattr(controller, "gestures", None)
+            gesture_state = ("available" if adapter and adapter.availability()[0]
+                             else "unavailable or missing optional dependencies")
+            parts.append(
+                "[LIVE CAPABILITY REGISTRY]\n"
+                "Use only function tools attached to this session and enabled plugins listed below. "
+                "Each tool description explains how to use it; check its result before claiming success. "
+                f"Enabled plugins: {', '.join(enabled_plugins) or 'none'}.\n"
+                f"Hand gestures: {gesture_state}. To open the control panel, call open_panel with view='gestures'. "
+                "The camera is opt-in: the user must approve it in the panel; use the same panel to stop it. "
+                "Do not claim hand tracking is active unless its status confirms it.\n"
+            )
+        except Exception:
+            # Tool schemas remain authoritative even if optional UI status fails.
+            pass
 
         # SOUL.md — the user's own standing instructions. Read from disk on every
         # connect so editing the file takes effect on the next session with no
@@ -1383,6 +1422,12 @@ class JarvisLive:
                     shown = bool(getattr(floating, "visible", False))
                     return ("Dynamic Island shown — drag it anywhere, click it to chat, Win+J hides it."
                             if shown else "Dynamic Island hidden — press Win+J to summon it.")
+                if view in {"gesture", "gestures", "hand gesture", "hand gestures", "gesture mode"}:
+                    island = getattr(self.ui, "_floating", None)
+                    if island is None:
+                        return "The hand-gesture panel is unavailable in this session."
+                    island.open_panel("gestures")
+                    return "Opened hand gestures. Use its button to enable the camera; Neo asks before turning it on."
                 ALIASES = {
                     "system status": "monitor", "status": "monitor", "monitor": "monitor",
                     "earthquake": "quakes", "earthquakes": "quakes",
@@ -2141,7 +2186,7 @@ class JarvisLive:
                 )
 
                 async with (
-                    client.aio.live.connect(model=LIVE_MODEL, config=config) as session,
+                    _live_connection(client, model=LIVE_MODEL, config=config) as session,
                     asyncio.TaskGroup() as tg,
                 ):
                     self.session          = session
@@ -2165,7 +2210,7 @@ class JarvisLive:
                         # is the whole point, and it is invisible otherwise.
                         self.ui.write_log("SYS: Reconnected — conversation restored.")
                     self.ui.set_state("LISTENING")
-                    self.ui.write_log("SYS: JARVIS online.")
+                    self.ui.write_log("SYS: Neo online.")
                     self._replay_pending_text()   # bound to THIS session, below
 
                     if self._dashboard:
@@ -2220,7 +2265,7 @@ class JarvisLive:
                 # NameError on every drop that reached it — the handle-clearing
                 # path could never run, and the dead handle was replayed on every
                 # retry, the exact failure the block exists to prevent.
-                err_str = str(e)
+                err_str = f"{type(e).__name__}: {e}"
 
                 # Only clear a handle when this attempt actually used it and
                 # the nested server error identifies a rejected handle (or an
@@ -2296,10 +2341,11 @@ class JarvisLive:
                 is_transient = _is_transient_disconnect(e)
 
                 # Network / timeout errors — log clearly and back off
-                is_net_err = is_transient or any(k in err_str for k in (
+                is_net_err = (is_transient or isinstance(e, TimeoutError)
+                              or any(k in err_str for k in (
                     "TimeoutError", "timed out", "getaddrinfo", "CancelledError",
                     "ConnectionRefusedError", "OSError", "Cannot connect",
-                ))
+                )))
                 if _is_invalid_live_request(e):
                     self._conn_backoff = 60
                     self.ui.write_log(
@@ -2318,6 +2364,11 @@ class JarvisLive:
                         self.ui.write_log(
                             f"NET: Cannot reach Gemini — DNS lookup failed. "
                             f"Check your internet/VPN/filter, retrying in {_conn_backoff}s."
+                        )
+                    elif isinstance(e, TimeoutError):
+                        self.ui.write_log(
+                            f"NET: Gemini connection timed out — retrying in {_conn_backoff}s. "
+                            "Use Offline Voice in the Voice panel if Ollama is running."
                         )
                     else:
                         self.ui.write_log(
@@ -2374,7 +2425,7 @@ def main():
             app_logging.event("app_shutdown", reason="keyboard_interrupt")
         except Exception as error:
             app_logging.exception("JARVIS background runtime failed", error)
-            ui.write_log(f"ERR: JARVIS stopped safely: {type(error).__name__}")
+            ui.write_log(f"ERR: Neo stopped safely: {type(error).__name__}")
         finally:
             try:
                 jarvis.stop_mind()

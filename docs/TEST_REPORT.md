@@ -2,6 +2,22 @@
 
 Date: 2026-11-20
 
+## Neo voice, reporting and feedback update (2026-11-28)
+
+- Error reporting stores sanitized findings in the local self-repair history;
+  reports are delivered asynchronously through the existing local SMTP setup,
+  with unsent summaries queued locally for retry.
+- Feedback is saved locally and queued to the configured error-report email.
+  API keys, passwords, stack traces and unrelated conversation content are not
+  included in the email. No live email was sent during this test run.
+- Feedback and email reporter tests: **11 passed**. Related voice, wake-word,
+  and UI tests: **76 passed, 3 deselected**; the deselected async socket tests
+  cannot complete in this restricted Windows runner.
+- Offline voice verification: **38/38 checks passed**. Diagnostics: **21
+  healthy, 0 repairs**. Live Gemini, Ollama, SMTP delivery, and audible speech
+  were not verified; network DNS/Ollama availability and this host's asyncio
+  socket restrictions prevent claiming end-to-end voice or email delivery.
+
 ## Gesture stability and install refresh (2026-11-28)
 
 - Gesture and NEXUS panel tests: **52 passed, 1 skipped**. The skipped test
@@ -175,3 +191,13 @@ multi-monitor behavior, and the packaged EXE were not verified in this run.
   API keys, local Ollama models, and FFmpeg are not embedded; they remain
   user-provided/local dependencies. The package does not include `.env` or
   credentials. Live cloud first-token latency was not measured.
+
+## Neo identity, wake word and reporting (2026-11-28)
+
+- Focused wake word, gesture panel, flight/map, and error-report tests: **92 passed, 1 skipped**. The skip is the optional camera-dependent gesture test.
+- Project self-check: **21 checks passed, 0 repairs needed**.
+- Inline dashboard JavaScript syntax check passed. The onedir build completed at `dist/Neo/Neo.exe` (Neo 0.1.9); the N icon, UI, logo image and Vosk model are bundled.
+- The live SMTP test could not resolve the configured Gmail host in this environment (`gaierror`). SMTP settings and the recipient are configured locally; failed report summaries are queued for a later retry and stay in Self Repair.
+- A live OpenSky fetch could not reach its token service here. Flight/map transformation and panel tests pass; live aircraft data was not verified.
+- The complete test suite was stopped because a Windows async test hung while creating its Proactor event-loop socket pair (`socket.accept`); no assertion failure was reported before the hang.
+- Inno Setup is not installed, so no setup installer was produced. The existing installer was not modified.

@@ -1,8 +1,8 @@
 # Windows build
 
-JARVIS targets Windows 11 x64 and uses the existing PySide6/NEXUS interface.
+Neo targets Windows 11 x64 and uses the existing PySide6/NEXUS interface.
 The release is a PyInstaller onedir app wrapped by an Inno Setup installer.
-The icon and Windows product version are in config/jarvis.ico and
+The icon and Windows product version are in config/neo.ico and
 packaging/version_info.txt.
 
 ## Prerequisites
@@ -25,7 +25,7 @@ From PowerShell at the project root, run:
     .\scripts\build_windows.ps1
 
 The script installs declared runtime, webcam gesture, and build dependencies,
-runs project diagnostics and pytest, builds `dist\JARVIS\JARVIS.exe`, then
+runs project diagnostics and pytest, builds `dist\Neo\Neo.exe`, then
 creates the installer under `dist\installer`. It stops at the first failed
 gate. Inno Setup 6 is required only for the installer step.
 For a hosted updater build, pass the GitHub repository:

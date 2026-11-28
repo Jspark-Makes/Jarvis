@@ -176,7 +176,7 @@ class TestIslandBridge(unittest.TestCase):
 
     def test_defaults(self):
         b = _bridge()
-        self.assertEqual(b.statusText, "JARVIS ONLINE")
+        self.assertEqual(b.statusText, "NEO ONLINE")
         self.assertEqual(b.stateWord, "ONLINE")
         self.assertFalse(b.islandVisible)
         self.assertFalse(b.muted)
@@ -188,7 +188,7 @@ class TestIslandBridge(unittest.TestCase):
         b = _bridge()
         b.note_state("LISTENED")
         self.assertEqual(b.stateWord, "LISTENING")
-        self.assertEqual(b.statusText, "JARVIS LISTENING")
+        self.assertEqual(b.statusText, "NEO LISTENING")
         b.note_state("DISCONNECTED")
         self.assertEqual(b.stateWord, "IDLE")
 
@@ -199,7 +199,7 @@ class TestIslandBridge(unittest.TestCase):
         # past the 6-second window the pool word returns
         b._log_until = time.time() - 1
         b._recompute_status()
-        self.assertEqual(b.statusText, "JARVIS ONLINE")
+        self.assertEqual(b.statusText, "NEO ONLINE")
 
     def test_audio_level_is_sampled_and_clamped(self):
         b = _bridge()
@@ -392,7 +392,7 @@ class TestIslandShell(unittest.TestCase):
         cls.position_settings = _position_settings_snapshot()
         api = _StubAPI({
             "settings.getPrefs": {"ok": True, "user_name": "GURU",
-                                  "assistant_name": "JARVIS"},
+                                  "assistant_name": "NEO"},
             "agents": {"ok": True, "agents": []},
             "telemetry": {"ok": True, "telemetry": {"cpu": 5, "ram_pct": 40}},
             "ui.plugins": {"ok": True, "plugins": []},

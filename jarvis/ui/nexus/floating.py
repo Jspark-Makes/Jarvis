@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Coucou-style floating top panel for JARVIS NEXUS.
+"""Coucou-style floating top panel for Neo NEXUS.
 
 **DEPRECATED — superseded by ``island.py`` (the Dynamic Island).**
 No longer imported by ``window.py``; kept only as a design-token reference.
@@ -172,7 +172,7 @@ class FloatingBar(QWidget):
         log_shown = bool(self._log_line) and time.time() < self._log_until
         p.setFont(name_font)
         p.setPen(QColor("#e8ffff"))
-        p.drawText(QRectF(58, 16, 130, 20), Qt.AlignVCenter, "JARVIS")
+        p.drawText(QRectF(58, 16, 130, 20), Qt.AlignVCenter, "NEO")
         p.setFont(st_font)
         state_text = self._log_line if log_shown else self.state_word
         p.setPen(color if not log_shown else tint(accent, 204))
@@ -295,7 +295,7 @@ class FloatingBar(QWidget):
             "QMenu{background:#07131c;color:#cfeeff;border:1px solid"
             " #1d5e6e;font-family:Consolas;} QMenu::item{padding:6px 18px;}"
             "QMenu::item:selected{background:#0d3540;}")
-        menu.addAction("Open JARVIS", self.on_click)
+        menu.addAction("Open Neo", self.on_click)
         menu.addAction("Hide floating console", self.hide)
         menu.exec(gpos)
 

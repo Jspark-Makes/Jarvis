@@ -52,9 +52,9 @@ jobs:
       - name: Create checksum manifest
         shell: pwsh
         run: |
-          $installer = Resolve-Path "dist/installer/JARVIS-Setup-$env:VERSION.exe"
+          $installer = Resolve-Path "dist/installer/Neo-Setup-$env:VERSION.exe"
           $sha = (Get-FileHash -Algorithm SHA256 $installer).Hash.ToLower()
-          $url = "https://github.com/${{ github.repository }}/releases/download/v$env:VERSION/JARVIS-Setup-$env:VERSION.exe"
+          $url = "https://github.com/${{ github.repository }}/releases/download/v$env:VERSION/Neo-Setup-$env:VERSION.exe"
           $notes = Get-Content docs/CHANGELOG.md -Raw
           $manifest = @{
             version = $env:VERSION
@@ -72,7 +72,7 @@ jobs:
         env:
           GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
         run: |
-          $releaseArgs = @("release", "create", "${{ github.ref_name }}", "dist/installer/JARVIS-Setup-$env:VERSION.exe", "dist/jarvis-update.json", "--generate-notes")
+          $releaseArgs = @("release", "create", "${{ github.ref_name }}", "dist/installer/Neo-Setup-$env:VERSION.exe", "dist/jarvis-update.json", "--generate-notes")
           if ($env:VERSION -match "-") { $releaseArgs += "--prerelease" }
           gh @releaseArgs
       - name: Upload build artifacts
@@ -81,6 +81,6 @@ jobs:
         with:
           name: jarvis-windows-${{ github.ref_name }}
           path: |
-            dist/installer/JARVIS-Setup-*.exe
+            dist/installer/Neo-Setup-*.exe
             dist/jarvis-update.json
           if-no-files-found: ignore

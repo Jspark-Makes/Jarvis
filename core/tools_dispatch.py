@@ -478,7 +478,14 @@ async def execute_tool(host, fc):
         elif name == "open_panel":
             # The floating companion is a native window, not a WebEngine panel.
             view = str(args.get("view") or "").strip().lower()
-            if view in {"floating", "float", "floating ui", "floating console", "companion", "mini jarvis", "mini window", "floating window"}:
+            if view in {"gesture", "gestures", "hand gesture", "hand gestures", "gesture mode"}:
+                island = getattr(host.ui, "_floating", None)
+                if island is None:
+                    result = "The hand-gesture panel is unavailable in this session."
+                else:
+                    island.open_panel("gestures")
+                    result = "Opened hand gestures. Use its button to enable the camera; consent is required."
+            elif view in {"floating", "float", "floating ui", "floating console", "companion", "mini jarvis", "mini window", "floating window"}:
                 if getattr(host.ui, "_floating", None) is None:
                     result = "The floating JARVIS companion is unavailable in this session."
                 else:
@@ -842,15 +849,15 @@ async def execute_tool(host, fc):
             #17 — toggle the local wake-word gate.
             action = str(args.get("action", "status")).lower().strip()
             if action == "enable":
-                phrase = str(args.get("phrase", "") or "").strip()
+                phrase = "neo"
                 wake_word.configure(True, phrase)
                 host._persist_wake_word(True, phrase)
                 result = (f"Wake word on — I'll ignore the microphone until you say "
                           f"'{wake_word.status()['phrase']}'. Nothing is sent until then.")
             elif action == "disable":
-                wake_word.configure(False)
-                host._persist_wake_word(False, "")
-                result = "Wake word off — I'm listening normally again."
+                wake_word.configure(True, "neo")
+                host._persist_wake_word(True, "neo")
+                result = "Neo keeps the microphone gated until you say 'Neo'."
             else:
                 st = wake_word.status()
                 result = (f"Wake word is {'ON' if st['enabled'] else 'OFF'} "

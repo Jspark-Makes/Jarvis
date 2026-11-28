@@ -1,5 +1,19 @@
 # JARVIS Changelog
 
+## 2026-11-28 — 0.1.10
+
+- Record UI-reported errors in the local self-repair history and send only
+  redacted summaries through the existing configured email account; failed
+  sends are queued locally for retry.
+- Save feedback privately on this PC and queue a redacted email copy using
+  the local error-report destination; show a recoverable message if saving
+  fails, without leaving the send button disabled.
+- Improve Neo branding and voice failure reporting, including a bounded Gemini
+  live connection attempt and a local speech fallback.
+- Add the static Neo product website and GitHub Pages deployment workflow.
+- Verification is limited to focused tests and local diagnostics; live cloud,
+  email delivery, and audio output depend on this PC's network and setup.
+
 ## 2026-11-28 — Gesture stability follow-up
 
 - Smooth pointing coordinates and require stable frames before gesture

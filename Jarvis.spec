@@ -39,7 +39,7 @@ for package in ("jarvis", "core", "intelligence", "plugins", "jarvis_core", "act
 
 datas += [
     (str(root / "jarvis" / "ui" / "nexus"), "jarvis/ui/nexus"),
-    (str(root / "config" / "jarvis.ico"), "config"),
+    (str(root / "config" / "neo.ico"), "config"),
     (str(root / "SOUL.md"), "."),
     (str(root / "plugins"), "plugins"),
 ]
@@ -58,10 +58,10 @@ a = Analysis(
 )
 pyz = PYZ(a.pure)
 exe = EXE(
-    pyz, a.scripts, [], exclude_binaries=True, name="JARVIS",
+    pyz, a.scripts, [], exclude_binaries=True, name="Neo",
     debug=False, bootloader_ignore_signals=False, strip=False, upx=False,
     console=False, disable_windowed_traceback=True,
-    icon=str(root / "config" / "jarvis.ico"),
+    icon=str(root / "config" / "neo.ico"),
     version=str(root / "packaging" / "version_info.txt"),
 )
-coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="JARVIS")
+coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="Neo")

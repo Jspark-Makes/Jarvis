@@ -1,4 +1,4 @@
-// JARVIS Dynamic Island — Qt Quick
+// Neo Dynamic Island — Qt Quick
 // Compact pill (icon + status + waveform) that expands on click / Win+J
 // into the full companion: robot face, greeting, chat input, mic + menu.
 // Deep-black glass, thin cyan glow, spring animations. No dashboard.
@@ -159,7 +159,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 4
                 Text {
-                    text: "◆ JARVIS"
+                    text: "◆ NEO"
                     color: root.cy
                     font.family: "Consolas"
                     font.pixelSize: 13
@@ -179,7 +179,7 @@ Item {
                         }
                     }
                     Text {
-                        text: py ? py.statusText : "JARVIS ONLINE"
+                        text: py ? py.statusText : "NEO ONLINE"
                         color: root.ink
                         font.family: "Segoe UI"
                         font.pixelSize: 9
@@ -292,7 +292,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 3
                     Text {
-                        text: py ? py.greeting : "JARVIS"
+                        text: py ? py.greeting : "NEO"
                         color: root.ink
                         font.family: "Segoe UI"
                         font.pixelSize: 13
@@ -301,7 +301,7 @@ Item {
                         width: parent.width
                     }
                     Text {
-                        text: py ? py.statusText : "JARVIS ONLINE"
+                        text: py ? py.statusText : "NEO ONLINE"
                         color: root.cy
                         font.family: "Consolas"
                         font.pixelSize: 8
@@ -404,7 +404,7 @@ Item {
                                   ? Qt.rgba(0, 229/255, 255/255, .55) : root.edge
                     Text {
                         visible: field.text === "" && !field.activeFocus
-                        text: "Ask JARVIS anything…"
+                        text: "Ask Neo anything…"
                         color: root.dim
                         font.family: "Segoe UI"
                         font.pixelSize: 11
@@ -526,7 +526,7 @@ Item {
                     width: parent.width
                 }
                 Text {
-                    text: "APPROVAL REQUESTED — opens the JARVIS window"
+                    text: "APPROVAL REQUESTED — opens the Neo window"
                     color: "#6d7d8c"
                     font.family: "Consolas"
                     font.pixelSize: 9

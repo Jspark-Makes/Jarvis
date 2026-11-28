@@ -2,7 +2,7 @@ param([string]$Python = "python", [string]$Repository = "")
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Set-Location $Root
-if (-not (Test-Path "config/jarvis.ico")) { throw "Required icon is missing: config/jarvis.ico" }
+if (-not (Test-Path "config/neo.ico")) { throw "Required icon is missing: config/neo.ico" }
 if ($Repository -and $Repository -notmatch "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$") { throw "Repository must be owner/name." }
 if ($Repository) {
   $ReleaseConfig = @{ repository = $Repository } | ConvertTo-Json
@@ -47,7 +47,7 @@ if (-not $Iscc) { throw "Install Inno Setup 6; iscc.exe was not found." }
 & $Iscc.Source "packaging/JARVIS.iss"
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup installer build failed." }
 $Version = (Select-String -Path "jarvis/version.py" -Pattern '__version__\s*=\s*["'']([^"'']+)').Matches.Groups[1].Value
-$Installer = Join-Path $Root "dist/installer/JARVIS-Setup-$Version.exe"
+$Installer = Join-Path $Root "dist/installer/Neo-Setup-$Version.exe"
 if (-not (Test-Path -LiteralPath $Installer)) { throw "Installer output was not created." }
 $Digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $Installer).Hash.ToLower()
 $Notes = Get-Content docs/CHANGELOG.md -Raw
@@ -62,7 +62,7 @@ $Manifest = @{
   release_notes = $Notes.Substring(0, [Math]::Min(12000, $Notes.Length))
 }
 if ($Repository) {
-  $Manifest.download_url = "https://github.com/$Repository/releases/download/v$Version/JARVIS-Setup-$Version.exe"
+  $Manifest.download_url = "https://github.com/$Repository/releases/download/v$Version/Neo-Setup-$Version.exe"
 }
 $Manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath "dist/jarvis-update.json" -Encoding utf8
 Write-Host "Build gates passed. Installer: $Installer"
