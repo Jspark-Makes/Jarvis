@@ -166,9 +166,11 @@ def _write_file(
     # plan gave them. The earlier draft pasted a variable named `written_summary`
     # into the prompt without ever defining it, so write_file() raised NameError
     # for every file - the whole build failed on its first file.
+    file_descriptions = {
+        item["path"]: item.get("description", "") for item in all_files
+    }
     written_summary = "\n".join(
-        f"  {path}: {next((f.get('description', '') for f in all_files
-                                   if f['path'] == path), 'already written')}"
+        f"  {path}: {file_descriptions.get(path, 'already written')}"
         for path in already_written
     ) or "  (none yet - this is the first file)"
 

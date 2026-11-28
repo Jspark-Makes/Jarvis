@@ -1,6 +1,6 @@
 # JARVIS Changelog
 
-## 2026-11-28 — 0.1.11
+## 2026-11-28 — 0.1.12
 
 - Record UI-reported errors in the local self-repair history and send only
   redacted summaries through the existing configured email account; failed
