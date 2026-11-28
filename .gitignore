@@ -1,0 +1,70 @@
+# ── Secrets — never commit ───────────────────────────────────────────────
+config/api_keys.json
+config/release.json
+config/update.json
+config/api_keys.*.json
+config/email_config.json
+# OpenSky client credentials (clientId/clientSecret) — a live account secret.
+credentials.json
+credentials.*.json
+!credentials.sample.json
+config/key_rotation_audit.json
+config/profiles/
+config/certs/
+config/disk_index/
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# ── Python ───────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.build-venv/
+venv/
+env/
+node_modules/
+build/
+dist/
+data_test/
+scripts/_probe_*.py
+scripts/_probe_*.txt
+launch_autostart.cmd
+
+# ── Runtime state ────────────────────────────────────────────────────────
+memory/*.json
+memory/*.db
+memory/meetings/
+*.log
+# Learned procedures are personal — they describe this machine and this user's
+# workflow. The engine (core/skills.py) ships; the notes it writes do not.
+# Delete these two lines if you would rather share your learned skills.
+skills/*.md
+skills/_index.json
+
+# ── Flight tracker ───────────────────────────────────────────────────────
+# Its own Flask virtualenv is >100 MB of third-party packages; the ISS/QA
+# screenshots and server logs are local artifacts. Only source is tracked.
+flight_tracker/.venv/
+flight_tracker/*.log
+flight_tracker/_qa_shot*.png
+
+# ── Test / build caches ──────────────────────────────────────────────────
+.pytest_cache/
+output/
+data/
+jarvis.lock/
+models/vosk-model-small-en-us-0.15/
+
+# ── Editor / OS ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.bak
+logs/
+generated_docs/
+jarvis.lock

@@ -1,0 +1,6 @@
+# Webcam hand tracking uses the legacy `mp.solutions.hands` API.
+# Pin the compatible release line so the newer Tasks-only package cannot
+# silently install and leave the gesture menu unavailable at runtime. The
+# Windows release script installs its compatible runtime dependencies without
+# pulling MediaPipe's unused JAX model-conversion stack.
+mediapipe==0.10.21
