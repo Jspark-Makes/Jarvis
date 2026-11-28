@@ -62,6 +62,11 @@ def check_paths() -> list[Finding]:
         path = BASE_DIR / relative
         if path.is_dir():
             findings.append(_finding(f"path:{relative}", "ok", "Directory exists"))
+        elif relative in {"logs", "memory"}:
+            # These are runtime data folders and are intentionally absent from
+            # clean Git checkouts; the app creates them when first needed.
+            findings.append(_finding(f"path:{relative}", "warning",
+                                     "Created automatically when first needed"))
         else:
             findings.append(_finding(f"path:{relative}", "error", "Directory is missing", f"Create {path}"))
     # ui.py was the old PyQt6 HUD. The NEXUS shell (jarvis/ui/nexus) replaced it

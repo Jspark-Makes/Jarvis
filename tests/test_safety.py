@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from core import diagnostics
 from core.diagnostics import run_diagnostics
 from core.exceptions import ConfigError, JarvisError
 from core.key_rotation import _valid_key
@@ -13,6 +14,24 @@ from memory.config_manager import _atomic_write_json
 
 
 class SafetyTests(unittest.TestCase):
+    def test_clean_checkout_runtime_folders_are_not_fatal(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative in ("config", "web_ui", "plugins"):
+                (root / relative).mkdir()
+            for relative in ("main.py", "jarvis/ui/nexus/window.py",
+                             "jarvis/ui/nexus/index.html", "launch_jarvis.cmd"):
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            with unittest.mock.patch.object(diagnostics, "BASE_DIR", root), \
+                    unittest.mock.patch.object(diagnostics, "USER_DATA_DIR", root):
+                paths = diagnostics.check_paths()
+            by_check = {item.check: item.status for item in paths}
+            self.assertEqual(by_check["path:logs"], "warning")
+            self.assertEqual(by_check["path:memory"], "warning")
+            self.assertNotIn("error", by_check.values())
+
     def test_typed_config_error_is_runtime_compatible(self) -> None:
         self.assertTrue(issubclass(ConfigError, JarvisError))
         self.assertTrue(issubclass(ConfigError, RuntimeError))
