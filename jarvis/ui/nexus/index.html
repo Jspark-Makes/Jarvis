@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JARVIS NEXUS</title>
+<link rel="stylesheet" href="theme.css">
+<script>
+  try {
+    if (localStorage.getItem("jarvisReducedMotion") === "1"
+        || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("reduced-motion");
+    }
+  } catch (_) {}
+</script>
+</head>
+<body>
+<div class="app">
+  <div class="bggrid"></div>
+  <div class="vignette"></div>
+  <div class="noise"></div>
+  <div class="dust">
+    <i style="left:20%;top:24%;animation-delay:-2s"></i>
+    <i style="left:35%;top:64%;animation-delay:-6s"></i>
+    <i style="left:47%;top:16%;animation-delay:-9s;opacity:.35"></i>
+    <i style="left:56%;top:58%;animation-delay:-4s"></i>
+    <i style="left:66%;top:29%;animation-delay:-11s;opacity:.4"></i>
+    <i style="left:74%;top:72%;animation-delay:-7s"></i>
+    <i style="left:82%;top:20%;animation-delay:-3s;opacity:.3"></i>
+    <i style="left:28%;top:86%;animation-delay:-8s;opacity:.35"></i>
+    <i style="left:61%;top:88%;animation-delay:-5s"></i>
+  </div>
+  <div class="arrival" id="arrival" role="status" aria-label="JARVIS starting">
+    <div class="arrival-energy"></div>
+    <div class="arrival-scene">
+      <div class="arrival-robot" aria-hidden="true">
+        <div class="arrival-aerial"></div>
+        <div class="arrival-head">
+          <span class="arrival-eye"></span><span class="arrival-eye"></span>
+          <span class="arrival-mouth"></span>
+        </div>
+        <div class="arrival-body"><span></span></div>
+      </div>
+      <div class="arrival-title">JARVIS</div>
+      <div class="arrival-caption">ESTABLISHING LOCAL SYSTEM LINK</div>
+    </div>
+    <div class="arrival-horizon"></div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="topbar">
+    <div class="brand" id="brandHome">
+      <div class="brand-mark">
+        <svg viewBox="0 0 36 36" fill="none">
+          <path d="M18 2.6 31.4 10.3v15.4L18 33.4 4.6 25.7V10.3Z" stroke="rgba(96,224,248,.34)" stroke-width="1"/>
+          <path d="M18 7.2 27.3 12.5v10.9L18 28.7 8.7 23.4V12.5Z" stroke="rgba(96,224,248,.16)" stroke-width="1"/>
+          <circle cx="18" cy="18" r="3.2" fill="rgba(63,231,255,.18)"/>
+        </svg>
+        <span class="pulse"></span>
+      </div>
+      <div class="brand-text"><b>JARVIS</b><span>NEXUS</span></div>
+      <div class="brand-sep"></div>
+      <div class="brand-meta">PERSONAL AI SYSTEM<b id="brandBuild">CORE ONLINE</b></div>
+    </div>
+
+    <!-- dynamic island -->
+    <div class="island" id="island">
+      <div class="island-row">
+        <div class="reactor"><span class="halo"></span><span class="ring1"></span><span class="ring2"></span><span class="core"></span></div>
+        <div class="island-name"><b>JARVIS</b><span id="islState">ONLINE</span></div>
+        <div class="island-div"></div>
+        <div class="wave" id="islWave"></div>
+        <div class="island-div"></div>
+        <div class="island-mic" id="islMic">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+            <rect x="5.6" y="2" width="4.8" height="7.2" rx="2.4"/><path d="M3.4 8a4.6 4.6 0 0 0 9.2 0M8 12.6V14"/>
+          </svg>
+          <span id="islMicLabel">MIC ACTIVE</span>
+        </div>
+        <div class="island-activity"><span class="dot"></span><span id="islActivity">IDLE</span></div>
+      </div>
+      <div class="island-row island-extra">
+        <div class="island-log" id="islLog">Connected — waiting for events…</div>
+        <div class="sep"></div>
+        <button class="ibtn" id="islMute">MUTE</button>
+        <button class="ibtn" id="islInterrupt">INTERRUPT</button>
+        <select id="islVoice" style="background:rgba(4,10,13,.7);border:1px solid rgba(96,214,240,.2);border-radius:7px;color:#e9f6fa;font:8.5px 'Cascadia Mono',monospace;height:26px;padding:0 6px;outline:none">
+          <option>Charon</option><option>Puck</option><option>Kore</option><option>Fenrir</option><option>Aoede</option>
+        </select>
+        <button class="ibtn" id="islChat">CHAT</button>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <div class="clock" id="clockChip"><b id="clockTime">--:--</b><span id="clockDate"></span></div>
+      <div class="chips" id="topChips"></div>
+      <div class="avatar">JK</div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <div class="mainrow">
+    <aside class="panel sidebar">
+      <div class="side-label">Workspace</div>
+      <nav class="nav" id="nav">
+<a data-page="home"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5v10h13v-10"/><path d="M9.5 19.5v-6h5v6"/></svg><span>Home</span></a>
+<a data-page="chat"><svg viewBox="0 0 24 24"><path d="M20 12.5a8 8 0 0 1-11.6 7.1L4 20.5l1-4A8 8 0 1 1 20 12.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg><span>Chat</span><b class="badge" id="navChatBadge">0</b></a>
+<a data-page="computer"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7.5 9h9M7.5 12h5"/></svg><span>Computer</span></a>
+<a data-page="voice"><svg viewBox="0 0 24 24"><path d="M3 12h2.5M7 8.5v7M10.5 5.5v13M14 9v6M17.5 7v10M20.5 10v4"/></svg><span>Voice</span></a>
+<a data-page="agents"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M10 2.5v4M14 2.5v4M10 17.5v4M14 17.5v4M2.5 10h4M2.5 14h4M17.5 10h4M17.5 14h4"/></svg><span>Agents</span><b class="badge" id="navAgentsBadge">0</b></a>
+<a data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1V4a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a2 2 0 1 1 0 4h-.2Z"/></svg><span>Settings</span></a>
+<details class="nav-group"><summary><span class="nav-more-icon">···</span><span>More</span><b class="nav-group-count">10</b></summary>
+<a data-page="explain3d"><svg viewBox="0 0 24 24"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4Z"/><path d="m4.2 7.5 7.8 4.6 7.8-4.6M12 12v9"/></svg><span>3D Explain</span></a>
+<a data-page="flights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.3 4 5.3 4 8.5s-1.4 6.2-4 8.5c-2.6-2.3-4-5.3-4-8.5s1.4-6.2 4-8.5Z"/></svg><span>Flights</span></a>
+<a data-page="tools"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Tools</span><b class="badge" id="navToolsBadge">0</b></a>
+<a data-page="memory"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg><span>Memory</span></a>
+<a data-page="files"><svg viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg><span>Files</span></a>
+<a data-page="productivity"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 2.5v5M16 2.5v5M7.5 13h3M13.5 13h3M7.5 16.5h3"/></svg><span>Productivity</span></a>
+<a data-page="communication"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Communication</span></a>
+<a data-page="automation"><svg viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-1 8L19.5 10h-6Z"/></svg><span>Automation</span></a>
+<a data-page="selfrepair"><svg viewBox="0 0 24 24"><path d="M12 3 21 19H3Z"/><path d="M12 9v4M12 16.5h.01"/></svg><span>Self Repair</span><b class="badge" id="navRepairBadge">0</b></a>
+<a data-page="sandbox"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"/><path d="m8 10 2 2-2 2M12.5 14h3.5"/></svg><span>Sandbox</span></a>
+<a data-page="security"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 6v6c0 5-3.4 8-8 9.2C7.4 20 4 17 4 12V6Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg><span>Security</span></a>
+</details>
+</nav>
+      <div class="side-card">
+        <div class="side-card-title">NEXUS CORE</div>
+        <div class="side-kv"><span>GEMINI</span><b id="sideGemini">—</b></div>
+        <div class="side-kv"><span>MEMORY</span><b id="sideMemory">—</b></div>
+        <div class="side-kv"><span>CAPABILITIES</span><b id="sideCaps">—</b></div>
+      </div>
+      <div class="side-foot">
+        <div class="session"><span>SESSION</span><b id="sideSession">00:00:00</b></div>
+        <div class="status-line"><i></i><span id="sideStatus">SYSTEM NOMINAL</span></div>
+      </div>
+    </aside>
+
+    <section class="content" id="content">
+
+      <!-- ============ HOME ============ -->
+      <div class="page on" id="page-home">
+        <div class="hero">
+          <div class="hud-side left">
+            <div class="hs"><span>CPU LOAD</span><b id="hsCpu">—<em>%</em></b></div>
+            <div class="rule"></div>
+            <div class="hs"><span>MEMORY</span><b id="hsRam">—</b></div>
+          </div>
+          <div class="hud-side right">
+            <div class="hs"><span>VOICE LINK</span><b id="hsVoice">—<em>· LIVE</em></b></div>
+            <div class="rule"></div>
+            <div class="hs"><span>UPTIME</span><b id="hsUp">—</b></div>
+          </div>
+          <div class="stage">
+            <div class="reactor-back"></div>
+            <div class="orbit o1"><span class="orbit-tick" style="left:12px;top:52%"></span></div>
+            <div class="orbit o2"><span class="orbit-tick" style="right:20px;top:34%"></span></div>
+            <div class="orbit o3"></div>
+            <div class="robot"><svg viewBox="0 0 460 360" id="robotSvg"></svg></div>
+          </div>
+          <div class="hero-copy">
+            <div class="kicker" id="greetKicker">GOOD EVENING, SIR</div>
+            <h1>How can I help you?</h1>
+            <div class="hero-sub"><i></i><span>JARVIS IS READY</span><em>·</em><span id="heroState">ALL SYSTEMS NOMINAL</span></div>
+          </div>
+          <div class="mic-wrap">
+            <button class="mic-btn" id="micBtn" title="Send a command / open chat">
+              <svg viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="11" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V21"/></svg>
+            </button>
+            <div class="mic-label">TAP TO INTERRUPT <b>· DOUBLE-TAP TO OPEN CHAT</b></div>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="panel flight" id="flightCard">
+            <div class="panel-head">
+              <div class="panel-title"><i></i>LIVE FLIGHT TRACKER</div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="panel-note" id="fFeedNote">FEED OFFLINE</span>
+                <span class="pill" id="fToggle"><i></i>ENABLE FEED</span>
+              </div>
+            </div>
+            <div style="position:relative;height:calc(100% - 44px)">
+              <div class="globe-wrap" id="homeGlobe">
+                <div class="globe-glow"></div>
+                <img class="globe" src="assets/globe.png" alt="">
+              </div>
+              <div class="flight-list" id="homeFlights"></div>
+              <div class="flight-meta" id="homeFlightMeta">
+                <div class="fm"><b id="fmCount">0</b><span>TRACKED</span></div>
+                <div class="fm"><b id="fmRate">12s</b><span>REFRESH</span></div>
+                <div class="fm"><b id="fmState">OFF</b><span>FEED</span></div>
+              </div>
+              <div class="flight-foot">POSITIONS: OPENSKY STATE VECTORS ONLY<br><b>NO ROUTE / GATE / SCHEDULE DATA</b></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div class="panel-title"><i></i>AI AGENTS</div>
+              <span class="pill" id="navAgentsPill"><i></i>—</span>
+            </div>
+            <div style="padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;height:calc(100% - 44px)" id="homeAgents"></div>
+          </article>
+        </div>
+
+        <div class="homegrid">
+          <article class="panel activity">
+            <div class="acol">
+              <h4><svg viewBox="0 0 24 24"><path d="M20 12.5a8 8 0 0 1-11.6 7.1L4 20.5l1-4A8 8 0 1 1 20 12.5Z"/></svg>RECENT EVENTS <b>LIVE</b></h4>
+              <div id="actEvents" style="display:flex;flex-direction:column;gap:6px;overflow:hidden"></div>
+            </div>
+            <div class="acol">
+              <h4><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M10 2.5v4M14 2.5v4"/></svg>ACTIVE AGENTS <b id="actAgentsN">—</b></h4>
+              <div id="actAgents" style="display:flex;flex-direction:column;gap:6px;overflow:hidden"></div>
+            </div>
+            <div class="acol">
+              <h4><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg>BACKGROUND TASKS <b id="actTasksN">—</b></h4>
+              <div id="actTasks" style="display:flex;flex-direction:column;gap:6px;overflow:hidden"></div>
+            </div>
+            <div class="acol">
+              <h4><svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4Z"/><path d="m6.5 8.5 3 3-3 3M12 14.5h5"/></svg>RECENT COMMANDS <b>SESSION</b></h4>
+              <div id="actCommands" style="display:flex;flex-direction:column;gap:6px;overflow:hidden"></div>
+            </div>
+            <div class="acol">
+              <h4><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>NOTIFICATIONS <b id="actNotifN">0</b></h4>
+              <div id="actNotif" style="display:flex;flex-direction:column;gap:6px;overflow:hidden"></div>
+            </div>
+          </article>
+          <aside class="panel homeright">
+            <div class="panel-head">
+              <div class="panel-title"><i></i>SYSTEM MONITOR</div>
+              <span class="panel-note">REAL-TIME</span>
+            </div>
+            <div style="padding:14px 15px 12px;display:flex;flex-direction:column;flex:1;min-height:0">
+              <div class="gauge-block">
+                <div class="gauge"><div class="dial" id="cpuDial"></div><div class="ticks"></div>
+                  <div class="value"><b id="cpuVal">0<em>%</em></b><span>CPU LOAD</span></div></div>
+                <div class="gauge-side">
+                  <div class="gs"><span>THREADS</span><b id="gsCores">—</b></div>
+                  <div class="gs"><span>FREQUENCY</span><b id="gsFreq">—</b></div>
+                  <div class="gs"><span>PROCESS LOAD</span><b id="gsProc">—</b></div>
+                </div>
+              </div>
+              <div class="meters">
+                <div class="meter"><div class="top"><span>RAM</span><b id="ramVal">—</b></div><div class="bar"><i id="ramBar" style="width:0%"></i></div></div>
+                <div class="meter"><div class="top"><span>SWAP</span><b id="swapVal">—</b></div><div class="bar"><i id="swapBar" style="width:0%"></i></div></div>
+                <div class="meter" id="tempMeter"><div class="top"><span>THERMAL</span><b id="tempVal">—</b></div><div class="bar amber"><i id="tempBar" style="width:0%"></i></div></div>
+              </div>
+              <div class="net">
+                <div class="net-head"><span id="netTitle">NETWORK ACTIVITY</span><span class="panel-note" id="netSum">—</span></div>
+                <svg class="spark" viewBox="0 0 288 52" preserveAspectRatio="none" id="netSpark"></svg>
+                <div style="display:flex;justify-content:space-between"><span class="subtle" id="netDown">DOWN —</span><span class="subtle" id="netUp">UP —</span></div>
+              </div>
+              <div class="duo">
+                <div class="tile"><span>BATTERY</span><b id="batVal">—</b><small id="batHint">—</small></div>
+                <div class="tile"><span>STORAGE</span><b id="diskVal">—</b><small id="diskHint">—</small></div>
+              </div>
+              <div class="uptime"><div class="row"><span>UPTIME</span><b id="upVal">—</b></div><small id="upHint">—</small></div>
+              <div class="proc"><div class="proc-title">TOP PROCESSES</div><div id="procList"></div></div>
+              <div class="right-foot"><i></i><span id="sysHealth">ALL SYSTEMS NOMINAL</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="page" id="page-computer">
+        <div class="page-head">
+          <div><div class="eyebrow">LOCAL DESKTOP AGENT</div><h1>Computer Use</h1><p>JARVIS observes the active window, plans one step, acts, then checks the result. Screenshots stay on this PC and are used only with local vision models.</p></div>
+          <div class="page-actions"><span class="chip ok"><i></i>OLLAMA · LOCAL ONLY</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(300px,.85fr) minmax(340px,1.15fr);gap:14px;flex:1;min-height:0">
+          <article class="panel card" style="display:flex;flex-direction:column;gap:12px;min-height:0;padding:18px">
+            <div class="panel-head"><div class="panel-title"><i></i>DESKTOP TASK</div><span class="panel-note">MAX 10 VERIFIED ACTIONS</span></div>
+            <label class="fld"><span>WINDOW</span><select id="computerWindow"><option value="">Active window</option></select></label>
+            <label class="fld" style="flex:1"><span>WHAT SHOULD JARVIS DO?</span><textarea id="computerTask" rows="5" maxlength="800" placeholder="Example: Use my computer to open Settings and find the sound output options." style="width:100%;resize:vertical;min-height:120px"></textarea></label>
+            <div class="row"><button class="btn" id="computerRefresh">REFRESH WINDOW</button><button class="btn acc" id="computerRun">RUN TASK</button><button class="btn warn" id="computerCancel" disabled>STOP</button></div>
+            <div class="subtle" id="computerStatus">Ready · window contents stay on this PC and go only to localhost Ollama.</div>
+            <div id="computerActions" class="tlist" style="flex:1;min-height:100px;overflow:auto"></div>
+          </article>
+          <article class="panel card" style="display:flex;flex-direction:column;min-height:0;padding:18px">
+            <div class="panel-head"><div class="panel-title"><i></i>ACCESSIBILITY VIEW</div><div class="row"><button class="btn mini" id="computerCapture">CAPTURE THIS WINDOW</button><span class="panel-note" id="computerWindowTitle">NO WINDOW SELECTED</span></div></div>
+            <img id="computerScreenshot" alt="User-requested screenshot of selected application window" style="display:none;width:100%;max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#080b10">
+            <div id="computerTree" class="tlist" style="flex:1;min-height:0;overflow:auto;font-family:Consolas,monospace;font-size:11px"></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="page" id="page-sandbox">
+        <div class="page-head">
+          <div><div class="eyebrow">ISOLATED PROJECT WORKSPACES</div><h1>Sandbox</h1><p>Run work inside a local Docker container when it is available. Restricted mode only manages temporary files and never executes generated code on Windows.</p></div>
+          <div class="page-actions"><span class="chip" id="sandboxBackend"><i></i>CHECKING</span></div>
+        </div>
+        <article class="panel card" style="display:flex;flex-direction:column;gap:12px;padding:18px;min-height:0">
+          <div class="panel-head"><div class="panel-title"><i></i>ISOLATION STATUS</div><span class="panel-note">ONE TASK · LOCAL IMAGES ONLY</span></div>
+          <div class="subtle" id="sandboxDetail" role="status">Checking available isolation support…</div><div class="subtle" id="sandboxResources">No running sandbox task.</div>
+          <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn acc" id="sandboxCreate">NEW WORKSPACE</button><select class="fld" id="sandboxWorkspace" style="min-width:220px;flex:1"><option value="">Select workspace</option></select><button class="btn" id="sandboxReset">RESET</button><button class="btn warn" id="sandboxDelete">DELETE</button></div>
+          <div class="row" style="gap:8px;flex-wrap:wrap"><input class="fld" id="sandboxSource" placeholder="Project folder path to copy (optional)" style="flex:1;min-width:240px"><button class="btn" id="sandboxImport">COPY APPROVED FILES</button><button class="btn" id="sandboxExport">EXPORT SELECTED</button></div>
+          <div class="tlist" id="sandboxFiles" style="max-height:130px;overflow:auto"></div>
+          <div class="row" style="gap:8px;flex-wrap:wrap"><select class="fld" id="sandboxImage" style="min-width:220px;flex:1"><option value="">Docker image</option></select><input class="fld" id="sandboxCommand" placeholder="Command to run inside the workspace" style="flex:2;min-width:240px"><label class="fld" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="sandboxNetwork">Allow network for this run</label><button class="btn acc" id="sandboxRun">RUN</button><button class="btn warn" id="sandboxStop">STOP</button></div>
+          <pre class="tlist" id="sandboxOutput" style="flex:1;min-height:140px;overflow:auto;white-space:pre-wrap;padding:12px">No task output yet.</pre>
+          <div class="panel-head"><div class="panel-title"><i></i>WORKSPACES</div><span class="panel-note" id="sandboxCount">0 TASKS</span></div><div class="tlist" id="sandboxList" style="max-height:180px;overflow:auto"></div><div class="panel-head"><div class="panel-title"><i></i>EXECUTION HISTORY</div></div><div class="tlist" id="sandboxHistory" style="max-height:130px;overflow:auto"></div>
+        </article>
+      </div>
+
+      <div class="page" id="page-selfrepair">
+        <div class="page-head">
+          <div><div class="eyebrow">DIAGNOSE · VERIFY · RECOVER</div><h1>Self-Repair</h1><p>JARVIS records sanitized errors, analyzes them only when asked, and keeps source changes behind the approval banner.</p></div>
+          <div class="page-actions"><span class="chip ok" id="srHealth"><i></i>MONITORING</span></div>
+        </div>
+        <div class="row" style="flex-wrap:wrap;gap:8px">
+          <button class="btn acc" id="srScan">SCAN SYSTEM</button>
+          <button class="btn" id="srDiagnose">DIAGNOSE SELECTED</button>
+          <button class="btn" id="srRepair">REPAIR SAFELY</button>
+          <button class="btn" id="srTest">TEST COMPONENTS</button>
+          <button class="btn warn" id="srStop" disabled>STOP REPAIR</button>
+          <button class="btn" id="srLogs">VIEW LOGS</button>
+          <button class="btn" id="srExport">EXPORT HISTORY</button>
+          <button class="btn bad" id="srDelete">DELETE HISTORY</button>
+        </div>
+        <div class="subtle" id="srStatus" role="status">Ready · no automatic code edits or OS setting changes.</div>
+        <div style="display:grid;grid-template-columns:minmax(280px,.85fr) minmax(360px,1.15fr);gap:14px;flex:1;min-height:0">
+          <article class="panel card" style="display:flex;flex-direction:column;gap:10px;min-height:0;padding:16px">
+            <div class="panel-head"><div class="panel-title"><i></i>DETECTED ERRORS</div><span class="panel-note" id="srCount">0 RECORDS</span></div>
+            <div id="srEvents" class="tlist" style="flex:1;min-height:0;overflow:auto"></div>
+            <div class="row" style="gap:8px"><select id="srSnapshot" class="fld" style="flex:1"><option value="">Rollback snapshot…</option></select><button class="btn warn" id="srRollback">ROLL BACK</button></div>
+          </article>
+          <article class="panel card" style="display:flex;flex-direction:column;gap:10px;min-height:0;padding:16px">
+            <div class="panel-head"><div class="panel-title"><i></i>DIAGNOSIS & REPAIR PLAN</div><span class="panel-note" id="srSelected">NO ERROR SELECTED</span></div>
+            <pre id="srDetails" class="tlist" style="flex:1;min-height:120px;overflow:auto;white-space:pre-wrap;font:10px var(--mono);padding:12px">Select an error to inspect sanitized diagnostics. AI analysis is marked unverified until a repair is tested.</pre>
+            <div class="panel-head"><div class="panel-title"><i></i>STAGED SOURCE REPAIRS</div><span class="panel-note">APPROVAL REQUIRED</span></div>
+            <div id="srProposals" class="tlist" style="max-height:150px;overflow:auto"></div>
+            <div class="row" style="gap:8px"><button class="btn acc" id="srApprove">APPROVE SELECTED PATCH</button><button class="btn warn" id="srReject">REJECT SELECTED PATCH</button></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ============ AI CHAT ============ -->
+      <div class="page" id="page-chat">
+        <article class="panel" style="flex:1;display:flex;flex-direction:column;min-height:0">
+          <div class="panel-head">
+            <div class="panel-title"><i></i>AI CHAT — AUTO ROUTING</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="pill" id="chatModelPill"><i></i>CHECKING</span>
+              <button class="btn mini" id="chatClear">CLEAR</button>
+            </div>
+          </div>
+          <div class="msgs" id="msgs"></div>
+          <div class="composer">
+            <input id="chatInput" placeholder="Ask JARVIS anything…" autocomplete="off">
+            <button class="btn acc" id="chatSend">SEND</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- ============ LIVE VOICE ============ -->
+      <div class="page" id="page-voice">
+        <div class="widgetrow" style="flex:none">
+          <article class="panel card">
+            <h3><i></i>SESSION CONTROL <small id="vStateStamp"></small></h3>
+            <div class="row" style="margin-bottom:12px">
+              <div class="bigk" id="vState">—</div>
+              <div class="grow"></div>
+              <span class="pill pos" id="vLevelPill"><i></i>INPUT LEVEL 0%</span>
+            </div>
+            <div class="bar" style="margin-bottom:14px"><i id="vLevelBar" style="width:0%"></i></div>
+            <div class="row">
+              <button class="btn" id="vMute">UNMUTE / MUTE</button>
+              <button class="btn warn" id="vInterrupt">INTERRUPT SPEECH</button>
+              <div class="grow"></div>
+            </div>
+            <div class="local-voice-card">
+              <div><b>OFFLINE VOICE · OLLAMA</b><span>Microphone audio stays on this PC. Tap to start; JARVIS stops after a pause or when you tap finish.</span></div>
+              <button class="btn acc" id="localVoiceBtn">START LOCAL VOICE</button>
+            </div>
+            <div class="row" style="margin-top:10px;align-items:end">
+              <label class="fld grow"><span>EXTRACTED VOSK MODEL FOLDER</span><input id="voskModelPath" type="text" placeholder="Paste the extracted model folder path"></label>
+              <button class="btn" id="voskSaveModel">SAVE MODEL</button>
+            </div>
+            <p class="hinttext">First setup needs an extracted Vosk model. After setup, speech recognition, JARVIS tools, Ollama replies and local speech run on this PC.</p>
+            <div class="local-voice-status" id="localVoiceStatus" aria-live="polite">CHECKING LOCAL VOICE…</div>
+            <h3 style="margin-top:18px"><i></i>VOICE</h3>
+            <div class="row" id="voicePills"></div>
+          </article>
+          <article class="panel card">
+            <h3><i></i>AUDIO DEVICES</h3>
+            <div class="grid2" style="margin-bottom:10px">
+              <label class="fld"><span>MICROPHONE</span><select id="devIn"></select></label>
+              <label class="fld"><span>SPEAKERS</span><select id="devOut"></select></label>
+            </div>
+            <div class="row">
+              <button class="btn" id="devRefresh">RESCAN DEVICES</button>
+              <button class="btn acc" id="devApply">APPLY &amp; RESTART AUDIO</button>
+            </div>
+            <p class="hinttext" style="margin-top:12px">Applies by device name (core/audio_devices) and notifies the running live session.</p>
+            <h3 style="margin-top:18px"><i></i>SESSION LOG</h3>
+            <div class="tlist" id="vLog" style="max-height:180px"></div>
+          </article>
+        </div>
+        <div class="card panel" style="flex:1;min-height:0;display:flex;flex-direction:column">
+          <h3><i></i>TRANSCRIPT FEED</h3>
+          <div class="tlist" style="flex:1" id="vTranscript"><div class="empty">Speech events from the live session appear here (write_log).</div></div>
+        </div>
+      </div>
+
+      <!-- ============ AGENTS ============ -->
+      <div class="page" id="page-agents">
+        <article class="panel card" style="flex:1;min-height:0;display:flex;flex-direction:column">
+          <h3><i></i>AGENT MONITOR <small>PROCESS SCAN · LIVE</small></h3>
+          <div class="row" style="margin-bottom:12px">
+            <span class="subtle" id="agentsUpdated">—</span>
+            <div class="grow"></div>
+            <button class="btn" id="agentsRefresh">RESCAN</button>
+          </div>
+          <div class="tlist" style="flex:1" id="agentsList"></div>
+          <p class="hinttext" style="margin-top:10px">Detection is a real process scan; agents that are not running are reported as IDLE — never as fake activity.</p>
+        </article>
+      </div>
+
+      <!-- ============ FLIGHT TRACKER ============ -->
+      <div class="page" id="page-flights">
+        <article class="panel" style="flex:1;display:flex;flex-direction:column;min-height:0">
+          <div class="panel-head">
+            <div class="panel-title"><i></i>LIVE FLIGHT TRACKER — OPENSKY</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="panel-note" id="radarCount">0 AIRCRAFT</span>
+              <span class="pill" id="radarToggle"><i></i>ENABLE FEED</span>
+              <span class="pill" id="radarFade"><i></i>TRAILS ON</span>
+            </div>
+          </div>
+          <div class="radarbox" style="flex:1;margin:12px">
+            <canvas id="radar"></canvas>
+            <div class="radar-tools">
+              <span class="pill pos" id="radarStatus"><i></i>OFFLINE</span>
+              <button class="btn mini" id="radarZoomIn">ZOOM +</button>
+              <button class="btn mini" id="radarZoomOut">ZOOM −</button>
+              <button class="btn mini" id="radarReset">RESET VIEW</button>
+            </div>
+            <div class="selcard" id="selCard"></div>
+            <div class="radar-legend">
+              <span><i style="background:#4ff0bd"></i>LEVEL</span>
+              <span><i style="background:#3fe7ff"></i>CLIMBING</span>
+              <span><i style="background:#ffb648"></i>DESCENDING</span>
+            </div>
+            <div class="radar-note">EQUIRECTANGULAR PROJECTION · NASA VISIBLE-EARTH TEXTURE<br>OPENSKY STATE VECTORS: POSITION / ALTITUDE / SPEED / PHASE ONLY — <b>NO ROUTE OR SCHEDULE DATA</b></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ============ TOOLS ============ -->
+      <div class="page" id="page-tools">
+        <article class="panel" style="flex:1;display:flex;flex-direction:column;min-height:0">
+          <div class="panel-head">
+            <div class="panel-title"><i></i>TOOLS &amp; CAPABILITIES</div>
+            <div style="display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end">
+              <input id="toolsSearch" placeholder="Search capabilities…" style="background:rgba(4,10,13,.7);border:1px solid rgba(96,214,240,.15);border-radius:8px;color:#e9f6fa;font:10px 'Cascadia Mono',monospace;height:28px;padding:0 10px;outline:none;width:220px">
+              <span class="pill" id="toolsCount"><i></i>—</span>
+            </div>
+          </div>
+          <div class="tlist" style="flex:1;padding:12px 16px;min-height:0" id="toolsList"></div>
+        </article>
+      </div>
+
+      <!-- ============ MEMORY ============ -->
+      <div class="page" id="page-memory">
+        <div class="widgetrow" style="flex:none">
+          <article class="panel card" style="flex:1;min-height:0;display:flex;flex-direction:column">
+            <h3><i></i>LONG-TERM MEMORY <small id="memCount">—</small></h3>
+            <div class="row" style="margin-bottom:12px">
+              <input id="memSearch" placeholder="Search memory…" class="fld" style="flex:1;height:32px;background:rgba(4,10,13,.7);border:1px solid rgba(96,214,240,.15);border-radius:8px;color:#e9f6fa;font:10px 'Cascadia Mono',monospace;padding:0 10px;outline:none">
+              <button class="btn" id="memAddBtn">ADD</button>
+            </div>
+            <div class="tlist" id="memList" style="flex:1;max-height:420px"></div>
+          </article>
+          <article class="panel card" style="width:330px;flex:none">
+            <h3><i></i>SESSION NOTES</h3>
+            <div class="fld" style="margin-bottom:10px"><span>WHAT HAPPENED THIS SESSION?</span><textarea id="sessText" placeholder="Summoned; flight tracker demo; …"></textarea></div>
+            <div class="row"><button class="btn acc" id="sessSave">SAVE SUMMARY</button></div>
+            <h3 style="margin-top:16px"><i></i>PAST SUMMARIES</h3>
+            <div class="tlist" id="sessList" style="max-height:220px"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ============ FILES ============ -->
+      <div class="page" id="page-files">
+        <article class="panel" style="flex:1;display:flex;flex-direction:column;min-height:0">
+          <div class="panel-head">
+            <div class="panel-title"><i></i>FILES</div>
+            <div style="display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end">
+              <input id="fileSearch" placeholder="Search files on C: by name…" style="background:rgba(4,10,13,.7);border:1px solid rgba(96,214,240,.15);border-radius:8px;color:#e9f6fa;font:10px 'Cascadia Mono',monospace;height:28px;padding:0 10px;outline:none;width:260px">
+              <button class="btn mini" id="fileSearchBtn">SEARCH</button>
+              <button class="btn mini" id="fileUp">UP</button>
+            </div>
+          </div>
+          <div style="padding:10px 16px 0" class="subtle" id="fileCrumb">—</div>
+          <div class="tlist" style="flex:1;padding:10px 16px;min-height:0" id="fileList"></div>
+        </article>
+      </div>
+
+      <!-- ============ PRODUCTIVITY ============ -->
+      <div class="page" id="page-productivity">
+        <div class="widgetrow" style="flex:1;min-height:0">
+          <article class="panel card" style="min-height:0;display:flex;flex-direction:column">
+            <h3><i></i>TO-DO <small>persistent memory · category todo</small></h3>
+            <div class="row" style="margin-bottom:12px">
+              <input id="todoInput" placeholder="New item…" style="flex:1;height:32px;background:rgba(4,10,13,.7);border:1px solid rgba(96,214,240,.15);border-radius:8px;color:#e9f6fa;font:10px 'Cascadia Mono',monospace;padding:0 10px;outline:none">
+              <button class="btn acc" id="todoAdd">ADD</button>
+            </div>
+            <div class="tlist" style="flex:1" id="todoList"></div>
+          </article>
+          <article class="panel card" style="min-height:0;display:flex;flex-direction:column">
+            <h3><i></i>BACKGROUND TASKS <small id="bgStatus">—</small></h3>
+            <div class="row" style="margin-bottom:12px"><button class="btn" id="bgRefresh">REFRESH</button></div>
+            <div class="tlist" style="flex:1" id="bgList"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ============ COMMUNICATION ============ -->
+      <div class="page" id="page-communication">
+        <div style="display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;overflow-y:auto;padding-right:4px">
+          <article class="panel card">
+            <h3><i></i>CHANNEL STATUS</h3>
+            <div class="grid2" id="commGrid"></div>
+          </article>
+          <article class="panel card">
+            <h3><i></i>CONFIGURATION</h3>
+            <div class="grid2" id="commFields"></div>
+            <div class="row" style="margin-top:12px">
+              <span class="subtle">Values are stored in .env via the settings backend — never displayed back.</span>
+              <div class="grow"></div>
+              <button class="btn" id="commSave">SAVE</button>
+              <button class="btn" id="commTest">RE-CHECK</button>
+            </div>
+          </article>
+          <p class="hinttext">JARVIS never sends a message, e-mail or call without an explicit approval. Sending happens from the Gemini tool path with a permission token — configured channels use them as-is.</p>
+        </div>
+      </div>
+
+      <!-- ============ AUTOMATION ============ -->
+      <div class="page" id="page-automation">
+        <div class="widgetrow" style="flex:none">
+          <article class="panel card">
+            <h3><i></i>RUN COMMAND</h3>
+            <div class="row">
+              <input id="autoCmd" placeholder="e.g. open the flight tracker / weather Istanbul" style="flex:1;height:32px;background:rgba(4,10,13,.7);border:1px solid rgba(96,214,240,.15);border-radius:8px;color:#e9f6fa;font:10px 'Cascadia Mono',monospace;padding:0 10px;outline:none">
+              <button class="btn acc" id="autoRun">RUN</button>
+            </div>
+            <p class="hinttext" style="margin-top:10px">Executes through the same router as voice commands (JarvisLive text path), so tool permissions apply.</p>
+          </article>
+          <article class="panel card">
+            <h3><i></i>AUTONOMOUS BEHAVIOURS</h3>
+            <div class="tlist" id="autoToggles" style="max-height:220px"></div>
+            <div class="row" style="margin-top:8px"><span class="subtle">Each switch is stored per-key in config (settings backend).</span></div>
+          </article>
+        </div>
+        <div class="widgetrow" style="flex:1;min-height:0">
+          <article class="panel card" style="min-height:0;display:flex;flex-direction:column">
+            <h3><i></i>MACROS <small>memory · category macro · runs by voice</small></h3>
+            <div class="row" style="margin-bottom:12px">
+              <input id="macroInput" placeholder="Name = the phrase, value = the command" style="flex:1;height:32px;background:rgba(4,10,13,.7);border:1px solid rgba(96,214,240,.15);border-radius:8px;color:#e9f6fa;font:10px 'Cascadia Mono',monospace;padding:0 10px;outline:none">
+              <button class="btn" id="macroAdd">ADD</button>
+            </div>
+            <div class="tlist" style="flex:1" id="macroList"></div>
+          </article>
+          <article class="panel card" style="min-height:0;display:flex;flex-direction:column">
+            <h3><i></i>BACKGROUND TASKS</h3>
+            <div class="tlist" style="flex:1" id="autoTasks"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- ============ SECURITY ============ -->
+      <div class="page" id="page-explain3d">
+        <div class="ex3d-head">
+          <div><div class="ex3d-eyebrow">JARVIS LEARNING LAB</div><h1>3D Explain</h1>
+            <p>Explore a model, select a component, and learn how the parts work together.</p></div>
+          <div class="ex3d-provider" id="ex3dProvider">MODEL ROUTER · READY</div>
+        </div>
+        <div class="ex3d-prompt panel">
+          <input id="ex3dPrompt" maxlength="500" placeholder="Ask a science or technology question to build a scene…">
+          <button class="btn acc" id="ex3dGenerate">BUILD SCENE</button>
+        </div>
+        <div class="ex3d-demos" aria-label="Reviewed demonstrations">
+          <span>START WITH</span>
+          <button class="btn" data-demo="plant-cell">PLANT CELL</button>
+          <button class="btn" data-demo="cpu-architecture">CPU ARCHITECTURE</button>
+          <button class="btn" data-demo="gear-train">GEAR TRAIN</button>
+          <label class="btn ex3d-import" title="Import a self-contained .glb or .gltf model (max 20 MB)">IMPORT MODEL
+            <input id="ex3dModelFile" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json">
+          </label>
+          <label class="ex3d-quality">QUALITY
+            <select id="ex3dQuality"><option value="low">LOW</option><option value="medium" selected>MEDIUM</option><option value="high">HIGH</option></select>
+          </label>
+        </div>
+        <div class="ex3d-layout">
+          <section class="panel ex3d-stage-panel">
+            <div class="ex3d-stage-title"><b id="ex3dTopic">Choose a demonstration</b><span id="ex3dSource">SIMPLIFIED EDUCATIONAL MODEL</span></div>
+            <div class="ex3d-viewport" id="ex3dViewport">
+              <div id="ex3dCanvas"></div>
+              <svg id="ex3dLeaders" aria-hidden="true"></svg>
+              <div id="ex3dLabels"></div>
+              <div class="ex3d-empty" id="ex3dEmpty">Select a demonstration above or ask JARVIS to build a scene.</div>
+              <div class="ex3d-actions">
+                <button class="btn mini" id="ex3dExplode" title="Separate components">EXPLODE</button>
+                <button class="btn mini" id="ex3dXray" title="Toggle transparent mode">X-RAY</button>
+                <button class="btn mini" id="ex3dSection" title="Toggle a vertical section plane">SECTION</button>
+                <button class="btn mini" id="ex3dIsolate" title="Show selected component only">ISOLATE</button>
+                <button class="btn mini" id="ex3dRestore" title="Restore original model">RESTORE</button>
+                <button class="btn mini" id="ex3dPlay" title="Play or pause scene animation">PAUSE</button>
+                <button class="btn mini" id="ex3dFullscreen" title="Full screen">FULL SCREEN</button>
+              </div>
+              <div class="ex3d-hint">DRAG TO ORBIT · SCROLL TO ZOOM · CLICK A COMPONENT</div>
+            </div>
+            <div class="ex3d-timeline">
+              <div class="ex3d-step-row"><button class="btn mini" id="ex3dPrev" aria-label="Previous step">‹</button>
+                <div class="ex3d-step-copy"><b id="ex3dStepTitle">EXPLANATION</b><span id="ex3dStepText">Load a scene to begin.</span></div>
+                <button class="btn mini" id="ex3dNext" aria-label="Next step">›</button>
+                <button class="btn mini" id="ex3dNarrate" title="Narrate this step">NARRATE</button>
+              </div>
+              <div class="ex3d-step-dots" id="ex3dStepDots"></div>
+            </div>
+          </section>
+          <aside class="ex3d-side">
+            <section class="panel ex3d-parts-panel">
+              <div class="ex3d-panel-title">COMPONENTS <span id="ex3dPartCount">0</span></div>
+              <div class="ex3d-parts" id="ex3dParts"><div class="ex3d-empty-small">Load a scene to explore parts.</div></div>
+            </section>
+            <section class="panel ex3d-detail-panel">
+              <div class="ex3d-panel-title">SELECTED PART <button class="btn mini" id="ex3dSimpler">SIMPLER</button></div>
+              <h3 id="ex3dPartName">Nothing selected</h3>
+              <p id="ex3dPartDescription">Choose a component in the viewer or component list.</p>
+              <div class="ex3d-qa">
+                <input id="ex3dQuestion" maxlength="500" placeholder="Ask about this component…">
+                <button class="btn" id="ex3dAsk">ASK</button>
+              </div>
+              <div class="ex3d-answer" id="ex3dAnswer" aria-live="polite"></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ============ SECURITY ============ -->
+      <div class="page" id="page-security">
+        <div class="widgetrow" style="flex:none">
+          <article class="panel card" style="min-height:0;display:flex;flex-direction:column">
+            <h3><i></i>PENDING APPROVALS <small>single-use tokens</small></h3>
+            <div class="row" style="margin-bottom:10px"><button class="btn" id="secRefresh">REFRESH</button><button class="btn bad" id="secRevoke">REVOKE ALL</button></div>
+            <div class="tlist" style="max-height:240px" id="secPending"></div>
+          </article>
+          <article class="panel card" style="min-height:0;display:flex;flex-direction:column">
+            <h3><i></i>ACTION LEDGER <small>audit log</small></h3>
+            <div class="tlist" style="flex:1;max-height:240px" id="secAudit"></div>
+          </article>
+        </div>
+        <article class="panel card" style="flex:none">
+          <h3><i></i>SYSTEM ACTIONS <small>require UI-minted approval tokens</small></h3>
+          <div class="row">
+            <button class="btn warn" id="btnLock">LOCK WORKSTATION</button>
+            <button class="btn bad" id="btnClose">EXIT JARVIS</button>
+            <span class="subtle">Both open a confirmation banner; the token is issued by this UI and consumed once.</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- ============ SETTINGS ============ -->
+      <div class="page" id="page-settings">
+        <div style="display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;overflow-y:auto;padding-right:4px">
+          <div class="settings-tabs" role="tablist" aria-label="Settings categories">
+            <button class="settings-tab on" type="button" role="tab" aria-selected="true" data-settings-tab="ai">AI</button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" data-settings-tab="ollama">Ollama</button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" data-settings-tab="music">Music</button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" data-settings-tab="keys">API Keys</button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" data-settings-tab="updates">Updates</button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" data-settings-tab="appearance">Appearance</button>
+            <button class="settings-tab" type="button" role="tab" aria-selected="false" data-settings-tab="system">System</button>
+          </div>
+          <article class="panel card" data-settings-section="ai">
+            <h3><i></i>AI PROVIDERS <small>Gemini → NVIDIA → OpenAI → Anthropic → local Ollama</small></h3>
+            <div class="grid3">
+              <label class="fld"><span>ROUTING</span><select id="aiRoutingMode">
+                <option value="automatic">Automatic</option>
+                <option value="ollama">Always use Ollama</option>
+                <option value="gemini">Always use Gemini</option>
+              <option value="nvidia">Always use NVIDIA NIM</option>
+              </select></label>
+              <label class="fld"><span>PREFERRED GEMINI MODEL</span><input id="geminiModel" placeholder="e.g. gemini-2.5-flash"></label>
+              <label class="fld"><span>NVIDIA NIM MODEL</span><input id="nvidiaModel" placeholder="nvidia/nemotron-3.5-lightning-30b-a3b"></label>
+              <label class="fld"><span>OPENAI MODEL</span><input id="openaiModel" placeholder="Model ID from your OpenAI account"></label>
+              <label class="fld"><span>ANTHROPIC MODEL</span><input id="anthropicModel" placeholder="Model ID from your Anthropic account"></label>
+              <label class="fld"><span>ACTIVE PROVIDER</span><input id="providerStatus" readonly value="Checking..."></label>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn acc" id="aiRoutingSave">SAVE ROUTING</button>
+              <button class="btn" id="geminiTest">TEST GEMINI</button>
+              <button class="btn" id="nvidiaTest">TEST NVIDIA NIM</button>
+              <button class="btn" id="openaiTest">TEST OPENAI</button>
+              <button class="btn" id="anthropicTest">TEST ANTHROPIC</button>
+              <span class="subtle" id="aiRoutingHint"></span>
+            </div>
+          </article>
+          <article class="panel card" data-settings-section="appearance">
+            <h3><i></i>JARVIS PERSONALITY <small>preferences stay in local app data</small></h3>
+            <div class="grid3">
+              <label class="fld"><span>PRESET</span><select id="personalityPreset">
+                <option value="classic jarvis">Classic JARVIS</option><option value="professional">Professional</option>
+                <option value="friendly">Friendly</option><option value="technical">Technical</option><option value="minimal">Minimal</option>
+              </select></label>
+              <label class="fld"><span>RESPONSE LENGTH <b id="personalityLengthLabel">40</b></span><input type="range" id="personalityLength" min="0" max="100" value="40"></label>
+              <label class="fld"><span>FORMALITY <b id="personalityFormalityLabel">70</b></span><input type="range" id="personalityFormality" min="0" max="100" value="70"></label>
+              <label class="fld"><span>HUMOUR <b id="personalityHumorLabel">20</b></span><input type="range" id="personalityHumor" min="0" max="100" value="20"></label>
+              <label class="fld"><span>PROACTIVITY <b id="personalityProactivityLabel">50</b></span><input type="range" id="personalityProactivity" min="0" max="100" value="50"></label>
+              <label class="fld"><span>OFFLINE SPEECH SPEED <b id="personalitySpeechRateLabel">100%</b></span><input type="range" id="personalitySpeechRate" min="70" max="130" value="100"></label>
+            </div>
+            <div class="row" style="margin-top:10px"><button class="btn acc" id="personalitySave">SAVE PERSONALITY</button><span class="subtle" id="personalityStatus">Calm, concise and helpful.</span></div>
+          </article>
+          <article class="panel card" data-settings-section="ai">
+            <h3><i></i>RESPONSE PERFORMANCE <small>measured streamed chat timings</small></h3>
+            <div class="grid4">
+              <div class="tile"><span>FIRST VISIBLE RESPONSE</span><b id="perfFirstToken">—</b></div>
+              <div class="tile"><span>PROVIDER TIME</span><b id="perfProviderTime">—</b></div>
+              <div class="tile"><span>TOTAL RESPONSE</span><b id="perfTotalTime">—</b></div>
+              <div class="tile"><span>LAST PROVIDER</span><b id="perfProvider">—</b></div>
+            </div>
+          </article>
+          <article class="panel card" data-settings-section="music">
+            <h3><i></i>VYNEX MUSIC <small>independent local player · localhost only</small></h3>
+            <div class="grid3">
+              <label class="fld"><span>LOCAL API</span><input id="vynexUrl" value="http://127.0.0.1:47831/v1"></label>
+              <label class="fld"><span>PAIRING TOKEN</span><input id="vynexToken" type="password" autocomplete="off" placeholder="Paste token from VYNEX Settings"></label>
+              <label class="fld"><span>VYNEX APP PATH</span><input id="vynexExe" placeholder="Optional · full application path"></label>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn acc" id="vynexSave">SAVE &amp; CONNECT</button>
+              <button class="btn" id="vynexOpen">OPEN VYNEX</button>
+              <span class="subtle" id="vynexHint">The music indicator appears only while VYNEX confirms a loaded track.</span>
+            </div>
+          </article>
+          <article class="panel card" data-settings-section="keys">
+            <h3><i></i>API SECRETS <small>stored in .env · never shown, never sent to a model</small></h3>
+            <div class="grid3" id="secretFields"></div>
+            <div class="row settings-api-actions" style="margin-top:12px">
+              <button class="btn" id="secretTestGemini">Test Gemini</button>
+              <button class="btn" id="secretTestNvidia">Test NVIDIA</button>
+              <button class="btn acc" id="secretActivateNvidia">Test &amp; activate NVIDIA</button>
+              <button class="btn" id="secretSave">Save keys</button>
+              <span class="subtle" id="secretHint">Keys stay on this computer. Save them before testing.</span>
+            </div>
+          </article>
+          <article class="panel card" data-settings-section="updates">
+            <h3><i></i>JARVIS UPDATES <small>verified HTTPS release packages</small></h3>
+            <div class="grid4">
+              <div class="tile"><span>INSTALLED</span><b id="updateInstalled">—</b></div>
+              <div class="tile"><span>LATEST</span><b id="updateLatest">—</b></div>
+              <div class="tile"><span>DOWNLOAD</span><b id="updateSize">—</b></div>
+              <div class="tile"><span>LAST CHECKED</span><b id="updateChecked">—</b></div>
+            </div>
+            <div class="row" style="flex-wrap:wrap;margin-top:10px">
+              <label class="fld"><span>CHANNEL</span><select id="updateChannel"><option value="stable">Stable</option><option value="beta">Beta</option><option value="development">Development</option></select></label>
+              <label class="fld check"><input type="checkbox" id="updateAuto"><span>CHECK WHEN JARVIS STARTS</span></label>
+              <button class="btn" id="updateSave">SAVE</button>
+              <button class="btn" id="updateCheck">CHECK FOR UPDATES</button>
+              <button class="btn acc" id="updateDownload">DOWNLOAD &amp; VERIFY</button>
+              <button class="btn warn" id="updateInstall">OPEN INSTALLER</button>
+              <button class="btn" id="updateNotes">RELEASE NOTES</button>
+            </div>
+            <div class="subtle" id="updateStatus">Checking release source…</div>
+          </article>
+          <article class="panel card" data-settings-section="ollama">
+            <h3><i></i>OLLAMA <small>installed local models · no download or deletion</small></h3>
+            <div class="grid3">
+              <label class="fld"><span>CONNECTION</span><input id="ollamaStatus" readonly value="Checking..."></label>
+              <label class="fld"><span>SERVER URL</span><input id="ollamaUrl" value="http://127.0.0.1:11434"></label>
+              <label class="fld"><span>DEFAULT MODEL</span><select id="ollamaModel"></select></label>
+            </div>
+            <div id="ollamaModels" class="tlist" style="max-height:180px;margin-top:10px"></div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn" id="ollamaRefresh">REFRESH MODELS</button>
+              <button class="btn" id="ollamaTest">TEST CONNECTION</button>
+              <button class="btn acc" id="ollamaSet">SET AS DEFAULT</button>
+              <span class="subtle" id="ollamaHint"></span>
+            </div>
+          </article>
+          <div class="widgetrow" data-settings-section="appearance">
+            <article class="panel card">
+              <h3><i></i>THEME</h3>
+              <div class="row">
+                <input type="range" id="hueRange" min="0" max="360" value="190" style="flex:1;accent-color:#3fe7ff">
+                <input id="hexInput" value="#3fe7ff" style="width:110px;height:30px;background:rgba(4,10,13,.7);border:1px solid rgba(96,214,240,.15);border-radius:8px;color:#e9f6fa;font:10px 'Cascadia Mono',monospace;padding:0 8px;outline:none">
+                <button class="btn" id="hueSave">APPLY &amp; SAVE</button>
+              </div>
+            </article>
+            <article class="panel card">
+              <h3><i></i>RD / PERF</h3>
+              <div class="grid2">
+                <label class="fld check"><input type="checkbox" id="perfSkel"><span>REDUCED MOTION</span></label>
+                <label class="fld"><span>CLOSE ASSISTANT</span><select id="closeBehavior">
+                  <option value="companion">Return to Companion</option>
+                  <option value="tray">Hide to System Tray</option>
+                </select></label>
+                <button class="btn" id="reloadPage" style="height:30px">RELOAD INTERFACE</button>
+              </div>
+            </article>
+          </div>
+          <article class="panel card" data-settings-section="system">
+            <h3><i></i>PERMISSIONS <small>per-tool profile</small></h3>
+            <div class="row" style="margin-bottom:10px">
+              <label class="fld" style="width:260px"><span>TOOL</span><select id="permTool"></select></label>
+              <label class="fld" style="width:200px"><span>PROFILE</span><select id="permProfile"><option>always ask</option><option>auto only</option><option>never ask</option></select></label>
+              <button class="btn" id="permApply" style="align-self:flex-end">APPLY</button>
+              <button class="btn" id="permDefault" style="align-self:flex-end">SET AS DEFAULT</button>
+            </div>
+            <div class="tlist" style="max-height:220px" id="permList"></div>
+          </article>
+          <article class="panel card" data-settings-section="system">
+            <h3><i></i>SYSTEM</h3>
+            <div class="grid4" id="sysInfo"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<!-- overlays -->
+<div class="overlay" id="overlay"><div class="modal">
+  <div class="modal-head"><b id="modalTitle">—</b><button class="btn mini" id="modalClose">CLOSE</button></div>
+  <div class="modal-body" id="modalBody"></div>
+  <div class="modal-foot" id="modalFoot"></div>
+</div></div>
+<div class="confirmbar" id="confirmBar">
+  <div><b id="cbTitle">—</b><br><span id="cbDetail">—</span></div>
+  <div class="grow"></div>
+  <button class="btn bad" id="cbDeny">DENY</button>
+  <button class="btn acc" id="cbApprove">APPROVE</button>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script>
+"use strict";
+/* ============ JARVIS NEXUS application ============ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtTime=t=>{const d=new Date((t||Date.now()/1000)*1000);return d.toTimeString().slice(0,8)};
+const hms=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+"h ":"")+m+"m"};
+const trow=(o)=>`<div class='trow' ${o.attrs||""}><span class='ic'>${o.icon||"◆"}</span><div class='grow'><b>${o.title}</b><small>${o.sub||""}</small></div>${o.end||""}</div>`;
+
+const App={pend:new Map(),seq:0,page:"home",ready:false,
+  confirmToken:"",
+  log:[],commands:[],notifs:[],state:"",muted:false,level:0,
+  status:{},telemetry:null,agents:[],chatCount:0,chatBusy:false,chatLive:null,chatProvider:"",
+  radar:{zoom:1,ox:0,oy:0,tex:null,texReady:false,sel:null,drag:null,ik:0},
+  selfrepair:{events:[],jobs:[],proposals:[],snapshots:[],selectedError:"",selectedProposal:"",timer:null},
+  flights:{planes:new Map(),last:0,running:false,count:0,fade:true}};
+
+/* ---------- bridge ---------- */
+let bridge=null;
+function api(method,data){
+  return new Promise(res=>{
+    if(!bridge){res({ok:false,error:"bridge not ready"});return}
+    const req="r"+(++App.seq);App.pend.set(req,res);
+    bridge.call(JSON.stringify({req,method,data:data||{}}));
+  });
+}
+window.jarvisApi=(method,data)=>api(method,data);
+function setChatProvider(provider,model){
+  const pill=$("#chatModelPill");if(!pill)return;
+  const name=String(provider||"").trim().toUpperCase()||"CHECKING";
+  pill.replaceChildren(document.createElement("i"),document.createTextNode(name));
+  pill.title=String(model||"");
+}
+(function bootBridge(){
+  if(!window.qt||!qt.webChannelTransport){toast("Stand-alone view","Run JARVIS (python main.py) for live data.",true);return}
+  new QWebChannel(qt.webChannelTransport,ch=>{
+    bridge=ch.objects.nexus;
+    bridge.resp.connect(s=>{try{const m=JSON.parse(s);const r=App.pend.get(m.req);App.pend.delete(m.req);r&&r(m.data)}catch(e){}});
+    bridge.evt.connect(s=>{try{const e=JSON.parse(s);onEvent(e.type,e.data)}catch(e){}});
+    App.ready=true;refreshAll();
+    api("ui.floatState",{}).then(r=>{document.body.classList.toggle("float-on",!!(r&&r.on))});
+  });
+})();
+
+/* ---------- python events ---------- */
+function onEvent(type,data){
+  data=data||{};
+  switch(type){
+    case "performance.response":{
+      const ms=value=>value==null?"—":Number(value).toLocaleString()+" ms";
+      const first=$("#perfFirstToken"),providerTime=$("#perfProviderTime"),total=$("#perfTotalTime"),provider=$("#perfProvider");
+      if(first)first.textContent=ms(data.first_visible_ms);
+      if(providerTime&&data.provider_ms!=null)providerTime.textContent=ms(data.provider_ms);
+      if(total&&data.total_ms!=null)total.textContent=ms(data.total_ms);
+      if(provider&&data.provider)provider.textContent=String(data.provider).toUpperCase();
+      break}
+    case "selfrepair.updated":{
+      const status=$("#srStatus");if(status)status.textContent=String(data.progress||data.message||data.status||"Repair status updated.");
+      if(App.page==="selfrepair")refreshSelfRepair();
+      break}
+    case "confirm.token":App.confirmToken=String(data.token||"");break;
+    case "computer.progress":{
+      if(data.status==="working"){
+        $("#computerStatus").textContent=(data.plan?"Plan · "+String(data.plan)+" — ":"Working · ")+String(data.action||"checking the app");
+        const detail=[String(data.reason||""),String(data.observation||"")].filter(Boolean).join(" · ");
+        const row=document.createElement("div");row.className="trow";row.innerHTML="<span class='ic'>"+esc(String(data.step||"•"))+"</span><div class='grow'><b>"+esc(String(data.action||"Action"))+"</b><small>"+esc(detail||"Action finished; checking the updated window.")+"</small></div>";
+        $("#computerActions").prepend(row);
+      }else if(data.status==="ask_user")$("#computerStatus").textContent="Paused · "+String(data.question||"JARVIS needs clarification before continuing.");
+      else if(data.status==="done")$("#computerStatus").textContent=String(data.message||"Task complete.");
+      break}
+    case "computer.finished":{
+      computerBusy=false;$("#computerRun").disabled=false;$("#computerCancel").disabled=true;
+      $("#computerStatus").textContent=data.ok?(data.message||"Task complete."):(data.error||data.message||"Task stopped safely.");
+      refreshComputer(true);break}
+    case "state":App.state=String(data.state||"");paintState();pushLog("STATE: "+App.state,false);break;
+    case "log":pushLog(String(data.text||""));break;
+    case "audio":App.level=Math.max(0,Math.min(1,+data.level||0));paintWave();break;
+    case "mute":App.muted=!!data.muted;paintMic();pushLog(App.muted?"MIC MUTED":"MIC LIVE",false);break;
+    case "voice.local.state":{
+      const label={LISTENING:"LISTENING ON DEVICE… CLICK TO FINISH",THINKING:"TRANSCRIBING LOCALLY…",SPEAKING:"OLLAMA REPLY · SPEAKING OFFLINE",READY:"READY · OLLAMA OFFLINE",ERROR:"LOCAL VOICE NEEDS ATTENTION"}[String(data.state||"")]||String(data.state||"");
+      const status=$("#localVoiceStatus");if(status)status.textContent=label;
+      const button=$("#localVoiceBtn");if(button){button.dataset.listening=data.state==="LISTENING"?"1":"0";button.textContent=data.state==="LISTENING"?"FINISH SPEAKING":"START LOCAL VOICE";button.disabled=["THINKING","SPEAKING"].includes(data.state)}
+      break}
+    case "voice.local.transcript":toast("Heard you",String(data.text||""));break;
+    case "voice.local.error":toast("Offline voice",String(data.error||"Could not start local voice."),true);break;
+    case "voice.local.speak":{
+      const text=String(data.text||"");
+      if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast("Offline voice","No local speech voice is installed on Windows.",true);api("voice.local.state",{state:"ERROR"});break}
+      window.speechSynthesis.cancel();
+      const utterance=new SpeechSynthesisUtterance(text);
+      utterance.rate=Math.max(.7,Math.min(1.3,Number(App.offlineSpeechRate)||1));
+      utterance.onend=()=>api("voice.local.state",{state:"READY"});
+      utterance.onerror=()=>{toast("Offline voice","Windows could not play its local speech voice.",true);api("voice.local.state",{state:"ERROR"})};
+      window.speechSynthesis.speak(utterance);break}
+    case "panel":activate(String(data.view||"home"),true);break;
+    case "content":openModal(data.title||"JARVIS","<div style='white-space:pre-wrap;line-height:1.8;color:var(--ink)'>"+esc(data.text||"")+"</div>");break;
+    case "player":openModal(data.title||"Media player",
+        "<video controls autoplay style='width:100%' src='"+esc(data.url)+"'></video><p class='hinttext' style='margin-top:8px'>If playback fails, open externally.</p>",
+        [{label:"OPEN IN BROWSER",primary:true,fn:()=>api("files.open",{path:data.url})}]);break;
+    case "player.hide":closeModal();break;
+    case "brief.image":openModal("JARVIS · image","<img class='full' src='"+(data.src||"")+"'>");break;
+    case "camera.frame":{
+      if(!$("#camShot")&&!$("#overlay").classList.contains("on")){
+        openModal("Camera","<img id='camShot' class='full' src='"+(data.src||"")+"'>");
+      }else{const el=$("#camShot");if(el)el.src=data.src||""}
+      break}
+    case "camera.error":toast("Camera",String(data.error||"error"),true);break;
+    case "confirm.show":showConfirm(data.title,data.detail);break;
+    case "confirm.hide":App.confirmToken="";$("#confirmBar").classList.remove("on");break;
+    case "flights":ingest(data);break;
+    case "chat.delta":{
+      if(App.chatLive){
+        const text=String(data.text||"");
+        App.chatLive.innerHTML=esc(text)+"<small>"+esc(App.chatProvider||"JARVIS")+" · STREAMING</small>";
+        $("#msgs").scrollTop=1e6;
+      }
+      break}
+    case "chat.provider":{
+      App.chatProvider=String(data.provider||"");
+      setChatProvider(App.chatProvider,data.model);
+      break}
+    case "provider.status":{
+      App.status.provider=data.status||"NO AI PROVIDER AVAILABLE";
+      const el=$("#providerStatus");if(el)el.value=App.status.provider;
+      if(data.provider)setChatProvider(data.provider,data.model);
+      if(data.switched)toast("AI provider","Switched to "+String(data.provider||"").toUpperCase());
+      break}
+    case "desktop.preferences":{
+      const motion=!!data.reduced_motion;
+      document.documentElement.classList.toggle("reduced-motion",motion);
+      document.documentElement.classList.toggle("animations-paused",!!data.animations_paused);
+      try{localStorage.setItem("jarvisReducedMotion",motion?"1":"0")}catch(_){}
+      const toggle=$("#perfSkel");if(toggle)toggle.checked=motion;
+      const close=$("#closeBehavior");if(close)close.value=data.close_behavior||"companion";
+      break}
+    case "phone":toast("Phone bridge",data.up?"connected":"disconnected");break;
+    case "reconfig":openModal("Configuration needed","<div class='setupcard'><b>RECONFIGURE JARVIS</b><p>The live session is waiting for configuration.<br>Open SETTINGS → API SECRETS, set your keys, then restart.</p></div>",
+        [{label:"OPEN SETTINGS",primary:true,fn:()=>{closeModal();activate("settings")}}]);break;
+    case "arcs":toast("Flight route","Route overlay updated");break;
+    case "study":openModal("Study mode · "+(data.action||""),"<div style='white-space:pre-wrap;color:var(--ink)'>"+esc(JSON.stringify(data.payload||{},null,1))+"</div>");break;
+    case "floating":document.body.classList.toggle("float-on",!!data.on);toast("Floating console",data.on?"top panel detached — drag it anywhere":"floating console hidden");break;
+    case "devices.changed":toast("Audio","Device configuration changed — re-scanning.");loadVoice();break;
+  }
+}
+/* ---------- logs / toasts ---------- */
+function pushLog(text,cmd){
+  const line={t:Date.now(),text};
+  App.log.unshift(line);App.log.length=Math.min(App.log.length,120);
+  if(cmd||/^(CMD|TXT|VOICE|SYS)/i.test(text)){App.commands.unshift(line);App.commands.length=Math.min(App.commands.length,20)}
+  $("#islLog").textContent=text.slice(0,130);
+  const te=$("#vTranscript");
+  if(te&&App.page==="voice"){te.insertAdjacentHTML("afterbegin",trow({icon:"💬",title:esc(text.slice(0,90)),sub:fmtTime(Date.now()/1000)}));
+    if(te.children.length>60)te.lastChild.remove()}
+  paintActivity();
+}
+function toast(title,body,err){
+  App.notifs.unshift({t:Date.now(),title,body});
+  const n=$("#actNotifN");if(n)n.textContent=App.notifs.length;paintActivity();
+  const el=document.createElement("div");el.className="toast"+(err?" err":"");
+  el.innerHTML="<b>"+esc(title)+"</b>"+esc(String(body||"").slice(0,220));
+  $("#toasts").appendChild(el);setTimeout(()=>el.remove(),5200);
+}
+/* ---------- island ---------- */
+function paintState(){
+  const map={listen:"LISTENING",awake:"LISTENING",speaking:"SPEAKING",thinking:"PROCESSING",sleeping:"SLEEPING",
+    starting:"STARTING",thinking2:"PROCESSING"};
+  const s=App.state.toUpperCase()||"ONLINE";
+  $("#islState").textContent=s;$("#islActivity").textContent=map[s.toLowerCase()]||s;
+  $("#heroState").textContent=App.muted?"MIC MUTED":"ALL SYSTEMS NOMINAL";
+  $("#micBtn").classList.toggle("hot",!!App.listening);
+  $("#sideStatus").textContent=s==="SLEEPING"?"SLEEPING · READY":"SYSTEM NOMINAL";
+}
+function paintWave(){
+  const w=$("#islWave");if(!w)return;
+  const n=12;
+  if(!w.children.length){for(let i=0;i<n;i++){const b=document.createElement("i");w.appendChild(b)}}
+  const bars=[...w.children],base=App.level;
+  for(let i=0;i<n;i++){
+    const t=Date.now()/120+i*0.55;
+    const h=5+Math.abs(Math.sin(t))*(5+base*17)*((i%3)/2+0.5)/1.1;
+    bars[i].style.height=h.toFixed(1)+"px";
+  }
+  const lv=$("#vLevelBar"),pl=$("#vLevelPill");
+  if(lv){lv.style.width=Math.round(App.level*100)+"%"}
+  if(pl){pl.innerHTML="<i></i>INPUT LEVEL "+Math.round(App.level*100)+"%"}
+}
+setInterval(()=>{if(document.hidden)return;paintWave()},110);
+function paintMic(){
+  const mic=$("#islMic");if(!mic)return;
+  mic.classList.toggle("off",App.muted);
+  $("#islMicLabel").textContent=App.muted?"MUTED":"MIC ACTIVE";
+  $("#islMute").textContent=App.muted?"UNMUTE":"MUTE";
+  if(App.page==="home")$("#heroState").textContent=App.muted?"MIC MUTED":"ALL SYSTEMS NOMINAL";
+}
+/* ---------- router ---------- */
+const PAGE_LOADERS={};
+function activate(name,fromPush){
+  const el=$("#page-"+name);if(!el){console.warn("no page",name);return}
+  $$(".page").forEach(p=>p.classList.remove("on"));el.classList.add("on");
+  $$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.page===name));
+  const moreGroup=$("#nav .nav-group");
+  if(moreGroup)moreGroup.open=!!moreGroup.querySelector(`a[data-page="${name}"]`);
+  App.page=name;
+  if(PAGE_LOADERS[name])PAGE_LOADERS[name]();
+  if(name==="explain3d"&&window.Jarvis3D)window.Jarvis3D.onOpen();
+}
+$$("#nav a").forEach(a=>a.addEventListener("click",()=>activate(a.dataset.page)));
+$("#brandHome").addEventListener("click",()=>activate("home"));
+$("#clockChip").addEventListener("click",()=>activate("home"));
+
+/* ---------- modal / confirm ---------- */
+function openModal(title,body,actions){
+  $("#modalTitle").textContent=title;$("#modalBody").innerHTML=body;
+  const foot=$("#modalFoot");foot.innerHTML="";
+  (actions||[]).forEach(a=>{const b=document.createElement("button");
+    b.className="btn"+(a.primary?" acc":"")+(a.danger?" bad":"");b.textContent=a.label;
+    b.addEventListener("click",()=>a.fn&&a.fn());foot.appendChild(b)});
+  $("#overlay").classList.add("on");
+}
+function closeModal(){$("#overlay").classList.remove("on")}
+$("#modalClose").addEventListener("click",closeModal);
+let confirmAction=null,confirmStage=0;
+function showConfirm(title,detail){
+  $("#cbTitle").textContent=title||"CONFIRM ACTION";$("#cbDetail").textContent=detail||"";
+  $("#confirmBar").classList.add("on");confirmStage=1;toast("Approval required",title);
+}
+$("#cbApprove").addEventListener("click",async()=>{
+  if(confirmAction){await confirmAction()}
+  else if(App.confirmToken){await api("confirm.resolve",{accepted:true,token:App.confirmToken});App.confirmToken=""}
+  $("#confirmBar").classList.remove("on");confirmAction=null;
+});
+$("#cbDeny").addEventListener("click",()=>{if(!confirmAction&&App.confirmToken)api("confirm.resolve",{accepted:false,token:App.confirmToken});App.confirmToken="";$("#confirmBar").classList.remove("on");confirmAction=null;toast("Denied","Action cancelled",true)});
+async function guarded(action,payload){
+  const r=await api(action,payload||{});
+  if(r.ok){toast("Approved",action+" executed");return r}
+  if(r.token){
+    confirmAction=()=>api(action,{token:r.token});
+    $("#cbTitle").textContent=r.label||action;$("#cbDetail").textContent="Single-use token "+r.token.slice(0,12)+"… expires in 2 minutes.";
+    $("#confirmBar").classList.add("on");
+  }else{toast(action,r.error||"failed",true)}
+  return r;
+}
+
+/* =============================================== PAGES */
+/* ---- HOME ---- */
+const ICONS={};
+let computerBusy=false;
+async function refreshComputer(keepWindow){
+  const select=$("#computerWindow");
+  const chosen=keepWindow?select.value:"";
+  const r=await api("computer.snapshot",{window:chosen});
+  if(!r||!r.ok){
+    $("#computerStatus").textContent=(r&&r.error)||"Could not inspect desktop controls.";
+    if(Array.isArray(r&&r.windows))select.innerHTML='<option value="">Active window</option>'+r.windows.map(w=>'<option value="'+esc(w)+'">'+esc(w)+'</option>').join("");
+    return;
+  }
+  const title=String(r.active_window||"");
+  $("#computerWindowTitle").textContent=title||"ACTIVE WINDOW";
+  if(Array.isArray(r.windows)){
+    const values=["",...r.windows];
+    select.innerHTML=values.map(w=>'<option value="'+esc(w)+'">'+esc(w||"Active window")+'</option>').join("");
+    select.value=chosen||title;
+  }
+  const rows=Array.isArray(r.controls)?r.controls:[];
+  $("#computerTree").innerHTML=rows.map(c=>{
+    const label=[c.type,c.name,c.automation_id?"#"+c.automation_id:"",c.enabled?"":"DISABLED"].filter(Boolean).join(" · ");
+    return '<div class="trow"><span class="ic">'+esc(String(c.index))+'</span><div class="grow"><b>'+esc(label)+'</b></div></div>';
+  }).join("")||'<div class="empty">No accessible controls in this window.</div>';
+  $("#computerStatus").textContent="Ready · "+rows.length+" accessible controls · local Ollama only.";
+}
+PAGE_LOADERS.computer=async function(){await refreshComputer(true)};
+$("#computerRefresh").addEventListener("click",()=>refreshComputer(true));
+$("#computerCapture").addEventListener("click",async()=>{const b=$("#computerCapture"),img=$("#computerScreenshot");b.disabled=true;const r=await api("computer.capture",{window:$("#computerWindow").value});b.disabled=false;if(r&&r.ok){img.src=r.image;img.style.display="block"}else toast("Computer Use",r&&r.error||"Could not capture the selected window.",true)});
+$("#computerRun").addEventListener("click",async()=>{
+  const task=$("#computerTask").value.trim();if(!task){toast("Computer Use","Describe the task first.",true);return}
+  computerBusy=true;$("#computerRun").disabled=true;$("#computerCancel").disabled=false;
+  $("#computerActions").innerHTML="";$("#computerStatus").textContent="Reading the selected app locally…";
+  const r=await api("computer.run",{task,window:$("#computerWindow").value});
+  computerBusy=false;$("#computerRun").disabled=false;$("#computerCancel").disabled=true;
+  $("#computerStatus").textContent=r&&r.ok?(r.message||"Task complete."):(r&&r.error)||"Task stopped safely.";
+  if(!$("#computerActions").childElementCount)(r&&r.actions||[]).forEach((action,i)=>{const row=document.createElement("div");row.className="trow";row.innerHTML="<span class='ic'>"+(i+1)+"</span><div class='grow'><b>"+esc(action)+"</b></div>";$("#computerActions").appendChild(row)});
+  await refreshComputer(true);
+});
+$("#computerCancel").addEventListener("click",()=>api("computer.cancel",{}).then(r=>{$("#computerStatus").textContent=(r&&r.message)||"Stopping…"}));
+/* ---- SANDBOX ---- */
+async function refreshSandbox(){
+  const r=await api("sandbox.status",{});if(!r||!r.ok){$("#sandboxDetail").textContent=(r&&r.error)||"Sandbox status unavailable.";return}
+  const chip=$("#sandboxBackend");chip.textContent=r.isolated?"DOCKER · ISOLATED":"RESTRICTED · NO EXECUTION";chip.classList.toggle("ok",!!r.isolated);
+  $("#sandboxDetail").textContent=r.detail||"";
+  $("#sandboxResources").textContent=(r.resources||[]).map(x=>x.task+" · CPU "+(x.cpu||"—")+" · memory "+(x.memory||"—")+" · "+(x.processes??"—")+" processes").join("\n")||"No running sandbox task.";
+  const image=$("#sandboxImage"),selected=image.value;image.innerHTML='<option value="">Docker image</option>'+(r.available_images||[]).map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");if(selected)image.value=selected;
+  const select=$("#sandboxWorkspace"),current=select.value;select.innerHTML='<option value="">Select workspace</option>'+(r.workspaces||[]).map(w=>'<option value="'+esc(w.id)+'">'+esc(w.label)+' · '+esc(w.id)+'</option>').join("");if(current)select.value=current;
+  $("#sandboxCount").textContent=(r.workspaces||[]).length+" TASKS";
+  $("#sandboxList").innerHTML=(r.workspaces||[]).map(w=>'<div class="trow"><span class="ic">'+esc(String(w.files))+'</span><div class="grow"><b>'+esc(w.label)+'</b><small>'+esc(w.id)+' · '+esc(w.created||"")+'</small></div></div>').join("")||'<div class="empty">No workspaces yet.</div>';
+  const active=(r.workspaces||[]).find(w=>w.id===select.value),history=active&&active.history||[];$("#sandboxHistory").innerHTML=history.map(x=>'<div class="trow"><span class="ic">'+esc(String(x.code))+'</span><div class="grow"><b>'+esc(x.program||"command")+'</b><small>'+esc(String(x.seconds||0))+" sec · "+esc(x.command_sha256||"").slice(0,12)+'</small></div></div>').join("")||'<div class="empty">No execution history for this workspace.</div>';
+  await refreshSandboxFiles();
+}
+async function refreshSandboxFiles(){const id=$("#sandboxWorkspace").value,box=$("#sandboxFiles");if(!id){box.innerHTML='<div class="empty">Select a workspace to inspect its files.</div>';return}const r=await api("sandbox.files",{workspace:id});box.innerHTML=(r&&r.files||[]).map(f=>'<label class="trow"><input type="checkbox" data-sandbox-path="'+esc(f.path)+'"><span class="grow"><b>'+esc(f.path)+'</b><small>'+esc(String(Math.ceil((f.bytes||0)/1024)))+' KB</small></span></label>').join("")||'<div class="empty">No workspace files yet.</div>'}
+PAGE_LOADERS.sandbox=refreshSandbox;
+setInterval(()=>{if(App.page==="sandbox")refreshSandbox()},5000);
+$("#sandboxWorkspace").addEventListener("change",refreshSandboxFiles);
+$("#sandboxCreate").addEventListener("click",async()=>{const r=await api("sandbox.create",{label:"Sandbox task"});if(r&&r.ok){await refreshSandbox();$("#sandboxWorkspace").value=r.workspace}else toast("Sandbox",r&&r.error||"Could not create workspace.",true)});
+$("#sandboxReset").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value;if(!id)return toast("Sandbox","Select a workspace first.",true);if(!confirm("Remove all files in this temporary workspace?"))return;const r=await api("sandbox.reset",{workspace:id});$("#sandboxOutput").textContent=r&&r.ok?"Workspace reset.":(r&&r.error)||"Reset failed.";await refreshSandbox()});
+$("#sandboxDelete").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value;if(!id)return toast("Sandbox","Select a workspace first.",true);if(!confirm("Permanently delete this temporary workspace and its contents?"))return;const r=await api("sandbox.delete",{workspace:id,confirmed:true});$("#sandboxOutput").textContent=r&&r.ok?"Workspace deleted.":(r&&r.error)||"Delete failed.";await refreshSandbox()});
+$("#sandboxImport").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value,source=$("#sandboxSource").value.trim();if(!id||!source)return toast("Sandbox","Select a workspace and enter a project folder path.",true);if(!confirm("Allow JARVIS to read this folder and copy up to 200 MB of non-secret project files into the temporary workspace? .env, keys, browser profiles, virtual environments and dependency folders are skipped."))return;const r=await api("sandbox.import",{workspace:id,source,confirmed:true});$("#sandboxOutput").textContent=r&&r.ok?"Copied "+r.files+" files into the workspace.":(r&&r.error)||"Copy failed.";await refreshSandbox()});
+$("#sandboxExport").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value,files=$$("#sandboxFiles input[data-sandbox-path]:checked").map(el=>el.dataset.sandboxPath);if(!id||!files.length)return toast("Sandbox","Select one or more files to export.",true);if(!confirm("Copy the selected workspace files to Documents\\JARVIS Exports?"))return;const r=await api("sandbox.export",{workspace:id,files,confirmed:true});$("#sandboxOutput").textContent=r&&r.ok?"Exported "+r.exported.length+" file(s) to "+r.folder:(r&&r.error)||"Export failed."});
+$("#sandboxRun").addEventListener("click",async()=>{const workspace=$("#sandboxWorkspace").value,image=$("#sandboxImage").value,command=$("#sandboxCommand").value.trim();if(!workspace||!image||!command)return toast("Sandbox","Select a workspace and local Docker image, then enter a command.",true);const network=$("#sandboxNetwork").checked;if(network&&!confirm("Allow this container to use the network for this run? Only the workspace folder is mounted."))return; if(/\b(pip|npm|pnpm|yarn|apt|apk|choco|winget)\s+(install|add)\b/i.test(command)&&!confirm("This command appears to install software inside the container. Continue?"))return;$("#sandboxOutput").textContent="Running in Docker…";const r=await api("sandbox.run",{workspace,image,command,network_approved:network,timeout:300});$("#sandboxOutput").textContent=(r&&r.stdout||"")+(r&&r.stderr?"\n"+r.stderr:"")||((r&&r.ok)?"Task completed with no output.":(r&&r.error)||"Task failed.");await refreshSandbox()});
+$("#sandboxStop").addEventListener("click",async()=>{const id=$("#sandboxWorkspace").value;if(!id)return;const r=await api("sandbox.stop",{workspace:id});$("#sandboxOutput").textContent=(r&&r.message)||"Stopping task…"});
+/* ---- SELF REPAIR ---- */
+function srSetStatus(text,error){
+  const el=$("#srStatus");if(el){el.textContent=String(text||"");el.style.color=error?"var(--bad)":"var(--muted)"}
+}
+function srDetails(event){
+  App.selfrepair.selectedError=event.error_id;
+  $("#srSelected").textContent=String(event.error_id||"").slice(0,12).toUpperCase();
+  const diagnosis=event.diagnosis||"";
+  let pretty=diagnosis;
+  try{pretty=JSON.stringify(JSON.parse(diagnosis),null,2)}catch(_){}
+  $("#srDetails").textContent=[
+    "ID: "+(event.error_id||""),"TIME: "+fmtTime(event.ts),"STATUS: "+(event.status||"detected"),
+    "SEVERITY: "+(event.severity||"unknown").toUpperCase(),
+    "CATEGORY: "+(event.category||"unknown"),"COMPONENT: "+(event.component||"unknown"),
+    "MESSAGE: "+(event.message||""),"",
+    "DIAGNOSTICS:",event.diagnostics||"None recorded.","",
+    "DIAGNOSIS (unverified until tested):",pretty||"Not analyzed yet.",
+    "","REPAIR PLAN:",event.repair_plan||"None staged."
+  ].join("\n");
+}
+function srRender(){
+  const state=App.selfrepair,events=state.events||[];
+  $("#srCount").textContent=(events.length||0)+" RECORDS";
+  $("#navRepairBadge").textContent=String(events.filter(e=>e.severity==="critical").length||events.length||0);
+  const health=$("#srHealth"),h=App.selfrepair.health||{};
+  health.className="chip "+(h.installed?"ok":"warn");health.innerHTML="<i></i>"+(h.installed?"MONITORING":"MONITOR STARTING");
+  const host=$("#srEvents");host.replaceChildren();
+  if(!events.length){host.innerHTML="<div class='empty'>No error records yet. Run a scan to check project health.</div>"}
+  events.forEach(event=>{
+    const row=document.createElement("button");row.type="button";row.className="trow";row.style.cssText="width:100%;text-align:left;cursor:pointer";
+    if(event.error_id===state.selectedError)row.style.borderColor="var(--acc)";
+    const icon=document.createElement("span");icon.className="ic";icon.textContent=event.severity==="critical"?"!":"·";
+    const body=document.createElement("span");body.className="grow";
+    const title=document.createElement("b");title.textContent=String(event.message||"Unknown error").slice(0,180);
+    const sub=document.createElement("small");sub.textContent=[String(event.severity||"unknown").toUpperCase(),event.component||event.category||"runtime",fmtTime(event.ts),event.status||"detected"].join(" · ");
+    body.append(title,sub);row.append(icon,body);row.addEventListener("click",()=>{srDetails(event);srRender()});host.appendChild(row);
+  });
+  const proposals=$("#srProposals");proposals.replaceChildren();
+  if(!(state.proposals||[]).length)proposals.innerHTML="<div class='empty'>No staged source changes.</div>";
+  (state.proposals||[]).forEach(item=>{
+    const row=document.createElement("button");row.type="button";row.className="trow";row.style.cssText="width:100%;text-align:left;cursor:pointer";
+    if(item.id===state.selectedProposal)row.style.borderColor="var(--acc)";
+    const icon=document.createElement("span");icon.className="ic";icon.textContent="Δ";
+    const body=document.createElement("span");body.className="grow";
+    const title=document.createElement("b");title.textContent=String(item.path||item.id||"Source patch");
+    const sub=document.createElement("small");sub.textContent=String(item.summary||item.reason||"Review before approval");
+    body.append(title,sub);row.append(icon,body);row.addEventListener("click",()=>{state.selectedProposal=item.id;srRender();srShowProposal(item)});proposals.appendChild(row);
+  });
+  const select=$("#srSnapshot"),current=select.value;select.replaceChildren(new Option("Rollback snapshot…",""));
+  (state.snapshots||[]).forEach(item=>select.add(new Option(String(item.name||""),String(item.name||""))));
+  if([...select.options].some(option=>option.value===current))select.value=current;
+  const active=(state.active_job||{}).status==="running"||(state.active_job||{}).status==="queued";
+  $("#srStop").disabled=!active;
+}
+function srShowProposal(item){
+  const payload=item.patch_payload||{};
+  $("#srSelected").textContent="PATCH · "+String(item.id||"").slice(0,10).toUpperCase();
+  $("#srDetails").textContent=[
+    "STAGED SOURCE PATCH · REVIEW BEFORE APPROVAL","",
+    "FILE: "+(item.path||""),"KIND: "+(item.kind||""),
+    "REASON: "+(item.reason||""),
+    "CREATED: "+fmtTime(item.created_at),"",
+    "PROPOSED CONTENT (truncated at 20,000 characters):",
+    String(payload.new_content||payload.note||"No source content attached.").slice(0,20000)
+  ].join("\n");
+}
+async function refreshSelfRepair(){
+  const [r,p]=await Promise.all([api("selfrepair.status",{}),api("selfrepair.proposals",{})]);
+  if(!r||!r.ok){srSetStatus((r&&r.error)||"Self-repair service is unavailable.",true);return}
+  Object.assign(App.selfrepair,r);
+  if(p&&p.ok){App.selfrepair.proposals=p.proposals||[];App.selfrepair.snapshots=p.snapshots||[]}
+  if(App.selfrepair.selectedError){
+    const selected=(r.events||[]).find(e=>e.error_id===App.selfrepair.selectedError);
+    if(selected)srDetails(selected);else{App.selfrepair.selectedError="";$("#srSelected").textContent="NO ERROR SELECTED"}
+  }
+  srRender();
+  const job=App.selfrepair.active_job;
+  if(job)srSetStatus(String(job.progress||job.status||"Repair running."));
+}
+async function srAction(command,payload){
+  srSetStatus("Working…");
+  const r=await api("selfrepair."+command,payload||{});
+  if(r&&r.ok){
+    srSetStatus(r.message||"Request accepted.");
+    if(r.status==="awaiting_approval")toast("Approval required",r.message||"Review the confirmation banner.");
+  }else srSetStatus((r&&r.error)||"Request failed.",true);
+  await refreshSelfRepair();return r;
+}
+$("#srScan").addEventListener("click",()=>srAction("scan"));
+$("#srDiagnose").addEventListener("click",()=>{
+  if(!App.selfrepair.selectedError){srSetStatus("Select an error first.",true);return}
+  if(!window.confirm("Analyze this sanitized error record and a short source excerpt with Gemini when online? If Gemini is unavailable, JARVIS may use configured local Ollama. The AI result is unverified."))return;
+  srAction("diagnose",{error_id:App.selfrepair.selectedError});
+});
+$("#srRepair").addEventListener("click",()=>srAction("repair"));
+$("#srTest").addEventListener("click",()=>srAction("test"));
+$("#srStop").addEventListener("click",()=>srAction("stop"));
+$("#srApprove").addEventListener("click",()=>App.selfrepair.selectedProposal?
+  srAction("apply",{proposal_id:App.selfrepair.selectedProposal,error_id:App.selfrepair.selectedError}):srSetStatus("Select a staged patch first.",true));
+$("#srReject").addEventListener("click",async()=>{
+  if(!App.selfrepair.selectedProposal){srSetStatus("Select a staged patch first.",true);return}
+  if(!window.confirm("Reject and remove this staged repair proposal?"))return;
+  await srAction("reject",{proposal_id:App.selfrepair.selectedProposal,error_id:App.selfrepair.selectedError});
+  App.selfrepair.selectedProposal="";
+});
+$("#srRollback").addEventListener("click",()=>$("#srSnapshot").value?
+  srAction("rollback",{snapshot:$("#srSnapshot").value}):srSetStatus("Select a rollback snapshot first.",true));
+$("#srLogs").addEventListener("click",async()=>{
+  const r=await api("selfrepair.logs",{limit:200});
+  if(!r||!r.ok){srSetStatus((r&&r.error)||"Could not read logs.",true);return}
+  openModal("JARVIS · recent logs","<pre style='white-space:pre-wrap;max-height:65vh;overflow:auto'>"+esc((r.lines||[]).join("\n"))+"</pre>");
+});
+$("#srExport").addEventListener("click",async()=>{
+  const r=await api("selfrepair.export",{});
+  if(!r||!r.ok){srSetStatus((r&&r.error)||"Could not export repair history.",true);return}
+  const blob=new Blob([JSON.stringify(r.history||r,null,2)],{type:"application/json"});
+  const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="jarvis-repair-history.json";link.click();URL.revokeObjectURL(link.href);
+  srSetStatus("Repair history exported.");
+});
+$("#srDelete").addEventListener("click",async()=>{
+  if(!window.confirm("Delete all repair history? This cannot be undone."))return;
+  const r=await api("selfrepair.delete",{confirmed:true});
+  srSetStatus(r&&r.ok?"Repair history deleted.":(r&&r.error)||"Could not delete repair history.",!(r&&r.ok));
+  App.selfrepair.selectedError="";await refreshSelfRepair();
+});
+PAGE_LOADERS.selfrepair=async function(){
+  await refreshSelfRepair();
+  if(App.selfrepair.timer)clearInterval(App.selfrepair.timer);
+  App.selfrepair.timer=setInterval(()=>{if(App.page==="selfrepair")refreshSelfRepair()},5000);
+};
+PAGE_LOADERS.home=async function(){
+  paintTelemetry(App.telemetry);
+  api("telemetry",{}).then(r=>{App.telemetry=r&&r.telemetry?r.telemetry:null;paintTelemetry(App.telemetry)});
+  paintAgentsHome();
+  paintFlightsHome();
+};
+async function refreshAll(){
+  const st=await api("status",{});App.status=st||{};
+  paintStatus();
+  api("updates.settings",{}).then(u=>{
+    if(u&&u.ok&&u.auto_check){
+      api("updates.check",{}).then(update=>{
+        if(update&&update.ok&&update.available)
+          toast("JARVIS update available","Version "+update.latest_version+" · open Settings → JARVIS Updates.");
+      });
+    }
+  });
+  const caps=await api("settings.getCapabilities",{});
+  if(caps&&caps.ok){const s=caps.capabilities||{};
+    $("#sideCaps").textContent=(s.total||"—")+"";}
+  agentsScan();todoRefresh();bgTasks();commPaint();
+  setInterval(homeTick,5000);homeTick();
+  setInterval(()=>{const d=new Date();$("#clockTime").textContent=d.toTimeString().slice(0,5);
+    $("#clockDate").textContent=d.toLocaleDateString(undefined,{weekday:"short",day:"2-digit",month:"short"}).toUpperCase();
+    $("#sideSession").textContent=d.toTimeString().slice(0,8)},1000);
+  greet();loadVoice();paintState();paintMic();
+}
+function paintStatus(){
+  const st=App.status;
+  $("#sideGemini").textContent=st.gemini?"SET":"MISSING";
+  $("#brandBuild").textContent="CORE ONLINE · PY "+(st.python||"");
+  api("memory.list",{}).then(r=>{if(r&&r.ok){$("#sideMemory").textContent=r.total||0}});
+  const chips=$("#topChips");
+  const mk=(cls,label)=>`<div class="chip ${cls}"><i></i>${label}</div>`;
+  chips.innerHTML=
+    (st.gemini?mk("ok","GEMINI"):mk("bad","NO GEMINI KEY"))+
+    (st.opensky?mk("ok","OPENSKY"):mk("warn","NO OPENSKY"))+
+    mk("","SECURE");
+  api("settings.getPrefs",{}).then(p=>{
+    if(p&&p.ok){
+      App.prefs=p;
+      const names=p.voice_options||["Charon","Puck","Kore","Fenrir","Aoede"];
+      const sel=$("#islVoice");
+      sel.innerHTML=names.map(v=>`<option ${v===p.voice_name?"selected":""}>${esc(v)}</option>`).join("");
+      $("#hsVoice").innerHTML=esc(p.voice_name||names[0])+"<em>· LIVE</em>";
+    }
+  });
+}
+function greet(){
+  const h=new Date().getHours();
+  $("#greetKicker").textContent=(h<5?"GOOD NIGHT":h<12?"GOOD MORNING":h<18?"GOOD AFTERNOON":"GOOD EVENING")+", SIR";
+}
+function homeTick(){
+  if(App.page==="home")api("telemetry",{}).then(r=>{if(r&&r.telemetry){App.telemetry=r.telemetry;paintTelemetry(r.telemetry)}}).catch(()=>{});
+  api("tasks.list",{}).then(paintTasksHome);
+}
+function paintTelemetry(t){
+  if(!t)return;
+  $("#cpuVal").innerHTML=(t.cpu||0)+"<em>%</em>";
+  $("#cpuDial").style.background=`conic-gradient(from 218deg, var(--accent) 0deg, rgba(47,125,255,.85) ${(t.cpu||0)*2.16}deg, rgba(63,231,255,.06) ${(t.cpu||0)*2.16+.5}deg 360deg)`;
+  $("#gsCores").textContent=t.core_count+" @ "+(t.cpu_freq||"—")+" GHz";
+  $("#gsFreq").textContent=(t.cpu_freq||"—")+" GHz";
+  $("#hsCpu").innerHTML=(t.cpu||"—")+"<em>%</em>";
+  $("#ramVal").textContent=t.ram_used.toFixed? t.ram_used+" / "+t.ram_total+" GB "+t.ram_pct+"%":t.ram_used;
+  $("#ramVal").textContent=(t.ram_used||0).toFixed(1)+" / "+(t.ram_total||0).toFixed(1)+" GB · "+(t.ram_pct||0)+"%";
+  $("#ramBar").style.width=(t.ram_pct||0)+"%";
+  $("#hsRam").textContent=(t.ram_pct||"—")+"%";
+  $("#swapVal").textContent=(t.swap_pct||0)+"%";
+  $("#swapBar").style.width=(t.swap_pct||0)+"%";
+  if(t.temp_c!=null){$("#tempVal").textContent=t.temp_c+" °C";$("#tempMeter").style.display="";$("#tempBar").style.width=Math.min(100,t.temp_c/95*100)+"%"}
+  else{$("#tempVal").textContent="—";$("#tempBar").style.width="0%"}
+  $("#netDown").textContent="DOWN "+(t.net_down||0).toFixed(2)+" MB/s";
+  $("#netUp").textContent="UP "+(t.net_up||0).toFixed(2)+" MB/s";
+  $("#netSum").textContent="↓"+(t.net_down||0).toFixed(1)+" ↑"+(t.net_up||0).toFixed(1)+" MB/s";
+  pushNet(t);paintNet();
+  if(t.battery){$("#batVal").innerHTML=t.battery.pct+"<em>%</em>"+(t.battery.plugged?" ⚡":"");
+    $("#batHint").textContent=t.battery.mins_left?hms(t.battery.mins_left*60)+" LEFT":"ON AC"}
+  else{$("#batVal").textContent="—";$("#batHint").textContent="NO BATTERY SENSOR"}
+  if(t.disk){$("#diskVal").innerHTML=t.disk.pct+"<em>%</em>";$("#diskHint").textContent=Math.round(t.disk.total_gb-t.disk.used_gb)+" GB FREE"}
+  $("#upVal").textContent=hms(t.uptime_s);
+  $("#hsUp").textContent=hms(t.uptime_s);
+  $("#upHint").textContent="BOOTED "+(t.boot_iso||"—")+" · PYTHON 3.11 GATE ACTIVE";
+  const pl=$("#procList");pl.innerHTML=(t.top||[]).map(p=>
+    `<div class="prow"><span>${esc(p.name||"?")}</span><b>${p.cpu}%<em>${p.mem_mb} MB</em></b></div>`).join("");
+  $("#gsProc").textContent=(t.top[0]?t.top[0].cpu+"%":"—");
+}
+/* net spark history */
+let netHist=[];
+function pushNet(t){netHist.push({d:t.net_down||0,u:t.net_up||0});if(netHist.length>72)netHist.shift()}
+function paintNet(){
+  const svg=$("#netSpark");if(!svg)return;
+  const W=288,H=52;let pts="";
+  netHist.forEach((v,i)=>{const x=i/Math.max(1,netHist.length-1)*W;pts+=x.toFixed(1)+","+(H-6-Math.min(H-8,v.d*6))+" "});
+  svg.innerHTML=`<defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+    <polyline points="${pts}" fill="url(#gA)" stroke="var(--accent)" stroke-width="1.2"/>`;
+}
+/* agents */
+async function agentsScan(){
+  const r=await api("agents",{});
+  if(r&&r.ok){App.agents=r.agents;paintAgentsHome();paintAgentsPage();
+    $("#navAgentsBadge").textContent=r.agents.filter(a=>a.state==="active").length;
+    $("#navAgentsPill").innerHTML="<i></i>"+r.agents.filter(a=>a.state==="active").length+" ACTIVE";}
+}
+function paintAgentsHome(){
+  const el=$("#homeAgents");if(!el||!App.agents.length)return;
+  el.innerHTML=App.agents.map(a=>`<div class="trow" data-jump="agents"><span class="ic">${esc(a.name[0])}</span>
+    <div class="grow"><b>${esc(a.name)}</b><small>${esc(a.detail)}</small></div>
+    <div class="astat ${a.state==="active"?"":"idle"}"><i class="dotstat ${a.state==="active"?"pos":"idle"}" style="width:4px;height:4px;display:inline-block"></i> <span style="font:6.8px 'Cascadia Mono',monospace;letter-spacing:.12em;color:${a.state==="active"?"var(--dim)":"var(--faint)"}">${a.state.toUpperCase()}</span></div></div>`).join("");
+  $$("#homeAgents .trow").forEach(r=>r.addEventListener("click",()=>activate("agents")));
+  const n=App.agents.filter(a=>a.state==="active").length;
+  const a1=$("#actAgentsN");if(a1)a1.textContent=n+" RUNNING";
+  const a2=$("#actAgents");if(a2)a2.innerHTML=App.agents.slice(0,2).map(a=>
+    `<div class="aitem"><span class="dot ${a.state==="active"?"green":"grey"}"></span><div class="txt"><b>${esc(a.name)}</b><span>${esc(a.detail.slice(0,42))}</span></div><time>${a.state==="active"?"ACTIVE":"IDLE"}</time></div>`).join("");
+}
+function paintAgentsPage(){
+  const el=$("#agentsList");if(!el)return;
+  el.innerHTML=App.agents.map(a=>trow({icon:a.name[0],title:esc(a.name)+" — "+(a.state==="active"?"ACTIVE":"IDLE"),
+    sub:esc(a.detail),end:''})).join("");
+  $("#agentsUpdated").textContent="Updated "+new Date().toLocaleTimeString();
+}
+$("#agentsRefresh").addEventListener("click",agentsScan);
+
+/* ---- flight preview + radar ---- */
+function ingest(d){
+  const f=App.flights;
+  f.running=!!d.running;f.count=d.count||0;f.last=d.ts||Date.now()/1000;f.data=d;
+  (d.aircraft||[]).forEach(p=>{if(p.lat==null||p.lon==null)return;
+    const prev=f.planes.get(p.icao24);
+    if(prev&&prev.lat!=null&&(Math.abs(prev.lat-p.lat)>0.002||Math.abs(prev.lon-p.lon)>0.002)){
+      prev.trail=prev.trail||[];prev.trail.push([prev.lat,prev.lon]);if(prev.trail.length>10)prev.trail.shift();
+    }
+    p.trail=prev&&prev.trail||[];
+    f.planes.set(p.icao24,p);
+  });
+  drawRadar();paintFlightsHome();
+}
+function paintFlightsHome(){
+  const f=App.flights;
+  $("#fmCount").textContent=f.count;
+  $("#fmState").textContent=f.running?"LIVE":"OFF";
+  $("#fmRate").textContent=f.running?"12s":"—";
+  $("#fFeedNote").textContent=f.running?("OPENSKY · "+f.count+" AIRCRAFT"):"FEED OFFLINE";
+  $("#fToggle").className="pill "+(f.running?"pos":"");
+  $("#fToggle").innerHTML="<i></i>"+(f.running?"FEED LIVE":"ENABLE FEED");
+  const top=[...f.planes.values()].filter(p=>p.callsign).sort((a,b)=>(b.alt_ft||0)-(a.alt_ft||0)).slice(0,3);
+  const el=$("#homeFlights");
+  el.innerHTML=top.map((p,i)=>`<div class="frow ${i===0?"on":""}" data-jump="flights">
+    <span class="dotstat ${p.phase==="climbing"?"":p.phase==="descending"?"warn":"pos"}"></span>
+    <div><b>${esc(p.callsign||"UNKNOWN")}</b><small>${esc(p.operator?p.operator+" · likely":"")}</small></div>
+    <div class="right"><b>${p.alt_ft?Math.round(p.alt_ft/100)*100+" FT":"ALT —"}</b><small>${p.kts?p.kts+" KT · "+(p.phase||"").toUpperCase():"—"}</small></div></div>`).join("")||
+    `<div class="empty">No live aircraft — enable the feed (OpenSky key required)</div>`;
+  $$("#homeFlights .frow").forEach(r=>r.addEventListener("click",()=>activate("flights")));
+  $("#radarCount").textContent=f.count+" AIRCRAFT";
+  const rs=$("#radarStatus");
+  rs.className="pill "+(f.running?(f.error?"warn":"pos"):"");
+  rs.innerHTML="<i></i>"+(f.running?("LIVE · "+new Date(f.last*1000).toLocaleTimeString()):"OFFLINE");
+}
+$("#fToggle").addEventListener("click",()=>api("flights.toggle",{enabled:!App.flights.running}).then(r=>{
+  if(!r.ok)toast("Flight feed",r.error+(r.hint?" · "+r.hint:""),true);else{paintFlightsHome();if(r.running)toast("Flight feed","Live — fetching first snapshot…")}
+}));
+$("#radarToggle").addEventListener("click",()=>$("#fToggle").click());
+
+/* canvas radar */
+PAGE_LOADERS.flights=async function(){
+  const c=$("#radar");resizeRadar();
+  if(!App.radar.texReady){loadTex()}
+  paintFlightsHome();drawRadar();
+};
+function loadTex(){
+  const img=new Image();img.onload=()=>{App.radar.tex=img;App.radar.texReady=true;App.radar.zoom=1;fitRadar();drawRadar()};
+  img.onerror=()=>toast("Radar","Earth texture not found (data/cache/earth_texture.png)",true);
+  img.src="../../../data/cache/earth_texture.png";
+}
+function resizeRadar(){
+  const c=$("#radar");if(!c)return;const b=c.parentElement.getBoundingClientRect();
+  c.width=Math.max(320,b.width|0);c.height=Math.max(240,b.height|0);
+  drawRadar();
+}
+window.addEventListener("resize",resizeRadar);
+function fitRadar(){
+  const c=$("#radar");const s=c.width/360;App.radar.ox=0;App.radar.oy=(c.height-180*s)/2;
+}
+function radarTransform(){return {s:($("#radar").width/360)*App.radar.zoom}}
+function drawRadar(){
+  const c=$("#radar");if(!c)return;const ctx=c.getContext("2d");
+  const {width:w,height:h}=c;ctx.clearRect(0,0,w,h);
+  rgbaSetup(ctx);
+  const {s}=radarTransform();const f=App.flights;
+  ctx.fillStyle="#02060a";ctx.fillRect(0,0,w,h);
+  if(App.radar.texReady){
+    const iw=App.radar.tex.naturalWidth,ih=App.radar.tex.naturalHeight;
+    const sy=Math.round(ih*55/2048),sh=Math.round(ih*1940/2048);
+    ctx.drawImage(App.radar.tex,0,sy,iw,sh,App.radar.ox,App.radar.oy,360*s,180*s);
+  }else{ctx.fillStyle="#062330";ctx.fillRect(App.radar.ox,App.radar.oy,360*s,180*s)}
+  /* graticule */
+  ctx.strokeStyle="rgba(90,210,240,.07)";ctx.lineWidth=1;
+  for(let lon=-180;lon<=180;lon+=30){const x=App.radar.ox+(lon+180)/360*360*s;ctx.beginPath();ctx.moveTo(x,App.radar.oy);ctx.lineTo(x,App.radar.oy+180*s);ctx.stroke()}
+  for(let lat=-60;lat<=60;lat+=30){const y=App.radar.oy+(90-lat)/180*180*s;ctx.beginPath();ctx.moveTo(App.radar.ox,y);ctx.lineTo(App.radar.ox+360*s,y);ctx.stroke()}
+  /* trails + aircraft */
+  let idx=0;
+  for(const p of f.planes.values()){
+    const x=App.radar.ox+(p.lon+180)/360*360*s, y=App.radar.oy+(90-p.lat)/180*180*s;
+    if(x<-30||x>w+30||y<-30||y>h+30)continue;
+    const col=p.phase==="climbing"?"#3fe7ff":p.phase==="descending"?"#ffb648":"#4ff0bd";
+    if(App.flights.fade&&p.trail&&p.trail.length>1){
+      ctx.strokeStyle=col+"30";ctx.beginPath();
+      p.trail.forEach((t,i2)=>{const tx=App.radar.ox+(t[1]+180)/360*360*s,ty=App.radar.oy+(90-t[0])/180*180*s;i2?ctx.lineTo(tx,ty):ctx.moveTo(tx,ty)});
+      ctx.lineTo(x,y);ctx.stroke();
+    }
+    ctx.fillStyle="#d9fbff";ctx.beginPath();ctx.arc(x,y,2.1,0,7);ctx.fill();
+    ctx.strokeStyle=col+"66";ctx.beginPath();ctx.arc(x,y,4.4,0,7);ctx.stroke();
+    if(App.radar.sel===p.icao24){ctx.strokeStyle="#8ff3ff";ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.stroke()}
+    idx++;
+  }
+  if(idx) 0;
+}
+function rgbaSetup(ctx){ctx.lineJoin="round";ctx.lineCap="round";ctx.lineWidth=1}
+function px2plane(mx,my){
+  const {s}=radarTransform();const f=App.flights;let best=null,bd=14;
+  for(const p of f.planes.values()){
+    const x=App.radar.ox+(p.lon+180)/360*360*s,y=App.radar.oy+(90-p.lat)/180*180*s;
+    const d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=p}
+  }
+  return best;
+}
+(function radarInput(){
+  const c=$("#radar");if(!c)return;
+  c.addEventListener("mousedown",e=>{App.radar.drag={x:e.offsetX,y:e.offsetY}});
+  window.addEventListener("mouseup",()=>App.radar.drag=null);
+  c.addEventListener("mousemove",e=>{
+    if(App.radar.drag){const dx=e.offsetX-App.radar.drag.x,dy=e.offsetY-App.radar.drag.y;
+      App.radar.ox+=dx;App.radar.oy+=dy;App.radar.drag={x:e.offsetX,y:e.offsetY};drawRadar()}
+  });
+  c.addEventListener("click",e=>{
+    const p=px2plane(e.offsetX,e.offsetY);
+    App.radar.sel=p?p.icao24:null;paintSel(p);drawRadar();
+  });
+})();
+function paintSel(p){
+  const el=$("#selCard");if(!el)return;
+  if(!p){el.classList.remove("on");return}
+  el.classList.add("on");
+  el.innerHTML=`<b>${esc(p.callsign||p.icao24||"UNKNOWN")}</b>
+   <div class="kv"><span>POSITION</span><b>${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}</b></div>
+   <div class="kv"><span>ALTITUDE</span><b>${p.alt_ft!=null?Math.round(p.alt_ft)+" FT":"—"}</b></div>
+   <div class="kv"><span>SPEED</span><b>${p.kts!=null?p.kts+" KT":"—"}</b></div>
+   <div class="kv"><span>HEADING</span><b>${p.hdg!=null?p.hdg+"°":"—"}</b></div>
+   <div class="kv"><span>PHASE</span><b>${(p.phase||"—").toUpperCase()}</b></div>
+   <div class="kv"><span>OPERATOR</span><b>${esc(p.operator?p.operator+" (likely)":"—")}</b></div>`;
+}
+$("#radarZoomIn").addEventListener("click",()=>{App.radar.zoom=Math.min(14,App.radar.zoom*1.5);drawRadar()});
+$("#radarZoomOut").addEventListener("click",()=>{App.radar.zoom=Math.max(1,App.radar.zoom/1.5);drawRadar()});
+$("#radarReset").addEventListener("click",()=>{fitRadar();drawRadar()});
+$("#radarFade").addEventListener("click",e=>{App.flights.fade=!App.flights.fade;e.currentTarget.className="pill"+(App.flights.fade?"":" warn");e.currentTarget.innerHTML="<i></i>TRAILS "+(App.flights.fade?"ON":"OFF");drawRadar()});
+
+/* ---- chat ---- */
+PAGE_LOADERS.chat=async function(){
+  const add=(role,text)=>{
+    const el=document.createElement("div");el.className="msg "+role;
+    el.innerHTML=esc(text)+"<small>"+role.toUpperCase()+" · "+new Date().toLocaleTimeString()+"</small>";
+    $("#msgs").appendChild(el);$("#msgs").scrollTop=1e6;
+    const b=$("#navChatBadge");b.textContent=++App.chatCount;return el;
+  };
+  if(!$("#msgs").dataset.seeded){
+    $("#msgs").dataset.seeded="1";
+    const r=await api("chat.history",{});
+    if(r&&r.ok&&Array.isArray(r.history)&&r.history.length){
+      $("#msgs").innerHTML="";
+      let lastUser="";
+      for(const row of r.history){
+        if(row.role==="user")lastUser=String(row.text||"");
+        const msg=add(row.role==="user"?"me":"ai",row.text||"");
+        if(row.role==="assistant"&&lastUser)attachKeep(msg,lastUser,String(row.text||""));
+      }
+    }else{
+      $("#msgs").innerHTML=`<div class='msg ai'>Chat uses Gemini first, then your configured NVIDIA, OpenAI, or Anthropic provider. When offline, it goes straight to your installed Ollama model. Voice sessions continue separately in the background.<small>JARVIS</small></div>`;
+    }
+  }
+};
+function attachKeep(message,question,answer){
+  if(!message||!answer||/\b(api[ _-]?key|token|password|secret)\b\s*[:=]/i.test(answer))return;
+  const actions=document.createElement("div");actions.className="msg-keep";
+  const keep=document.createElement("button");keep.type="button";keep.textContent="KEEP FOR MEMORY";
+  const skip=document.createElement("button");skip.type="button";skip.textContent="DISMISS";
+  actions.append(keep,skip);message.appendChild(actions);
+  skip.addEventListener("click",()=>actions.remove());
+  keep.addEventListener("click",async()=>{
+    keep.disabled=true;keep.textContent="SAVING…";
+    const key=("Chat answer — "+question.replace(/\s+/g," ").trim()).slice(0,100);
+    const r=await api("memory.add",{category:"notes",key,value:answer.slice(0,4000)});
+    if(r&&r.ok){actions.textContent="SAVED TO MEMORY";actions.classList.add("saved")}
+    else{keep.disabled=false;keep.textContent="KEEP FOR MEMORY";toast("Memory",r&&r.error||"Could not save this answer",true)}
+  });
+}
+async function sendChat(){
+  if(App.chatBusy)return;
+  const inp=$("#chatInput");const text=inp.value.trim();if(!text)return;
+  App.chatBusy=true;
+  $("#chatSend").disabled=true;
+  inp.value="";activate("chat");
+  const add=(role,text)=>{
+    const el=document.createElement("div");el.className="msg "+role;
+    el.innerHTML=esc(text)+"<small>"+role.toUpperCase()+" · "+new Date().toLocaleTimeString()+"</small>";
+    $("#msgs").appendChild(el);$("#msgs").scrollTop=1e6;
+    const b=$("#navChatBadge");b.textContent=++App.chatCount;return el;
+  };
+  add("me",text);
+  const tl=add("ai","");
+  App.chatLive=tl;
+  App.chatProvider="";
+  setChatProvider("CHECKING","");
+  tl.innerHTML="<span class='typing'><i></i><i></i><i></i></span>";
+  const r=await api("chat.send",{text});
+  App.chatLive=null;
+  App.chatBusy=false;
+  $("#chatSend").disabled=false;
+  if(r.ok){App.chatProvider=String(r.provider||"");setChatProvider(r.provider,r.model);tl.innerHTML=esc(r.reply||"")+"<small>"+esc(String(r.provider||"JARVIS").toUpperCase())+"</small>";attachKeep(tl,text,String(r.reply||""))}
+  else{tl.className="msg err";tl.textContent=r.error||"Chat failed";toast("Chat",r.error||"failed",true)}
+}
+$("#chatSend").addEventListener("click",sendChat);
+$("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
+$("#chatClear").addEventListener("click",()=>api("chat.clear",{}).then(()=>{$("#msgs").innerHTML="";App.chatCount=0;$("#navChatBadge").textContent="0";PAGE_LOADERS.chat()}));
+let lastMicClick=0;
+
+/* ---- voice ---- */
+PAGE_LOADERS.voice=async function(){
+  paintState();loadVoice();
+  const local=await api("voice.local.status",{});
+  const status=$("#localVoiceStatus");if(status)status.textContent=local&&local.ok?"READY · VOSK + OLLAMA · LOCAL ONLY":String(local&&local.error||"LOCAL VOICE STATUS UNAVAILABLE");
+  const modelPath=$("#voskModelPath");if(modelPath&&local&&local.model_path)modelPath.value=local.model_path;
+};
+async function loadVoice(){
+  const r=await api("audio.list",{});if(!r||!r.ok)return;
+  fillDev("#devIn",r.inputs,App.prefs&&App.prefs.input_device);
+  fillDev("#devOut",r.outputs,App.prefs&&App.prefs.output_device);
+}
+function fillDev(sel,list,preferred){
+  const el=$(sel);if(!el)return;
+  const cur=(preferred&&list&&list.includes(preferred))?preferred:el.value;
+  el.innerHTML=(list&&list.length?list:["No devices detected (refresh or plug in)"]).map(d=>`<option ${d===cur?"selected":""}>${esc(d)}</option>`).join("");
+}
+$("#devRefresh").addEventListener("click",()=>api("audio.list",{refresh:true}).then(loadVoice));
+$("#voskSaveModel").addEventListener("click",async()=>{
+  const button=$("#voskSaveModel");button.disabled=true;
+  const result=await api("voice.local.configure",{model_path:$("#voskModelPath").value});
+  button.disabled=false;
+  if(result.ok){$("#localVoiceStatus").textContent="READY · VOSK + OLLAMA · LOCAL ONLY";toast("Offline voice","Vosk model is ready. Recognition and replies stay on this PC.")}
+  else toast("Offline voice",result.error||"Could not set the model folder.",true);
+});
+$("#localVoiceBtn").addEventListener("click",async()=>{
+  const button=$("#localVoiceBtn");
+  if(button.dataset.listening==="1"){
+    button.dataset.listening="0";button.disabled=true;button.textContent="FINISHING…";
+    const r=await api("voice.local.stop",{});if(!r.ok)toast("Offline voice",r.error||"Could not stop listening.",true);return;
+  }
+  const ready=await api("voice.local.status",{});
+  if(!ready.ok){$("#localVoiceStatus").textContent="LOCAL SPEECH MODEL NOT SET UP";toast("Offline voice",ready.error||"Set up a local Vosk model first.",true);return;}
+  if(!App.muted){bridge&&bridge.call(JSON.stringify({req:"m"+(++App.seq),method:"ui.mute",data:{}}));}
+  button.dataset.listening="1";button.disabled=true;button.textContent="STARTING…";
+  const r=await api("voice.local.start",{});
+  if(!r.ok){button.dataset.listening="0";button.disabled=false;button.textContent="START LOCAL VOICE";$("#localVoiceStatus").textContent="LOCAL SETUP NEEDED";toast("Offline voice",r.error||"Could not start local voice.",true);return;}
+  button.disabled=false;button.textContent="LISTENING… CLICK TO FINISH";
+  $("#localVoiceStatus").textContent="MICROPHONE AUDIO STAYS ON THIS PC";
+});
+$("#devApply").addEventListener("click",async()=>{
+  const r=await api("settings.savePrefs",{prefs:{input_device:$("#devIn").value,output_device:$("#devOut").value}});
+  if(r.ok){bridge&&bridge.call(JSON.stringify({req:"d"+(++App.seq),method:"ui.audioDevices",data:{input:$("#devIn").value,output:$("#devOut").value}}));
+    toast("Audio","Saved — live session resuming on new devices.")}else toast("Audio",r.error||"failed",true);
+});
+$("#vMute").addEventListener("click",()=>{bridge&&bridge.call(JSON.stringify({req:"m"+(++App.seq),method:"ui.mute",data:{}}))});
+$("#vInterrupt").addEventListener("click",()=>{bridge&&bridge.call(JSON.stringify({req:"i"+(++App.seq),method:"ui.interrupt",data:{}}));toast("Voice","Interrupt sent")});
+$("#islMute").addEventListener("click",e=>{e.stopPropagation();bridge&&bridge.call(JSON.stringify({req:"m"+(++App.seq),method:"ui.mute",data:{}}))});
+$("#islInterrupt").addEventListener("click",e=>{e.stopPropagation();bridge&&bridge.call(JSON.stringify({req:"i"+(++App.seq),method:"ui.interrupt",data:{}}));toast("Voice","Interrupt sent")});
+$("#islChat").addEventListener("click",e=>{e.stopPropagation();activate("chat")});
+$("#micBtn").addEventListener("click",()=>{const now=Date.now();if(now-lastMicClick<350){activate("chat")}else{bridge&&bridge.call(JSON.stringify({req:"i"+(++App.seq),method:"ui.interrupt",data:{}}));toast("Voice","Interrupt sent")}lastMicClick=now});
+$("#island").addEventListener("click",()=>$("#island").classList.toggle("big"));
+$("#islVoice").addEventListener("click",e=>e.stopPropagation());
+$("#islVoice").addEventListener("change",e=>{const v=e.target.value;
+  bridge&&bridge.call(JSON.stringify({req:"v"+(++App.seq),method:"ui.voice",data:{voice:v}}));
+  toast("Voice","Switching to "+v);$("#hsVoice").innerHTML=esc(v)+"<em>· LIVE</em>"});
+$("#island").addEventListener("click",()=>$("#island").classList.toggle("big"));
+/* ---------- activity bar painter ---------- */
+function paintActivity(){
+  const cut=(s,n)=>esc(String(s||"").slice(0,n));
+  const ev=$("#actEvents");
+  if(ev)ev.innerHTML=App.log.slice(0,2).map(l=>
+    `<div class="aitem"><span class="dot"></span><div class="txt"><b>${cut(l.text,44)}</b><span>${fmtTime(l.t/1000)}</span></div></div>`).join("");
+  const cm=$("#actCommands");
+  if(cm)cm.innerHTML=App.commands.slice(0,2).map(l=>
+    `<div class="aitem"><span class="dot ${/ERR/i.test(l.text)?"amber":"grey"}"></span><div class="txt"><b>${cut(l.text,46)}</b><span>${fmtTime(l.t/1000)}</span></div></div>`).join("");
+  const nf=$("#actNotif");
+  if(nf)nf.innerHTML=App.notifs.slice(0,2).map(n=>
+    `<div class="aitem"><span class="dot"></span><div class="txt"><b>${cut(n.title,40)}</b><span>${cut(n.body,50)}</span></div><time>${fmtTime(n.t/1000)}</time></div>`).join("")||
+    `<div class="aitem"><span class="dot grey"></span><div class="txt"><b>No notifications</b><span>system quiet</span></div></div>`;
+}
+
+/* ---- tools / capabilities ---- */
+PAGE_LOADERS.tools=async function(){
+  const r=await api("settings.getCapabilities",{refresh:false});
+  if(!r||!r.ok){$("#toolsList").innerHTML="<div class='empty'>"+esc((r&&r.error)||"Failed to load the ledger")+"</div>";return}
+  App.caps=r;
+  const pl=await api("settings.listPlugins",{});
+  App.plugins=(pl&&pl.ok&&pl.plugins)||[];
+  renderTools();
+};
+function capRow(item,type){
+  if(type==="plugin"){
+    const en=!!item.enabled;
+    return trow({icon:(item.name||"?")[0],title:esc(item.name||"?")+" — "+(en?"ENABLED":"DISABLED"),
+      sub:esc(String(item.status||item.description||"plugin")),
+      end:`<button class='btn mini ${en?"":"acc"}' data-tog="${esc(item.name)}" data-en="${en?1:0}">${en?"DISABLE":"ENABLE"}</button>`,
+      attrs:`data-cap="${esc(item.name)}" data-type="plugin"`});
+  }
+  const st=String(item.status||"").toLowerCase();
+  const chip=(st==="tested"||st==="connected"||st==="implemented"||item.working)?"pos":(st==="planned")?"":"warn";
+  const name=esc(item.name||item.id||"?");
+  return trow({icon:(item.group||"?")[0]?item.group[0].toUpperCase():"◆",
+    title:name+" — "+esc(String(item.status_label||item.status||"").toUpperCase()),
+    sub:esc(String(item.notes||item.where||"").slice(0,110)),
+    end:`<span class="pill ${chip}"><i></i>${esc(item.id||"")}</span>`,
+    attrs:`data-cap="${esc(item.id||item.name||"")}" data-type="cap"`});
+}
+function renderTools(){
+  const q=$("#toolsSearch").value.toLowerCase();
+  const items=[];let total=0;
+  const r=App.caps||{};
+  (r.capabilities||[]).forEach(c=>{total++;if(!q||JSON.stringify(c).toLowerCase().includes(q))items.push(["cap",c])});
+  (App.plugins||[]).forEach(p=>{total++;if(!q||JSON.stringify(p).toLowerCase().includes(q))items.push(["plugin",p])});
+  const s=r.summary||{};
+  $("#toolsCount").innerHTML="<i></i>"+(s.total||total)+" LEDGER · "+(s.working||0)+" VERIFIED";
+  const el=$("#toolsList");
+  el.innerHTML=items.length?items.map(([t,c])=>capRow(c,t)).join(""):"<div class='empty'>No capability matches</div>";
+  $$("#toolsList .trow").forEach(row=>row.addEventListener("click",()=>openCap(row.dataset.cap,row.dataset.type)));
+  $$("#toolsList [data-tog]").forEach(b=>b.addEventListener("click",async ev=>{
+    ev.stopPropagation();
+    const en=b.dataset.en!=="1";
+    const r2=await api("settings.setPlugin",{name:b.dataset.tog,enabled:en});
+    if(r2&&r2.ok){toast("Plugin",b.dataset.tog+(en?" enabled":" disabled"));PAGE_LOADERS.tools()}
+    else toast("Plugin",(r2&&r2.error)||"failed",true);
+  }));
+}
+function openCap(nm,ty){
+  const src=(ty==="cap"?(App.caps.capabilities||[]):(App.plugins||[])).find(x=>(x.id||x.name)===nm);
+  if(!src)return;
+  const rows=Object.entries(src).map(([k,v])=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line-soft);padding:7px 0;font:9px 'Cascadia Mono',monospace">
+    <span style="color:var(--faint);letter-spacing:.1em;min-width:110px">${esc(k.toUpperCase())}</span><b style="color:var(--ice);text-align:right;max-width:75%;white-space:pre-wrap;font-weight:400">${esc(String(v))}</b></div>`).join("");
+  openModal((ty==="plugin"?"PLUGIN":"CAPABILITY")+" · "+nm,rows);
+}
+$("#toolsSearch").addEventListener("input",renderTools);
+$("#navToolsBadge").textContent="74";
+
+/* ---- memory ---- */
+PAGE_LOADERS.memory=async function(){loadMemory();loadSessions()};
+async function loadMemory(){
+  const r=await api("memory.list",{query:$("#memSearch").value});
+  if(!r||!r.ok){$("#memList").innerHTML="<div class='empty'>"+esc((r&&r.error)||(  "memory failed"))+"</div>";return}
+  $("#memCount").textContent=r.total+" ENTRIES";
+  $("#sideMemory").textContent=r.total;
+  $("#memList").innerHTML=r.entries.map(e=>trow({
+    icon:e.category[0]?e.category[0].toUpperCase():"◆",title:esc(e.key),
+    sub:esc((e.value||"").slice(0,90))+" · "+esc(e.category)+" · "+esc(e.updated||""),
+    end:`<button class='btn mini bad' data-del data-key='${esc(e.key)}' data-cat='${esc(e.category)}'>DEL</button>`,
+    attrs:`data-key='${esc(e.key)}' data-cat='${esc(e.category)}'`})).join("")||"<div class='empty'>No memory entries</div>";
+  $$("#memList [data-del]").forEach(b=>b.addEventListener("click",async ev=>{
+    ev.stopPropagation();await api("memory.delete",{key:b.dataset.key,category:b.dataset.cat});
+    toast("Memory","Deleted "+b.dataset.key);loadMemory();}
+  ));
+}
+$("#memSearch").addEventListener("input",()=>loadMemory());
+$("#memAddBtn").addEventListener("click",()=>{
+  openModal("ADD MEMORY",`<label class="fld"><span>CATEGORY (notes / preferences / identity / people)</span><input id="mmCat" value="notes"></label>
+    <label class="fld" style="margin-top:10px"><span>KEY</span><input id="mmKey"></label>
+    <label class="fld" style="margin-top:10px"><span>VALUE</span><textarea id="mmVal"></textarea></label>`,
+    [{label:"CANCEL",fn:closeModal},{label:"SAVE",primary:true,fn:async()=>{
+      const r=await api("memory.add",{category:$("#mmCat").value,key:$("#mmKey").value,value:$("#mmVal").value});
+      if(r.ok){closeModal();toast("Memory","Saved");loadMemory()}else toast("Memory",r.error||"failed",true)}}]);
+});
+async function loadSessions(){
+  const r=await api("memory.sessions",{});
+  if(!r||!r.ok)return;
+  $("#sessList").innerHTML=(r.sessions||[]).map(s=>trow({icon:"🗓",title:esc(String(s.summary||"").slice(0,60)),sub:esc(s.date||"")})).join("")||"<div class='empty'>No session notes yet</div>";
+}
+$("#sessSave").addEventListener("click",async()=>{
+  const t=$("#sessText").value.trim();if(!t){toast("Summary","Nothing to save",true);return}
+  const r=await api("memory.sessions",{summary:t});if(r.ok){toast("Summary","Saved");$("#sessText").value="";loadSessions()}else toast("Summary",r.error||"failed",true);
+});
+
+/* ---- files ---- */
+PAGE_LOADERS.files=async function(){if(!$("#fileList").children.length)listFiles("C:\\")};
+async function listFiles(path){
+  const r=await api("files.list",{path});
+  const el=$("#fileList");
+  if(!r||!r.ok){el.innerHTML="<div class='empty'>"+esc((r&&r.error)||"Cannot read folder")+"</div>";return}
+  $("#fileCrumb").textContent=r.path;
+  el.innerHTML=r.entries.map(e=>trow({
+    icon:e.dir?"📁":"📄",title:esc(e.name),sub:e.dir?"folder":e.size?fmtKB(e.size):"—",
+    end:e.dir?"":`<button class='btn mini' data-open='${esc(e.path)}'>OPEN</button><button class='btn mini' data-rev='${esc(e.path)}'>SHOW IN EXPLORER</button>`,
+    attrs:`data-path='${esc(e.path)}' data-dir='${e.dir}'`})).join("")||"<div class='empty'>Empty folder</div>";
+  $$("#fileList .trow").forEach(r2=>{
+    r2.addEventListener("click",()=>{if(r2.dataset.dir==="true")listFiles(r2.dataset.path);else{const o=r2.querySelector("[data-open]");o&&o.click()}});
+  });
+  $$("#fileList [data-open]").forEach(b=>b.addEventListener("click",ev=>{ev.stopPropagation();api("files.open",{path:b.dataset.open}).then(r3=>{if(!r3.ok)toast("Open",r3.error,true)})}));
+  $$("#fileList [data-rev]").forEach(b=>b.addEventListener("click",ev=>{ev.stopPropagation();api("files.reveal",{path:b.dataset.rev}).then(r4=>{if(!r4.ok)toast("Reveal",r4.error,true)})}));
+}
+const fmtKB=n=>n>=1e9?(+(n/1e9).toFixed(1))+" GB":n>=1e6?(+(n/1e6).toFixed(1))+" MB":Math.ceil(n/1024)+" KB";
+$("#fileUp").addEventListener("click",()=>{const cr=$("#fileCrumb").textContent;const p=cr.replace(/\\[^\\]+\\?$/,"")||"C:\\";listFiles(p)});
+$("#fileSearchBtn").addEventListener("click",async()=>{
+  const q=$("#fileSearch").value.trim();if(!q)return;toast("Search","Scanning C: for "+q+"…");
+  const r=await api("files.search",{root:"C:\\",query:q});const el=$("#fileList");
+  if(!r||!r.ok){el.innerHTML="<div class='empty'>"+esc((r&&r.error)||"failed")+"</div>";return}
+  $("#fileCrumb").textContent="SEARCH: "+q+(r.hits.length?"":" — no matches");
+  el.innerHTML=r.hits.map(h=>trow({icon:"📄",title:esc(h.name),sub:esc(h.path),
+    end:`<button class='btn mini' data-open='${esc(h.path)}'>OPEN</button>`,
+    attrs:`data-open='${esc(h.path)}'`})).join("")||"<div class='empty'>No files found</div>";
+  $$("#fileList [data-open]").forEach(b=>b.addEventListener("click",ev=>{ev.stopPropagation();api("files.open",{path:b.dataset.open}).then(r5=>{if(!r5.ok)toast("Open",r5.error,true)})}));
+});
+
+/* ---- productivity ---- */
+PAGE_LOADERS.productivity=async function(){todoRefresh();bgTasks()};
+async function todoRefresh(){
+  const r=await api("todos.list",{});
+  if(!r||!r.ok){$("#todoList").innerHTML="<div class='empty'>"+esc((r&&r.error)||"failed")+"</div>";return}
+  $("#todoList").innerHTML=r.todos.map(e=>trow({icon:"☐",title:esc(e.key),sub:esc(e.value||"open")+" · "+esc(e.updated||""),
+    end:`<button class='btn mini bad' data-delkey='${esc(e.key)}'>CLOSE</button>`})).join("")||"<div class='empty'>Nothing on the list</div>";
+  $$("#todoList [data-delkey]").forEach(b=>b.addEventListener("click",async()=>{await api("todos.delete",{key:b.dataset.delkey});todoRefresh()}));
+}
+$("#todoAdd").addEventListener("click",async()=>{
+  const t=$("#todoInput").value.trim();if(!t)return;
+  const r=await api("todos.add",{key:t,value:"open"});
+  if(r.ok){$("#todoInput").value="";todoRefresh()}else toast("To-do",r.error,true);
+});
+const BG_DISABLED={};
+function paintTasksHome(){bgTasks(true)}
+async function bgTasks(silent){
+  const r=await api("tasks.list",{});
+  if(!r||!r.ok){if(!silent)$("#bgList").innerHTML="<div class='empty'>"+esc((r&&r.error)||"failed")+"</div>";return}
+  $("#bgStatus").textContent=r.status||"";
+  const rows=(r.tasks||[]).map(t=>{
+    const id=t.id||t.task_id||t.name||"?";
+    const name=t.name||t.desc||String(t).slice(0,40);
+    const pct=t.pct!=null?t.pct:(t.progress!=null?t.progress:null);
+    return trow({icon:"⚙",title:esc(String(name)),sub:esc(String(t.status||t.state||"running")),
+      end:(id&&!BG_DISABLED[id]?`<button class='btn mini warn' data-cancel='${esc(id)}'>CANCEL</button>`:"<span class='subtle'>DONE</span>"),
+      attrs:`data-cancel='${esc(id)}'`});
+  });
+  ["#bgList","#autoTasks"].forEach(sel=>{$(sel).innerHTML=rows.join("")||"<div class='empty'>No background tasks running</div>"});
+  $$("#bgList [data-cancel],#autoTasks [data-cancel]").forEach(b=>b.addEventListener("click",async ev=>{
+    ev.stopPropagation();const r6=await api("tasks.cancel",{id:b.dataset.cancel});
+    if(!r6.ok&&r6.error){BG_DISABLED[b.dataset.cancel]=1;toast("Tasks","Task cannot be cancelled (usually already finishing)",true)}
+    bgTasks();
+  }));
+  const n=$("#actTasksN");if(n)n.textContent=((r.tasks||[]).length)+" ACTIVE";
+  const el=$("#actTasks");if(el)el.innerHTML=(r.tasks||[]).slice(0,2).map(t=>
+    `<div class="aitem"><span class="dot"></span><div class="txt"><b>${esc(String(t.name||t.desc||t).slice(0,40))}</b><span>${esc(String(t.status||t.state||"running")).toUpperCase()}</span></div>${t.pct!=null?"<span class='mini-bar'><i style='width:"+Math.min(100,t.pct)+"%'></i></span>":"<time>—</time>"}</div>`).join("")||"<div class='aitem'><span class='dot grey'></span><div class='txt'><b>No tasks running</b><span></span></div></div>";
+}
+$("#bgRefresh").addEventListener("click",()=>bgTasks());
+
+/* ---- communication ---- */
+async function commPaint(){const r=await api("comm.status");if(r&&r.ok)paintComm(r)}
+function paintComm(r){
+  const g=$("#commGrid");if(!g)return;
+  g.innerHTML=r.channels.map(c=>`<div class="tile" style="text-align:left">
+    <span>${esc(c.label)}</span><b>${c.set?"<span style='color:var(--pos)'>SET</span>":"<span style='color:var(--faint)'>NOT CONFIGURED</span>"}</b>
+    <small>${esc(c.hint)}</small></div>`).join("")+
+    `<div class="tile" style="grid-column:span 2"><span>PHONE / REMOTE BRIDGE</span><b>${r.phone_bridge?"<span style='color:var(--pos)'>RUNNING</span>":"<span style='color:var(--faint)'>OFFLINE</span>"}</b><small>127.0.0.1:8777 — the phone/remote companion connects here.</small></div>`;
+  const f=$("#commFields");f.innerHTML=r.channels.map((c,i)=>c.secret||true===false?"":
+    `<label class="fld"><span>${esc(c.label)}</span><input type="password" id="cf_${i}" placeholder="${c.set?"configured — leave blank to keep":"not set"}"></label>`).join("");
+  $("#commSave").addEventListener("click",async()=>{
+    for(let i=0;i<r.channels.length;i++){const el=$("#cf_"+i);if(el&&el.value.trim()){
+      const rr=await api("settings.setSecret",{field:r.channels[i].id,value:el.value.trim()});
+      if(!rr.ok){toast("Secrets",r.channels[i].id+" failed: "+(rr.error||""),true);return}}}
+    toast("Secrets","Saved");commPaint();
+  });
+  $("#commTest").addEventListener("click",commPaint);
+}
+
+/* ---- automation ---- */
+PAGE_LOADERS.automation=async function(){bgTasks();loadMacros();loadAutonomy()};
+async function loadMacros(){
+  const r=await api("memory.list",{});
+  if(!r||!r.ok)return;
+  $("#macroList").innerHTML=(r.entries||[]).filter(e=>e.category==="macro")
+    .map(e=>trow({icon:"▶",title:esc(e.key),sub:esc(e.value||"").slice(0,80),
+      end:`<button class='btn mini' data-run='${esc(e.value)}'>RUN</button>`})).join("")||"<div class='empty'>No macros yet</div>";
+  $$("#macroList [data-run]").forEach(b=>b.addEventListener("click",()=>{
+    bridge&&bridge.call(JSON.stringify({req:"m"+(++App.seq),method:"ui.text",data:{text:b.dataset.run}}));
+    toast("Macro","Dispatched: "+b.dataset.run.slice(0,60));
+  }));
+}
+async function loadAutonomy(){
+  const r=await api("settings.getAutonomy",{});
+  if(!r||!r.ok){$("#autoToggles").innerHTML="<div class='empty'>"+esc((r&&r.error)||"failed")+"</div>";return}
+  $("#autoToggles").innerHTML=(r.behaviours||[]).map(b=>
+    `<div class="trow"><span class="ic">✦</span><div class="grow"><b>${esc(b.label||b.key)}</b><small>${esc(b.detail||"")}</small></div>
+     <label class="fld check"><input type="checkbox" data-aut="${esc(b.key)}" ${b.enabled?"checked":""}></label></div>`).join("")
+    ||"<div class='empty'>Autonomy flags appear here</div>";
+  $$("#autoToggles [data-aut]").forEach(cb=>cb.addEventListener("change",async()=>{
+    const rr=await api("settings.setAutonomy",{key:cb.dataset.aut,enabled:cb.checked});
+    if(!rr||!rr.ok){toast("Autonomy",(rr&&rr.error)||"failed",true);cb.checked=!cb.checked}
+    else toast("Autonomy",cb.dataset.aut+" "+(cb.checked?"enabled":"disabled"));
+  }));
+}
+$("#autoRun").addEventListener("click",()=>{
+  const t=$("#autoCmd").value.trim();if(!t)return;pushLog("CMD: "+t,true);
+  bridge&&bridge.call(JSON.stringify({req:"t"+(++App.seq),method:"ui.text",data:{text:t}}));
+  $("#autoCmd").value="";toast("Automation","Command dispatched — watch Home for the result");
+});
+$("#macroAdd").addEventListener("click",async()=>{
+  const t=$("#macroInput").value.trim();if(!t)return;
+  const parts=t.split("=");if(parts.length<2){toast("Macro","Use  phrase = command",true);return}
+  const r=await api("memory.add",{category:"macro",key:parts[0].trim(),value:parts.slice(1).join("=").trim()});
+  if(r.ok){$("#macroInput").value="";loadMacros()}else toast("Macro",r.error||"failed",true);
+});
+
+/* ---- security ---- */
+PAGE_LOADERS.security=async function(){secRefresh()};
+async function secRefresh(){
+  const p=await api("security.pending",{});
+  $("#secPending").innerHTML=(p&&p.ok&&p.pending.length)?
+    p.pending.map(a=>trow({icon:"⏳",title:esc(String(a.label||a.action||"approval")),
+      sub:esc(String(a.action))+" · expires "+((a.expires_at!=null)?new Date(a.expires_at*1000).toLocaleTimeString():""),
+      end:`<button class='btn mini bad' data-rev='${esc(a.token)}'>REVOKE</button>`})).join(""):"<div class='empty'>No pending approvals</div>";
+  $$("#secPending [data-rev]").forEach(b=>b.addEventListener("click",async ev=>{
+    ev.stopPropagation();const r=await api("security.revokeOne",{token:b.dataset.rev});
+    toast("Security",r.ok?"Token revoked":(r.error||"revoke failed"));secRefresh()}));
+  const a=await api("security.audit",{});
+  $("#secAudit").innerHTML=(a&&a.ok&&a.audit.length)?
+    a.audit.slice(-40).map(e=>trow({icon:"•",title:esc(String(e.action||e.label||e.line||"activity")),
+      sub:esc([e.at,e.result,e.reason].filter(Boolean).join(" · ")),
+      end:""})).join(""):"<div class='empty'>No audit events</div>";
+}
+$("#secRefresh").addEventListener("click",secRefresh);
+$("#secRevoke").addEventListener("click",async()=>{await api("security.revoke",{});toast("Security","All pending approvals revoked");secRefresh()});
+$("#btnLock").addEventListener("click",()=>{guarded("system.lock")});
+$("#btnClose").addEventListener("click",()=>{guarded("system.close")});
+
+/* ---- settings ---- */
+function paintUpdateStatus(data){
+  const latest=data.latest||data;
+  $("#updateInstalled").textContent=data.installed_version||"—";
+  $("#updateLatest").textContent=latest.latest_version||data.latest_version||"—";
+  $("#updateSize").textContent=latest.size?fmtKB(latest.size):"—";
+  $("#updateChecked").textContent=latest.last_checked?new Date(latest.last_checked).toLocaleString():"—";
+  $("#updateStatus").textContent=latest.message||"Update status unavailable.";
+  $("#updateChannel").value=data.channel||"stable";$("#updateAuto").checked=data.auto_check!==false;
+}
+function paintPersonality(data){
+  if(!data||!data.ok)return;
+  App.offlineSpeechRate=Math.max(.7,Math.min(1.3,Number(data.speech_rate||100)/100));
+  $("#personalityPreset").value=data.preset||"classic jarvis";
+  for(const key of ["length","formality","humor","proactivity"]){
+    const input=$("#personality"+key[0].toUpperCase()+key.slice(1));
+    const label=$("#personality"+key[0].toUpperCase()+key.slice(1)+"Label");
+    if(input)input.value=data[key];
+    if(label)label.textContent=data[key];
+  }
+  $("#personalitySpeechRate").value=data.speech_rate||100;
+  $("#personalitySpeechRateLabel").textContent=(data.speech_rate||100)+"%";
+}
+async function loadPersonality(){
+  const r=await api("personality.get",{});
+  if(r&&r.ok)paintPersonality(r);
+}
+$("#personalityPreset").addEventListener("change",()=>{
+  const presets={
+    "classic jarvis":{length:40,formality:70,humor:20,proactivity:50},
+    professional:{length:45,formality:75,humor:10,proactivity:35},
+    friendly:{length:45,formality:35,humor:35,proactivity:55},
+    technical:{length:70,formality:60,humor:5,proactivity:35},
+    minimal:{length:15,formality:55,humor:0,proactivity:20}
+  };
+  const preset=presets[$("#personalityPreset").value];if(!preset)return;
+  for(const [key,value] of Object.entries(preset)){
+    const id=key[0].toUpperCase()+key.slice(1);
+    $("#personality"+id).value=value;$("#personality"+id+"Label").textContent=value;
+  }
+});
+for(const key of ["length","formality","humor","proactivity"]){
+  const input=$("#personality"+key[0].toUpperCase()+key.slice(1));
+  if(input)input.addEventListener("input",()=>{$("#personality"+key[0].toUpperCase()+key.slice(1)+"Label").textContent=input.value});
+}
+$("#personalitySpeechRate").addEventListener("input",e=>{
+  $("#personalitySpeechRateLabel").textContent=e.target.value+"%";
+  App.offlineSpeechRate=Number(e.target.value)/100;
+});
+$("#personalitySave").addEventListener("click",async()=>{
+  const value={preset:$("#personalityPreset").value};
+  for(const key of ["length","formality","humor","proactivity"])
+    value[key]=Number($("#personality"+key[0].toUpperCase()+key.slice(1)).value);
+  value.speech_rate=Number($("#personalitySpeechRate").value);
+  const r=await api("personality.save",value);
+  if(r&&r.ok){paintPersonality(r);$("#personalityStatus").textContent="Saved · applies to new AI requests.";toast("Personality","Preferences saved locally.")}
+  else toast("Personality",(r&&r.error)||"Could not save preferences.",true);
+});
+async function loadUpdateSettings(){
+  const r=await api("updates.status",{});
+  if(r&&r.ok)paintUpdateStatus(r);
+  else $("#updateStatus").textContent=(r&&r.error)||"Update manager unavailable.";
+}
+$("#updateSave").addEventListener("click",async()=>{
+  const r=await api("updates.save",{channel:$("#updateChannel").value,auto_check:$("#updateAuto").checked});
+  paintUpdateStatus(r||{});if(r&&r.ok)toast("Updates","Update preferences saved.");else toast("Updates",(r&&r.error)||"Save failed.",true);
+});
+$("#updateCheck").addEventListener("click",async()=>{
+  $("#updateStatus").textContent="Checking the configured release source…";
+  const r=await api("updates.check",{});
+  if(r&&r.ok)paintUpdateStatus({installed_version:r.installed_version,channel:$("#updateChannel").value,auto_check:$("#updateAuto").checked,latest:r});
+  else $("#updateStatus").textContent=(r&&r.message)||"Update check failed.";
+});
+$("#updateDownload").addEventListener("click",async()=>{
+  $("#updateStatus").textContent="Starting installer download…";
+  $("#updateDownload").disabled=true;
+  const r=await api("updates.download",{});
+  if(!r||!r.ok){$("#updateDownload").disabled=false;$("#updateStatus").textContent=(r&&r.error)||"Download failed.";return}
+  const poll=setInterval(async()=>{
+    const status=await api("updates.status",{});
+    const d=status&&status.download||{};
+    if(d.status==="downloading"){$("#updateStatus").textContent="Downloading and verifying installer · "+(d.progress||0)+"%";}
+    else{
+      clearInterval(poll);$("#updateDownload").disabled=false;
+      $("#updateStatus").textContent=d.status==="verified"?"Installer downloaded and checksum verified. Review it before opening the installer.":(d.error||d.status||"Download finished.");
+    }
+  },650);
+});
+$("#updateInstall").addEventListener("click",async()=>{
+  if(!window.confirm("Open the verified JARVIS installer now? It may close the running application."))return;
+  const r=await api("updates.install",{});
+  $("#updateStatus").textContent=(r&&r.message)||(r&&r.error)||"Installer could not be opened.";
+});
+$("#updateNotes").addEventListener("click",async()=>{
+  const r=await api("updates.status",{});
+  const notes=r&&r.latest&&r.latest.release_notes;
+  openModal("JARVIS · release notes","<pre style='white-space:pre-wrap;max-height:65vh;overflow:auto'>"+esc(notes||"No release notes are available yet.")+"</pre>");
+});
+let activeSettingsTab="ai";
+function selectSettingsTab(name){
+  activeSettingsTab=name;
+  $$("#page-settings [data-settings-section]").forEach(section=>{
+    section.hidden=section.dataset.settingsSection!==name;
+  });
+  $$("#page-settings [data-settings-tab]").forEach(tab=>{
+    const selected=tab.dataset.settingsTab===name;
+    tab.classList.toggle("on",selected);
+    tab.setAttribute("aria-selected",String(selected));
+  });
+}
+$$('#page-settings [data-settings-tab]').forEach(tab=>
+  tab.addEventListener("click",()=>selectSettingsTab(tab.dataset.settingsTab)));
+PAGE_LOADERS.settings=async function(){
+  selectSettingsTab(activeSettingsTab);
+  loadSecrets();loadPerms();loadAutonomy();sysInfo();loadTheme();loadPersonality();
+  loadUpdateSettings();
+  const routing=await api("settings.getAIRouting",{});
+  if(routing&&routing.ok){
+    $("#aiRoutingMode").value=routing.mode||"automatic";
+    $("#geminiModel").value=routing.gemini_model||"";
+    $("#nvidiaModel").value=routing.nvidia_model||"";
+    $("#openaiModel").value=routing.openai_model||"";
+    $("#anthropicModel").value=routing.anthropic_model||"";
+    $("#providerStatus").value=App.status.provider||"CHECKING CONNECTION";
+    loadOllama({
+      ok:true,base_url:routing.ollama_url,selected:routing.ollama_model,
+      connected:routing.ollama_connected,error:routing.ollama_error,
+      latency_s:routing.ollama_latency_s,models:routing.ollama_models||[]
+    });
+  }else{
+    $("#aiRoutingHint").textContent=(routing&&routing.error)||"Provider settings unavailable.";
+    loadOllama();
+  }
+  loadDesktopPreferences();
+};
+async function loadOllama(preloaded){
+  const r=preloaded||await api("settings.getOllama", {});
+  if(!r||!r.ok){
+    $("#ollamaStatus").value=(r&&r.error)||"Unavailable";
+    return;
+  }
+  $("#ollamaUrl").value=r.base_url||"http://127.0.0.1:11434";
+  $("#ollamaStatus").value=r.connected?"CONNECTED · "+(r.latency_s||0)+"s":"OFFLINE";
+  const models=r.models||[];
+  $("#ollamaModel").innerHTML=models.map(m=>
+    `<option value="${esc(m.name)}">${esc(m.name)}</option>`).join("")||
+    `<option value="">No installed models</option>`;
+  if(r.selected)$("#ollamaModel").value=r.selected;
+  $("#ollamaModels").innerHTML=models.map(m=>{
+    const size=m.size?` · ${Math.round(m.size/1024/1024/1024*10)/10} GB`:"";
+    const ctx=m.context_length?` · ${m.context_length} context`:"";
+    return `<div class="trow"><span class="ic">${esc((m.family||"AI")[0].toUpper())}</span>
+      <div class="grow"><b>${esc(m.name)}</b><small>${esc(m.parameter_size||"size unknown")} · ${esc(m.quantization||"quantization unknown")}${esc(size)}${esc(ctx)}</small></div></div>`;
+  }).join("")||`<div class="empty">${esc(r.error||"No installed Ollama models found")}</div>`;
+  $("#ollamaHint").textContent=r.error||((models.length)+" installed model"+(models.length===1?"":"s"));
+}
+async function loadVynex(){
+  const r=await api("settings.getVynex",{});
+  if(!r||!r.ok){$("#vynexHint").textContent=(r&&r.error)||"VYNEX settings unavailable.";return}
+  $("#vynexUrl").value=r.base_url||"http://127.0.0.1:47831/v1";
+  $("#vynexExe").value=r.executable||"";
+  $("#vynexToken").placeholder=r.token_set?"Saved · leave blank to keep":"Paste token from VYNEX Settings";
+}
+$("#vynexSave").addEventListener("click",async()=>{
+  const r=await api("settings.saveVynex",{base_url:$("#vynexUrl").value.trim(),token:$("#vynexToken").value,executable:$("#vynexExe").value.trim()});
+  if(!r||!r.ok){$("#vynexHint").textContent=(r&&r.error)||"Could not save VYNEX settings.";return}
+  $("#vynexToken").value="";
+  const c=await api("music.connect",{});
+  $("#vynexHint").textContent=c&&c.connected?"Connected · waiting for confirmed playback state.":((c&&c.error)||"Saved · VYNEX is currently unavailable.");
+});
+$("#vynexOpen").addEventListener("click",async()=>{
+  const r=await api("music.open",{});
+  $("#vynexHint").textContent=(r&&r.message)||((r&&r.error)||"VYNEX launch request failed.");
+});
+loadVynex();
+$("#ollamaRefresh").addEventListener("click",()=>loadOllama());
+$("#ollamaSet").addEventListener("click",async()=>{
+  const r=await api("settings.setOllama",{
+    base_url:$("#ollamaUrl").value.trim(),
+    model:$("#ollamaModel").value
+  });
+  if(r&&r.ok){toast("Ollama","Default model saved: "+($("#ollamaModel").value||"none"));loadOllama()}
+  else toast("Ollama",(r&&r.error)||"Could not save settings",true);
+});
+$("#aiRoutingSave").addEventListener("click",async()=>{
+  const r=await api("settings.setAIRouting",{
+    mode:$("#aiRoutingMode").value,
+    gemini_model:$("#geminiModel").value.trim(),
+    nvidia_model:$("#nvidiaModel").value.trim(),
+    openai_model:$("#openaiModel").value.trim(),
+    anthropic_model:$("#anthropicModel").value.trim(),
+    ollama_model:$("#ollamaModel").value
+  });
+  if(r&&r.ok){$("#aiRoutingHint").textContent="Routing preferences saved.";toast("AI providers","Routing preferences saved")}
+  else{$("#aiRoutingHint").textContent=(r&&r.error)||"Could not save routing.";toast("AI providers",(r&&r.error)||"save failed",true)}
+});
+$("#geminiTest").addEventListener("click",async()=>{
+  $("#providerStatus").value="TESTING GEMINI...";
+  $("#aiRoutingHint").textContent="Checking Gemini configuration and model availability...";
+  const r=await api("settings.testGemini",{model:$("#geminiModel").value.trim()});
+  if(r&&r.ok){
+    $("#providerStatus").value="ONLINE — GEMINI";
+    if(!$("#geminiModel").value&&r.model)$("#geminiModel").value=r.model;
+    $("#aiRoutingHint").textContent="Connected · "+(r.model||"model available");
+    toast("Gemini","Connection test succeeded");
+  }else{
+    $("#providerStatus").value=(r&&r.error)||"GEMINI UNAVAILABLE";
+    $("#aiRoutingHint").textContent=(r&&r.error)||"Connection test failed";
+    toast("Gemini",(r&&r.error)||"Connection test failed",true);
+  }
+});
+$("#nvidiaTest").addEventListener("click",async()=>{
+  $("#providerStatus").value="TESTING NVIDIA NIM...";
+  $("#aiRoutingHint").textContent="Checking NVIDIA NIM key and selected model...";
+  const r=await api("settings.testNvidia",{model:$("#nvidiaModel").value.trim()});
+  if(r&&r.ok){
+    $("#providerStatus").value="NVIDIA NIM READY · FALLBACK";
+    $("#aiRoutingHint").textContent="Connected · "+(r.model||"model available");
+    toast("NVIDIA NIM","Connection test succeeded");
+  }else{
+    $("#providerStatus").value=(r&&r.error)||"NVIDIA NIM UNAVAILABLE";
+    $("#aiRoutingHint").textContent=(r&&r.error)||"Connection test failed";
+    toast("NVIDIA NIM",(r&&r.error)||"Connection test failed",true);
+  }
+});
+async function testCloudProvider(provider,method,inputId,label){
+  $("#providerStatus").value="TESTING "+label.toUpperCase()+"...";
+  $("#aiRoutingHint").textContent="Checking "+label+" key and model...";
+  const r=await api(method,{model:$(inputId).value.trim()});
+  if(r&&r.ok){
+    $("#providerStatus").value=label.toUpperCase()+" READY · FALLBACK";
+    $("#aiRoutingHint").textContent="Connected · "+(r.model||"model available");
+    toast(label,"Connection test succeeded");
+  }else{
+    $("#providerStatus").value=(r&&r.error)||label.toUpperCase()+" UNAVAILABLE";
+    $("#aiRoutingHint").textContent=(r&&r.error)||"Connection test failed";
+    toast(label,(r&&r.error)||"Connection test failed",true);
+  }
+}
+$("#openaiTest").addEventListener("click",()=>testCloudProvider("openai","settings.testOpenAI","#openaiModel","OpenAI"));
+$("#anthropicTest").addEventListener("click",()=>testCloudProvider("anthropic","settings.testAnthropic","#anthropicModel","Anthropic"));
+async function loadDesktopPreferences(){
+  const r=await api("settings.getDesktop",{});
+  if(!r||!r.ok){toast("Desktop settings",(r&&r.error)||"Could not load preferences",true);return}
+  const motion=!!r.reduced_motion;
+  document.documentElement.classList.toggle("reduced-motion",motion);
+  document.documentElement.classList.toggle("animations-paused",!!r.animations_paused);
+  try{localStorage.setItem("jarvisReducedMotion",motion?"1":"0")}catch(_){}
+  $("#perfSkel").checked=motion;
+  $("#closeBehavior").value=r.close_behavior||"companion";
+}
+async function saveDesktopPreferences(data){
+  const r=await api("settings.setDesktop",data);
+  if(!r||!r.ok)toast("Desktop settings",(r&&r.error)||"Could not save preferences",true);
+}
+$("#closeBehavior").addEventListener("change",()=>saveDesktopPreferences({
+  close_behavior:$("#closeBehavior").value
+}));
+$("#ollamaTest").addEventListener("click",async()=>{
+  $("#ollamaStatus").value="TESTING...";
+  $("#ollamaHint").textContent="Sending a real test message...";
+  const r=await api("settings.testOllama",{
+    base_url:$("#ollamaUrl").value.trim(),
+    model:$("#ollamaModel").value
+  });
+  if(r&&r.ok){
+    $("#ollamaStatus").value="CONNECTED · "+(r.latency_s||0)+"s";
+    $("#ollamaHint").textContent=r.model+": "+r.reply;
+    toast("Ollama","Real conversation succeeded");
+  }else{
+    $("#ollamaStatus").value="OFFLINE";
+    $("#ollamaHint").textContent=(r&&r.error)||"Connection test failed";
+    toast("Ollama",(r&&r.error)||"Connection test failed",true);
+  }
+});
+async function loadSecrets(){
+  const r=await api("settings.getSecrets",{});
+  if(!r||!r.ok){$("#secretFields").innerHTML="<div class='empty'>"+esc((r&&r.error)||"failed")+"</div>";return}
+  App.keys=r.keys||[];
+  $("#secretFields").innerHTML=App.keys.map((k,i)=>
+    `<label class="fld"><span>${esc(k.label||k.field)} ${k.set?"· SET":"· MISSING"}</span>
+     <input type="password" id="sk_${i}" data-field="${esc(k.field)}" placeholder="${k.set?"configured — leave blank to keep":"not set"}"></label>`).join("");
+}
+async function saveSecretsFromForm(){
+  const saved=[];let fail=null;
+  for(let i=0;i<(App.keys||[]).length;i++){
+    const el=$("#sk_"+i);if(el&&el.value.trim()){
+      const rr=await api("settings.setSecret",{field:el.dataset.field,value:el.value.trim()});
+      if(!rr||!rr.ok){fail=(el.dataset.field)+": "+((rr&&rr.error)||"failed");break}
+      saved.push(el.dataset.field);
+      el.value="";
+    }
+  }
+  if(fail)return {ok:false,error:fail};
+  await loadSecrets();
+  return {ok:true,saved};
+}
+$("#secretSave").addEventListener("click",async()=>{
+  const result=await saveSecretsFromForm();
+  if(!result.ok){toast("API keys",result.error,true);return}
+  toast("API keys",result.saved.length?"Saved securely on this computer.":"No new keys to save.");
+});
+async function testApiProvider(provider,activate=false){
+  const hint=$("#secretHint");
+  hint.textContent="Saving any new key, then checking the live API…";
+  const saved=await saveSecretsFromForm();
+  if(!saved.ok){hint.textContent=saved.error;toast("API key",saved.error,true);return}
+  const model=provider==="nvidia"?$("#nvidiaModel").value.trim():$("#geminiModel").value.trim();
+  const r=await api(provider==="nvidia"?"settings.testNvidia":"settings.testGemini",{model});
+  if(!r||!r.ok){
+    hint.textContent=(r&&r.error)||"The API check failed.";
+    toast(provider==="nvidia"?"NVIDIA API":"Gemini API",hint.textContent,true);
+    return;
+  }
+  if(provider==="nvidia"&&activate){
+    const route=await api("settings.setAIRouting",{
+      mode:"nvidia",gemini_model:$("#geminiModel").value.trim(),
+      nvidia_model:$("#nvidiaModel").value.trim()||r.model,
+      openai_model:$("#openaiModel").value.trim(),
+      anthropic_model:$("#anthropicModel").value.trim(),
+      ollama_model:$("#ollamaModel").value
+    });
+    if(!route||!route.ok){hint.textContent=(route&&route.error)||"NVIDIA passed its test but could not be activated.";return}
+    $("#aiRoutingMode").value="nvidia";
+    hint.textContent="NVIDIA API is connected and active for JARVIS chat.";
+    toast("NVIDIA API","Connection confirmed and NVIDIA is active.");
+    return;
+  }
+  hint.textContent=(provider==="nvidia"?"NVIDIA":"Gemini")+" API connected · "+(r.model||"ready");
+  toast(provider==="nvidia"?"NVIDIA API":"Gemini API","Live connection test succeeded.");
+}
+$("#secretTestGemini").addEventListener("click",()=>testApiProvider("gemini"));
+$("#secretTestNvidia").addEventListener("click",()=>testApiProvider("nvidia"));
+$("#secretActivateNvidia").addEventListener("click",()=>testApiProvider("nvidia",true));
+async function loadPerms(){
+  const r=await api("settings.getPermissions",{});
+  if(!r||!r.ok)return;
+  const perms=r.profiles||{};
+  const sel=$("#permTool");const keep=sel.value;
+  sel.innerHTML=Object.keys(perms).sort().map(t=>`<option>${esc(t)}</option>`).join("");
+  if(keep)sel.value=keep;
+  $("#permList").innerHTML=Object.entries(perms).sort().map(([t,p])=>
+    `<div class="trow"><span class="ic">${esc(t[0]||"?")}</span><div class="grow"><b>${esc(t)}</b></div>
+     <span class="pill ${p==="auto"?"pos":""}"><i></i>${esc(String(p))}</span></div>`).join("")||"<div class='empty'>No tool profiles</div>";
+}
+$("#permApply").addEventListener("click",async()=>{
+  const r=await api("settings.setPermission",{tool:$("#permTool").value,profile:$("#permProfile").value});
+  if(r&&r.ok){toast("Permissions",$("#permTool").value+" → "+$("#permProfile").value);loadPerms()}else toast("Permissions",(r&&r.error)||"failed",true);
+});
+$("#permDefault").addEventListener("click",async()=>{
+  const r=await api("settings.setDefaultPermission",{profile:$("#permProfile").value});
+  if(r&&r.ok)toast("Permissions","Default profile set");else toast("Permissions",(r&&r.error)||"failed",true);
+});
+async function sysInfo(){
+  const r=await api("status",{});
+  App.status.provider=r.provider_status||App.status.provider||"CHECKING CONNECTION";
+  const providerEl=$("#providerStatus");if(providerEl)providerEl.value=App.status.provider;
+  const caps=await api("settings.getCapabilities",{});
+  const s=(caps&&caps.summary)||{};
+  const items=[
+    ["PYTHON","gated 3.11 · running "+(r.python||"—")],
+    ["AI ROUTING",App.status.provider],
+    ["GEMINI LIVE","key "+(r.gemini?"SET":"MISSING")+" · Charon/Puck/Kore/Fenrir/Aoede"],
+    ["OPENSKY","client-credentials "+(r.opensky?"SET":"MISSING")],
+    ["CAPABILITIES",(s.total||"—")+" tracked · "+(s.working||"—")+" verified"],
+    ["MAPTILER",r.maptiler?"SET":"MISSING"],
+    ["WORKSPACE",r.cwd||"—"],
+  ];
+  $("#sysInfo").innerHTML=items.map(([k,v])=>`<div class="tile"><span>${k}</span><b style="word-break:break-all">${esc(String(v))}</b></div>`).join("");
+}
+/* ---- theme ---- */
+async function loadTheme(){
+  const r=await api("theme.get",{});
+  const hex=(r&&r.ok&&r.accent)||"#3fe7ff";
+  setAccent(hex);
+  $("#hexInput").value=hex;
+  $("#hueRange").value=colorHue(hex);
+}
+function setAccent(hex){
+  document.documentElement.style.setProperty("--accent",hex);
+  try{
+    const ctx=document.createElement("canvas").getContext("2d");
+    ctx.fillStyle=hex;ctx.fillRect(0,0,1,1);
+    const d=ctx.getImageData(0,0,1,1).data;
+    const cap=n=>Math.min(255,n);
+    document.documentElement.style.setProperty("--accent-soft",`rgb(${cap(d[0]+90)},${cap(d[1]+90)},${cap(d[2]+70)})`);
+  }catch(e){}
+}
+function colorHue(hex){const k=hexToHsl(hex);return Math.round(k.h||190)}
+$("#hueSave").addEventListener("click",async()=>{
+  const hex=$("#hexInput").value.trim();
+  if(!/^#([0-9a-f]{6})$/i.test(hex)){toast("Theme","Use a #rrggbb hex value",true);return}
+  setAccent(hex);
+  const r=await api("theme.set",{accent:hex});
+  if(r&&r.ok)toast("Theme","Accent saved → "+hex);else toast("Theme",(r&&r.error)||"failed",true);
+});
+$("#hueRange").addEventListener("input",e=>{
+  const c=hslToHex(+e.target.value,0.85,0.62);
+  $("#hexInput").value=c;setAccent(c);
+});
+$("#reloadPage").addEventListener("click",()=>location.reload());
+
+/* ---------- helpers ---------- */
+function hexToHsl(hex){
+  try{const c=document.createElement("canvas").getContext("2d");c.fillStyle=hex;
+    const d=c.getImageData(0,0,1,1).data,r=d[0]/255,g=d[1]/255,b=d[2]/255;
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0;
+    if(mx!==mn){const df=mx-mn;if(mx===r)h=((g-b)/df)%6;else if(mx===g)h=(b-r)/df+2;else h=(r-g)/df+4;h*=60;if(h<0)h+=360}
+    return {h,s:mx?(mx-mn)/mx:0,v:mx};}catch(e){return {h:190,s:0.8,v:0.6}}
+}
+function hslToHex(h,s,v){
+  const f=(n)=>{const k=(n+h/30)%12;const a=s*Math.min(v,1-v);
+    return v-a*Math.max(-1,Math.min(k-3,9-k,1))};
+  const to=x=>Math.round(255*x).toString(16).padStart(2,"0");
+  return "#"+to(f(0))+to(f(8))+to(f(4));
+}
+
+/* ---------- hero robot (holographic mark, procedurally lit) ---------- */
+function paintRobot(){
+  const el=document.getElementById("robotSvg");if(!el||el.childElementCount)return;
+  const A="var(--accent)";
+  el.innerHTML=`
+   <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="rgba(210,250,255,.95)"/><stop offset="1" stop-color="rgba(120,210,240,.35)"/>
+    </linearGradient>
+    <radialGradient id="glowCore" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="rgba(190,250,255,.9)"/><stop offset="1" stop-color="rgba(63,231,255,0)"/>
+    </radialGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+   </defs>
+   <g filter="url(#softGlow)">
+    <path d="M230 208 L168 220 L156 262 L172 330 L230 342 L288 330 L304 262 L292 220 Z"
+          fill="rgba(14,32,44,.65)" stroke="${A}" stroke-opacity=".55" stroke-width="1.6"/>
+    <path d="M170 246 h120 M168 268 h124 M176 292 h108" stroke="${A}" stroke-opacity=".28" stroke-width="1"/>
+    <path d="M170 246 h120" stroke="${A}" stroke-opacity=".55" stroke-width="1"/>
+    <circle cx="230" cy="238" r="15" fill="url(#glowCore)" opacity=".92"/>
+    <circle cx="230" cy="238" r="15" fill="none" stroke="${A}" stroke-width="1.4"/>
+    <circle cx="230" cy="238" r="23" fill="none" stroke="${A}" stroke-opacity=".2" stroke-dasharray="3 4"/>
+    <circle cx="230" cy="238" r="5" fill="#d9fbff"/>
+    <path d="M162 224 L120 240 L104 292 L128 300 L146 262 L164 250 Z"
+          fill="rgba(12,28,40,.6)" stroke="${A}" stroke-opacity=".4" stroke-width="1.4"/>
+    <path d="M298 224 L340 240 L356 292 L332 300 L314 262 L296 250 Z"
+          fill="rgba(12,28,40,.6)" stroke="${A}" stroke-opacity=".4" stroke-width="1.4"/>
+    <rect x="216" y="196" width="28" height="18" rx="7" fill="rgba(16,36,48,.8)" stroke="${A}" stroke-opacity=".45" stroke-width="1.2"/>
+    <path d="M172 108 Q172 84 196 80 L264 80 Q288 84 288 108 L288 148 Q288 168 264 170 L196 170 Q172 168 172 148 Z"
+          fill="rgba(15,34,46,.75)" stroke="${A}" stroke-opacity=".7" stroke-width="1.8"/>
+    <path d="M188 108 L272 108 L266 142 Q230 152 194 142 Z" fill="url(#glass)" opacity=".95"/>
+    <path d="M194 116 L226 116 L220 130 L200 130 Z" fill="rgba(4,12,20,.85)"/>
+    <circle cx="248" cy="122" r="4.5" fill="#052030"/>
+    <rect x="158" y="116" width="14" height="34" rx="6" fill="rgba(20,44,58,.85)" stroke="${A}" stroke-opacity=".5" stroke-width="1.2"/>
+    <rect x="288" y="116" width="14" height="34" rx="6" fill="rgba(20,44,58,.85)" stroke="${A}" stroke-opacity=".5" stroke-width="1.2"/>
+    <circle cx="165" cy="133" r="2.6" fill="${A}"/>
+    <circle cx="295" cy="133" r="2.6" fill="${A}"/>
+    <path d="M230 80 V60" stroke="${A}" stroke-opacity=".7" stroke-width="1.6"/>
+    <circle cx="230" cy="56" r="4" fill="#d9fbff"/>
+    <circle cx="230" cy="56" r="9" fill="none" stroke="${A}" stroke-opacity=".35"/>
+   </g>
+   <g opacity=".85">
+    <rect id="botScan" x="176" y="104" width="108" height="4" fill="${A}" opacity=".28">
+      <animate attributeName="y" values="102;148;102" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".05;.35;.05" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+   </g>`;
+}
+
+/* keyboard: F1 open chat, ESC close modal/confirm */
+window.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeModal();$("#confirmBar").classList.remove("on")}
+  if(e.key==="F1"){e.preventDefault();activate("chat");$("#chatInput").focus()}
+});
+/* first paint */
+greet();paintWave();paintMic();paintState();
+paintRobot();
+setAccent("#3fe7ff");
+(function(){try{const q=new URLSearchParams(location.search).get("page");if(q&&$("#page-"+q))activate(q)}catch(e){}})();
+
+/* Cinematic arrival is a one-shot, CSS-only sequence. Reduced motion skips it. */
+(function(){
+  const reduced=document.documentElement.classList.contains("reduced-motion");
+  const toggle=$("#perfSkel"), arrival=$("#arrival");
+  if(toggle)toggle.checked=reduced;
+  const finish=()=>{
+    document.body.classList.remove("boot-sequence");
+    if(arrival){arrival.classList.add("departed");setTimeout(()=>arrival.remove(),420)}
+  };
+  if(toggle)toggle.addEventListener("change",()=>{
+    const enabled=toggle.checked;
+    document.documentElement.classList.toggle("reduced-motion",enabled);
+    try{localStorage.setItem("jarvisReducedMotion",enabled?"1":"0")}catch(_){}
+    saveDesktopPreferences({reduced_motion:enabled});
+    if(enabled)finish();
+  });
+  if(reduced){finish();return}
+  document.body.classList.add("boot-sequence");
+  setTimeout(finish,2850);
+})();
+</script>
+<script type="module" src="three_explain.js"></script>
+</body>
+</html>

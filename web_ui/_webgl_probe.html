@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>pending</title></head>
+<body style="background:#060809;color:#7CE8DD;font:12px monospace">
+<canvas id="c" width="64" height="64"></canvas>
+<script>
+// WebGL capability probe. Answers ONE question: on THIS rendering path, does a
+// trivial WebGL context initialize, and what does it identify itself as?
+// It is deliberately not a performance test -- it does not draw a scene. It
+// reports the raw context facts and nothing it has to interpret.
+(function(){
+  var out = {state: "unknown"};
+  try {
+    var canvas = document.getElementById('c');
+    var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (!gl) {
+      out.state = "unavailable";
+      out.reason = "getContext('webgl') returned null";
+    } else {
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      out.state = "available";
+      out.version = gl.getParameter(gl.VERSION);
+      out.renderer = gl.getParameter(gl.RENDERER);
+      out.vendor = gl.getParameter(gl.VENDOR);
+      out.shadingLanguage = gl.getParameter(gl.SHADING_LANGUAGE_VERSION);
+      out.unmaskedRenderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : null;
+      out.unmaskedVendor = dbg ? gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : null;
+      // A context that exists but cannot allocate a buffer is "available" on
+      // paper and broken in practice. Force one real allocation before claiming
+      // available, so "loaded but blank" is distinguishable from "works".
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0,0, 1,1]), gl.STATIC_DRAW);
+      var err = gl.getError();
+      out.bufferError = err;
+      out.canAllocate = (err === gl.NO_ERROR);
+      if (err !== gl.NO_ERROR) {
+        out.state = "blank";
+        out.reason = "context created but buffer allocation raised GL error " + err;
+      }
+      // And a real draw, since a context can exist and still produce nothing.
+      gl.clearColor(0, 0.5, 1, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      out.drawError = gl.getError();
+      var px = new Uint8Array(4);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      out.readbackPixel = [px[0], px[1], px[2], px[3]];
+      out.canDraw = (px[0] !== 0 || px[1] !== 0 || px[2] !== 0);
+    }
+  } catch (e) {
+    out.state = "unavailable";
+    out.reason = "exception: " + (e && e.message ? e.message : String(e));
+  }
+  document.title = "PROBE:" + JSON.stringify(out);
+})();
+</script>
+</body></html>

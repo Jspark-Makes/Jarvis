@@ -1,0 +1,11 @@
+{
+  "base_url": "http://localhost:2785",
+  "api_key": "owa_k1_58ca1acee53ac68ada6440afa8121e36c41f90360375594f4a26f59f78eafd15",
+  "session_id": "af597d0d-27ae-420a-9683-bf0bcbedf392",
+  "allowed_chat_ids": [
+    "96565763499@c.us"
+  ],
+  "auto_reply": true,
+  "start_on_launch": true,
+  "pairing_code": "508733"
+}

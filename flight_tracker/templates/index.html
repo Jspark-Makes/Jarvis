@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J.A.R.V.I.S. Flight Command</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+</head>
+<body>
+  <div class="scanlines"></div>
+  <header class="topbar">
+    <div class="brand"><span class="reactor"></span><div><strong>J.A.R.V.I.S.</strong><small>GLOBAL FLIGHT COMMAND</small></div></div>
+    <div class="live-pill"><span class="dot"></span><span id="connection">CONNECTING TO AIRSPACE</span></div>
+    <div class="clock" id="clock">--:--:-- UTC</div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel left-panel">
+      <div class="panel-title"><span>01 / AIRSPACE OVERVIEW</span><span class="tiny-bars">▮▮▮</span></div>
+      <div class="metric"><span>TRACKED AIRCRAFT</span><strong id="aircraftCount">---</strong></div>
+      <div class="metric-grid">
+        <div class="metric small"><span>IN FLIGHT</span><strong id="airborneCount">---</strong></div>
+        <div class="metric small"><span>ON GROUND</span><strong id="groundCount">---</strong></div>
+      </div>
+      <div class="section-label">DATA STREAM</div>
+      <div class="data-row"><span>PROVIDER</span><b>OPENSKY NETWORK</b></div>
+      <div class="data-row"><span>REFRESH CYCLE</span><b>20 SEC</b></div>
+      <div class="data-row"><span>COORDINATES</span><b>WGS84 / 3D</b></div>
+      <div class="section-label">AIRCRAFT SEARCH</div>
+      <input id="searchBox" type="search" placeholder="Callsign or ICAO24…">
+      <div id="searchResults" class="search-results"><span class="muted">Type to filter the live list.</span></div>
+      <div class="section-label">COMMAND INTERFACE</div>
+      <div class="voice-box">
+        <div class="voice-indicator" id="voiceIndicator">◉</div>
+        <div class="voice-copy"><b id="voiceStatus">VOICE STANDBY</b><small id="voiceHint">Press START LISTENING and allow microphone access.</small></div>
+      </div>
+      <div class="button-row">
+        <button id="voiceButton" class="primary">START LISTENING</button>
+        <button id="refreshButton">REFRESH</button>
+      </div>
+      <div class="command-help">Try: “search Emirates”, “find KLM”, “reset globe”, “zoom in”, “zoom out”.</div>
+      <div id="notice" class="notice">Initializing live data feed…</div>
+    </aside>
+
+    <section class="globe-area">
+      <div class="globe-hud top-left"><span class="hud-label">PLANETARY TRACKING</span><strong>EARTH / 01</strong></div>
+      <div class="globe-hud top-right"><span class="hud-label">TELEMETRY</span><strong id="telemetry">AWAITING DATA</strong></div>
+      <div id="cesiumContainer"></div>
+      <div class="crosshair"><span></span></div>
+      <div class="globe-bottom"><span>◈ GLOBAL SURVEILLANCE GRID</span><span>CLICK AN AIRCRAFT FOR TELEMETRY</span></div>
+    </section>
+
+    <aside class="panel right-panel">
+      <div class="panel-title"><span>02 / TARGET TELEMETRY</span><span class="target-mark">◎</span></div>
+      <div class="target-icon">✈</div>
+      <div class="target-name" id="targetCallsign">NO TARGET SELECTED</div>
+      <div class="target-sub" id="targetIcao">Select an aircraft on the globe</div>
+      <div class="divider"></div>
+      <div class="data-row"><span>COUNTRY</span><b id="targetCountry">—</b></div>
+      <div class="data-row"><span>ALTITUDE</span><b id="targetAltitude">—</b></div>
+      <div class="data-row"><span>GROUND SPEED</span><b id="targetSpeed">—</b></div>
+      <div class="data-row"><span>HEADING</span><b id="targetHeading">—</b></div>
+      <div class="data-row"><span>VERTICAL RATE</span><b id="targetVertical">—</b></div>
+      <div class="data-row"><span>POSITION</span><b id="targetPosition">—</b></div>
+      <div class="data-row"><span>SQUAWK</span><b id="targetSquawk">—</b></div>
+      <div class="divider"></div>
+      <button id="followButton" class="wide">FOLLOW SELECTED AIRCRAFT</button>
+      <button id="resetButton" class="wide">RESET GLOBAL VIEW</button>
+      <div class="disclaimer">Live transponder-derived data can be delayed, incomplete, or unavailable. This is a hobby project, not an operational aviation tool.</div>
+    </aside>
+  </main>
+  <footer><span>JARVIS FLIGHT COMMAND // LOCAL INSTANCE</span><span id="lastUpdate">LAST UPDATE: WAITING</span><span>DATA: OPENSKY NETWORK</span></footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
