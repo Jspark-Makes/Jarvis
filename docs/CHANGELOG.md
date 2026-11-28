@@ -1,5 +1,12 @@
 # JARVIS Changelog
 
+## 2026-11-28 — 0.1.13
+
+- Include the existing globe and live-data Python modules in source releases;
+  a generic ignore rule had accidentally excluded `core/data` from GitHub.
+- Keep the ignore rule scoped to the generated top-level `data` folder so
+  runtime caches stay private while application source is published.
+
 ## 2026-11-28 — 0.1.12
 
 - Record UI-reported errors in the local self-repair history and send only

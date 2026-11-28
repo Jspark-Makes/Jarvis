@@ -56,7 +56,9 @@ flight_tracker/_qa_shot*.png
 # ── Test / build caches ──────────────────────────────────────────────────
 .pytest_cache/
 output/
-data/
+/data/
+# The assistant's private SQLite history is user data, not application source.
+/jarvis_core/data/
 jarvis.lock/
 models/vosk-model-small-en-us-0.15/
 
