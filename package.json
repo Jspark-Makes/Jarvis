@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Pinned frontend runtime used by the JARVIS NEXUS 3D workspace",
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

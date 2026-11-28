@@ -1,0 +1,19 @@
+# Guards against the header-quote bug that has repeatedly broken new modules in
+# this project. The hook is cheap and purely static, so it is safe to run on
+# every commit.
+#
+#   pip install pre-commit
+#   pre-commit install
+#
+# The checker also strips nothing and rewrites nothing: it only reports, so a
+# failing commit is always safe to inspect before deciding what to change.
+
+repos:
+  - repo: local
+    hooks:
+      - id: check-docstring-quote
+        name: Reject headers written as " instead of a # comment
+        entry: python scripts/check_docstrings.py
+        language: system
+        types: [python]
+        pass_filenames: false
