@@ -2,56 +2,271 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090b18">
-  <meta name="description" content="Neo is a personal desktop assistant with voice, local and cloud AI options, and computer tools you control.">
-  <title>Neo — Your desktop, in sync</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a14">
+  <meta name="description" content="Meet NEO, a voice-first Windows desktop assistant with cloud and local AI, useful computer tools, and controls that stay in your hands.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NEO — Your desktop, working with you">
+  <meta property="og:description" content="A voice-first desktop companion with local and cloud AI, practical tools, and clear controls.">
+  <title>NEO — Your desktop, working with you</title>
   <style>
-    :root{color-scheme:dark;--bg:#090b18;--panel:#11172a;--line:#263558;--text:#f5f7ff;--muted:#9aa6c1;--cyan:#79dfff;--blue:#438bfa;--violet:#7954d8;--pink:#e84bc4}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -22%,#26366c 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
-    a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.16em;text-decoration:none}.mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid #79dfff77;border-radius:12px;background:linear-gradient(145deg,#438bfa55,#e84bc433);color:#fff;font-size:21px;box-shadow:0 0 24px #438bfa28}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:14px}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--cyan)}
-    .hero{padding:104px 0 86px;text-align:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid #79dfff50;border-radius:999px;background:#79dfff0b;color:var(--cyan);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}h1{max-width:850px;margin:22px auto 18px;font-size:clamp(46px,8vw,84px);line-height:1.02;letter-spacing:-.055em}.gradient{background:linear-gradient(100deg,#f5f7ff 15%,var(--cyan) 48%,#a883ff 74%,var(--pink));color:transparent;background-clip:text}.lead{max-width:650px;margin:0 auto;color:var(--muted);font-size:18px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:32px 0}.button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:0 20px;border:1px solid #79dfff62;border-radius:13px;background:linear-gradient(110deg,#2864d8,#7954d8);font-weight:700;text-decoration:none;box-shadow:0 8px 30px #438bfa24;transition:transform .16s,border-color .16s}.button:hover{transform:translateY(-2px);border-color:var(--cyan)}.button.secondary{background:#10172b;border-color:#ffffff25;box-shadow:none}.fine{color:#7784a1;font-size:13px}
-    .orbital{position:relative;width:min(620px,90vw);height:180px;margin:48px auto 0;border:1px solid #438bfa38;border-radius:28px;background:linear-gradient(120deg,#111a32e8,#12132be8);overflow:hidden;box-shadow:0 22px 70px #0007,inset 0 1px #ffffff12}.orbital:before,.orbital:after{content:"";position:absolute;border:1px solid #79dfff38;border-radius:50%;width:360px;height:360px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-25deg);box-shadow:0 0 60px #438bfa17}.orbital:after{width:500px;height:120px;border-color:#e84bc437;transform:translate(-50%,-50%) rotate(20deg)}.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:90px;height:90px;border:2px solid #79dfffaa;border-radius:28px;background:linear-gradient(145deg,#2864d8,#7954d8 65%,#e84bc4);font-size:46px;font-weight:750;box-shadow:0 0 44px #438bfa72,0 0 90px #e84bc42b}
-    section{padding:54px 0}h2{margin:0 0 10px;font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}.section-lead{max-width:620px;color:var(--muted);margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{min-height:210px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#151c33e8,#101526d9);box-shadow:inset 0 1px #ffffff09}.card:nth-child(4n+1){border-color:#438bfa65}.card:nth-child(4n+2){border-color:#7954d865}.card:nth-child(4n+3){border-color:#e84bc450}.icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:20px;border:1px solid #79dfff55;border-radius:12px;background:#438bfa18;color:var(--cyan);font-size:18px}.card h3{margin:0 0 7px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
-    .privacy{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;padding:30px;border:1px solid #7954d855;border-radius:22px;background:radial-gradient(ellipse at 90% 20%,#7954d824,transparent 50%),#11172a}.privacy p{color:var(--muted);margin:8px 0}.pill{display:inline-block;margin:4px 5px 0 0;padding:5px 9px;border:1px solid #ffffff21;border-radius:99px;color:#cbd5ef;font-size:12px}.callout{padding:20px;border-left:2px solid var(--cyan);background:#79dfff0b;color:#cbd5ef;font-size:14px}.footer{margin-top:76px;border-top:1px solid #ffffff18;padding:28px 0 42px;color:var(--muted);font-size:13px}.footrow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footlinks{display:flex;gap:18px}.footlinks a{color:#c4cee5;text-decoration:none}.footlinks a:hover{color:var(--cyan)}
-    @media(max-width:780px){.hero{padding:76px 0 56px}.grid{grid-template-columns:repeat(2,1fr)}.privacy{grid-template-columns:1fr}.orbital{height:145px}.navlinks{gap:14px}}
-    @media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.nav{height:64px}.navlinks a:first-child{display:none}.grid{grid-template-columns:1fr}.card{min-height:0}.lead{font-size:16px}.hero{padding-top:60px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+    :root {
+      color-scheme: dark;
+      --bg: #080a14;
+      --surface: #101426;
+      --surface-raised: #141a2f;
+      --line: #ffffff18;
+      --text: #f5f7ff;
+      --muted: #a5aec7;
+      --blue: #438bfa;
+      --violet: #895cf4;
+      --pink: #e84bc4;
+      --cyan: #79dfff;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 4%, #6436bd25 0, transparent 34rem),
+        radial-gradient(ellipse at 14% 22%, #146bc921 0, transparent 32rem),
+        var(--bg);
+      font: 16px/1.65 "Segoe UI", Inter, system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 5;
+      border-bottom: 1px solid #ffffff12;
+      background: #080a14d9; backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 850; letter-spacing: .19em; text-decoration: none; }
+    .brand-mark { width: 36px; height: 36px; filter: drop-shadow(0 0 12px #568bff69); }
+    .navlinks { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: 14px; }
+    .navlinks a, .footer a { text-decoration: none; }
+    .navlinks a:hover, .footer a:hover { color: var(--cyan); }
+    .nav-cta { padding: 9px 15px; border: 1px solid #79dfff55; border-radius: 12px; color: var(--text)!important; background: #79dfff12; }
+    .hero { min-height: 610px; padding-block: 88px 78px; display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 46px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 6px 11px; border: 1px solid #79dfff40; border-radius: 99px; color: #a9eaff; background: #79dfff0c; font-size: 12px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    h1 { margin: 23px 0 18px; max-width: 650px; font-size: clamp(46px, 6.5vw, 78px); line-height: 1.01; letter-spacing: -.065em; }
+    .gradient { color: transparent; background: linear-gradient(95deg, #f5f7ff 7%, var(--cyan) 44%, #9c81ff 76%, #f17bd9); background-clip: text; }
+    .intro { max-width: 560px; color: var(--muted); font-size: 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .button { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 1px solid #83a9ff62; border-radius: 14px; background: linear-gradient(108deg, #2864d8, #7954d8 74%, #a348ce); box-shadow: 0 10px 32px #438bfa28; font-size: 14px; font-weight: 750; text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+    .button:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 14px 40px #438bfa3b; }
+    .button.secondary { border-color: var(--line); background: #ffffff08; box-shadow: none; }
+    .microcopy { margin: 15px 0 0; color: #808ba7; font-size: 12px; }
+    .visual {
+      position: relative; min-height: 400px; display: grid; place-items: center; isolation: isolate;
+    }
+    .visual::before, .visual::after { content: ""; position: absolute; z-index: -1; border: 1px solid #67baff29; border-radius: 50%; transform: rotate(-24deg); }
+    .visual::before { width: min(440px, 90vw); height: 230px; box-shadow: 0 0 70px #397bdf17; }
+    .visual::after { width: min(490px, 94vw); height: 300px; border-color: #d76aff26; transform: rotate(28deg); }
+    .visual-grid { position: absolute; inset: 35px 0; opacity: .18; z-index: -1; background-image: radial-gradient(#a7d7ff 1px, transparent 1px); background-size: 20px 20px; mask-image: radial-gradient(ellipse, #000 10%, transparent 72%); }
+    .preview {
+      width: min(440px, 100%); padding: 20px; border: 1px solid #93acff4a; border-radius: 25px;
+      background: linear-gradient(145deg, #171d34ee, #0d1122f2); box-shadow: 0 32px 90px #0008, inset 0 1px #ffffff18;
+      transform: rotate(-2deg);
+    }
+    .preview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 15px; border-bottom: 1px solid var(--line); color: #c4cde2; font-size: 12px; }
+    .preview-brand { display: flex; align-items: center; gap: 9px; color: var(--text); font-weight: 800; letter-spacing: .17em; }
+    .preview-status { color: #9ee6ff; }
+    .preview-body { padding: 25px 8px 13px; text-align: center; }
+    .neon-mark { width: 112px; height: 112px; margin: 0 auto 18px; filter: drop-shadow(0 0 22px #598aff70); }
+    .preview-title { margin: 0; font-size: 21px; font-weight: 750; }
+    .preview-copy { margin: 5px 0 18px; color: var(--muted); font-size: 13px; }
+    .wave { height: 33px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .wave i { width: 3px; height: var(--h); border-radius: 3px; background: linear-gradient(var(--cyan), #7a75ee); opacity: .8; }
+    .preview-foot { display: flex; justify-content: space-between; padding-top: 15px; border-top: 1px solid var(--line); color: #9ca8c4; font-size: 11px; }
+    .float-chip { position: absolute; right: 0; bottom: 12px; padding: 10px 14px; border: 1px solid #79dfff38; border-radius: 13px; background: #10182b; color: #cdeaff; font-size: 12px; box-shadow: 0 12px 35px #0006; }
+    section { scroll-margin-top: 90px; }
+    .section { padding-block: 66px; }
+    .section-head { max-width: 690px; margin-bottom: 30px; }
+    h2 { margin: 0 0 10px; font-size: clamp(29px, 4vw, 43px); line-height: 1.12; letter-spacing: -.045em; }
+    .section-lead { margin: 0; color: var(--muted); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature { min-height: 204px; padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg, #151b30dd, #0e1222dd); box-shadow: inset 0 1px #ffffff0a; }
+    .feature:nth-child(3n+1) { border-color: #438bfa55; }
+    .feature:nth-child(3n+2) { border-color: #895cf444; }
+    .feature:nth-child(3n) { border-color: #e84bc433; }
+    .feature-icon { width: 39px; height: 39px; display: grid; place-items: center; margin-bottom: 16px; border: 1px solid #79dfff38; border-radius: 13px; color: var(--cyan); background: #438bfa14; font-size: 18px; }
+    .feature h3 { margin: 0 0 6px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .info-card { padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, #12182b, #0c1020); }
+    .info-card.ai { background: radial-gradient(ellipse at 100% 0, #438bfa20, transparent 58%), #101426; border-color: #438bfa44; }
+    .info-card.control { background: radial-gradient(ellipse at 100% 0, #e84bc41a, transparent 58%), #101426; border-color: #b05de447; }
+    .label { color: var(--cyan); font-size: 11px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .info-card h3 { margin: 10px 0 7px; font-size: 23px; }
+    .info-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .tag { padding: 5px 9px; border: 1px solid #ffffff1a; border-radius: 99px; color: #d0d8eb; background: #ffffff07; font-size: 11px; }
+    .download { position: relative; overflow: hidden; padding: clamp(26px, 5vw, 48px); border: 1px solid #8d79e65a; border-radius: 26px; background: radial-gradient(ellipse at 100% 0, #e84bc426, transparent 52%), radial-gradient(ellipse at 0 100%, #438bfa23, transparent 53%), #101426; text-align: center; }
+    .download h2 { margin-top: 13px; }
+    .download .section-lead { max-width: 580px; margin: 0 auto; }
+    .download .actions { justify-content: center; }
+    .footer { margin-top: 70px; padding: 27px 0 38px; border-top: 1px solid #ffffff14; color: #8e9ab5; font-size: 13px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 19px; }
+    .footer a { color: #c3cde1; }
+    @keyframes breathe { 0%,100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(-1deg) translateY(-6px); } }
+    .preview { animation: breathe 7s ease-in-out infinite; }
+    @media (max-width: 840px) {
+      .hero { min-height: auto; grid-template-columns: 1fr; padding-block: 68px 55px; gap: 24px; }
+      .hero-copy { text-align: center; }
+      .intro { margin-inline: auto; }
+      .actions { justify-content: center; }
+      .visual { min-height: 340px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav { min-height: 62px; }
+      .navlinks { gap: 13px; font-size: 12px; }
+      .navlinks a:nth-child(2) { display: none; }
+      .nav-cta { padding: 7px 10px; }
+      .hero { padding-top: 55px; }
+      h1 { font-size: clamp(43px, 13vw, 62px); }
+      .intro { font-size: 16px; }
+      .visual { min-height: 300px; }
+      .preview { padding: 16px; }
+      .feature-grid, .split { grid-template-columns: 1fr; }
+      .feature { min-height: 0; }
+      .section { padding-block: 48px; }
+      .float-chip { right: -4px; bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <header class="wrap nav">
-    <a class="brand" href="#top" aria-label="Neo home"><span class="mark" aria-hidden="true">N</span><span>NEO</span></a>
-    <nav class="navlinks" aria-label="Main navigation"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="https://github.com/Jspark-Makes/Jarvis">GitHub</a></nav>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="NEO home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs><linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#79dfff"/><stop offset=".48" stop-color="#438bfa"/><stop offset="1" stop-color="#e84bc4"/></linearGradient></defs>
+          <path d="M12 37V11c0-3 4-4 6-2l18 24V11" fill="none" stroke="url(#brandGradient)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 41h32" fill="none" stroke="#ffffff35" stroke-width="1"/>
+        </svg>
+        <span>NEO</span>
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#approach">How it works</a>
+        <a href="https://github.com/Jspark-Makes/Neo">GitHub</a>
+        <a class="nav-cta" href="https://github.com/Jspark-Makes/Neo/releases/latest">Get NEO</a>
+      </nav>
+    </div>
   </header>
+
   <main id="top">
-    <section class="wrap hero">
-      <span class="eyebrow"><i class="dot" aria-hidden="true"></i> A personal desktop assistant</span>
-      <h1>Your desktop,<br><span class="gradient">in sync with you.</span></h1>
-      <p class="lead">Meet Neo: voice, local and cloud AI options, and helpful computer tools in one companion you stay in control of.</p>
-      <div class="actions"><a class="button" href="https://github.com/Jspark-Makes/Jarvis/releases">Get Neo for Windows</a><a class="button secondary" href="https://github.com/Jspark-Makes/Jarvis">Explore the project</a></div>
-      <p class="fine">Windows desktop app · Say “Neo” to start voice input · Optional camera gestures</p>
-      <div class="orbital" role="img" aria-label="Neo's blue, violet, and cyan N symbol"><div class="core">N</div></div>
-    </section>
-    <section id="features" class="wrap">
-      <h2>Built around how you work.</h2>
-      <p class="section-lead">A desktop companion with direct tools for everyday tasks and AI for the questions that need it.</p>
-      <div class="grid">
-        <article class="card"><div class="icon" aria-hidden="true">◉</div><h3>Talk naturally</h3><p>Use the local “Neo” wake phrase. Choose configured voice and AI providers in settings.</p></article>
-        <article class="card"><div class="icon" aria-hidden="true">⌘</div><h3>Get things done</h3><p>Open apps, manage files, and use computer tools through Neo’s permission controls.</p></article>
-        <article class="card"><div class="icon" aria-hidden="true">✳</div><h3>Make it yours</h3><p>Open focused panels for chat, agents, PC health, gestures, and other available tools.</p></article>
-        <article class="card"><div class="icon" aria-hidden="true">↗</div><h3>Extend with plugins</h3><p>Add supported features while keeping your preferences and credentials on your PC.</p></article>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="live-dot" aria-hidden="true"></i> Your desktop companion</span>
+        <h1 id="hero-title">Make your desktop<br><span class="gradient">work with you.</span></h1>
+        <p class="intro">Talk to NEO, get help from AI, and use practical computer tools from one focused Windows app. You choose what it can access and when.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/Jspark-Makes/Neo/releases/latest">Get NEO for Windows <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/Jspark-Makes/Neo">Explore the source</a>
+        </div>
+        <p class="microcopy">Windows desktop app · Voice wake phrase: “Neo” · Gesture controls are optional</p>
+      </div>
+
+      <div class="visual" role="img" aria-label="Illustration of the NEO desktop companion interface">
+        <div class="visual-grid" aria-hidden="true"></div>
+        <div class="preview" aria-hidden="true">
+          <div class="preview-head">
+            <div class="preview-brand">
+              <svg width="22" height="22" viewBox="0 0 48 48"><path d="M12 37V11c0-3 4-4 6-2l18 24V11" fill="none" stroke="#79dfff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>NEO</span>
+            </div>
+            <span class="preview-status">Desktop companion</span>
+          </div>
+          <div class="preview-body">
+            <svg class="neon-mark" viewBox="0 0 120 120">
+              <defs><linearGradient id="neoGradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#2864d8"/><stop offset=".48" stop-color="#438bfa"/><stop offset=".77" stop-color="#b752dc"/><stop offset="1" stop-color="#79dfff"/></linearGradient></defs>
+              <path d="M25 91V30c0-8 10-12 16-5l47 60V31" fill="none" stroke="#23124e" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M25 91V30c0-8 10-12 16-5l47 60V31" fill="none" stroke="url(#neoGradient)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M25 91V30c0-8 10-12 16-5l47 60V31" fill="none" stroke="#c7f5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+            </svg>
+            <p class="preview-title">Ready when you are.</p>
+            <p class="preview-copy">Voice, chat, and tools from one place.</p>
+            <div class="wave" aria-hidden="true"><i style="--h:12px"></i><i style="--h:22px"></i><i style="--h:17px"></i><i style="--h:29px"></i><i style="--h:15px"></i><i style="--h:25px"></i><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:13px"></i></div>
+          </div>
+          <div class="preview-foot"><span>Local and cloud AI</span><span>Tools you control</span></div>
+        </div>
+        <div class="float-chip" aria-hidden="true">Voice · Chat · Actions</div>
       </div>
     </section>
-    <section id="privacy" class="wrap">
-      <div class="privacy">
-        <div><span class="eyebrow">Control stays with you</span><h2 style="margin-top:14px">Clear choices.<br>Local-first tools.</h2><p>Wake detection and optional gesture recognition run on your device. Cloud AI requests use the provider you configure. Camera access is optional.</p><span class="pill">Wake phrase: Neo</span><span class="pill">Optional gestures</span><span class="pill">Provider settings</span></div>
-        <div class="callout">Neo asks for confirmation before sensitive computer actions. Error reports can be sent to a recipient you configure; they are sanitized before sending. Feedback stays on this PC.</div>
+
+    <section class="wrap section" id="features" aria-labelledby="features-title">
+      <div class="section-head">
+        <span class="label">A capable companion</span>
+        <h2 id="features-title">Useful tools, one simple place.</h2>
+        <p class="section-lead">NEO brings voice and AI together with desktop tools, while keeping settings and permissions visible.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon" aria-hidden="true">◖</div><h3>Speak naturally</h3><p>Use voice or chat to ask questions and give commands. NEO can speak replies when voice output is configured.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">◈</div><h3>Choose your AI</h3><p>Use configured cloud providers when available, or connect an installed Ollama model for local AI.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">⌘</div><h3>Get everyday tasks done</h3><p>Open apps, work with files, and use available computer tools with confirmation for sensitive actions.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">✳</div><h3>Make it yours</h3><p>Open focused panels for chat, agents, PC health, gestures, and other features included in your setup.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">◎</div><h3>Optional gestures</h3><p>Enable hand controls when you want them. Camera use is optional, with mouse and keyboard controls available.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">↻</div><h3>Keep improving</h3><p>Find source code, release notes, and the latest Windows installer in the public GitHub project.</p></article>
       </div>
     </section>
-    <section class="wrap" style="text-align:center;padding-bottom:72px"><h2>Ready to meet Neo?</h2><p class="section-lead" style="margin:0 auto 22px">See the latest Windows build and setup notes in the project releases.</p><a class="button" href="https://github.com/Jspark-Makes/Jarvis/releases">View releases</a></section>
+
+    <section class="wrap section" id="approach" aria-labelledby="approach-title">
+      <div class="section-head">
+        <span class="label">Designed for choice</span>
+        <h2 id="approach-title">Your AI. Your settings. Your call.</h2>
+      </div>
+      <div class="split">
+        <article class="info-card ai">
+          <span class="label">Online or offline</span>
+          <h3>Pick the right path for the task.</h3>
+          <p>Connect cloud AI for supported online features, or use a local Ollama model when one is installed and running. Availability depends on your provider, model, and settings.</p>
+          <div class="tag-row"><span class="tag">Cloud providers</span><span class="tag">Local Ollama</span><span class="tag">Voice and chat</span></div>
+        </article>
+        <article class="info-card control">
+          <span class="label">Privacy and control</span>
+          <h3>Features stay optional.</h3>
+          <p>Camera gestures can be turned off. Provider keys and preferences are configured locally. NEO asks before sensitive computer actions.</p>
+          <div class="tag-row"><span class="tag">Optional camera</span><span class="tag">Local settings</span><span class="tag">Confirm sensitive actions</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="download" aria-labelledby="download-title">
+      <div class="download">
+        <span class="eyebrow"><i class="live-dot" aria-hidden="true"></i> Built for Windows</span>
+        <h2 id="download-title">Meet NEO on your desktop.</h2>
+        <p class="section-lead">Get the latest installer, read the release notes, or explore the source and report an issue on GitHub.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/Jspark-Makes/Neo/releases/latest">View the latest release <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/Jspark-Makes/Neo/issues">Report a problem</a>
+        </div>
+        <p class="microcopy">Check the release notes and requirements before installing.</p>
+      </div>
+    </section>
   </main>
-  <footer class="footer"><div class="wrap footrow"><span>© <span id="year">2026</span> Jspark-Makes · Neo</span><nav class="footlinks" aria-label="Footer"><a href="https://github.com/Jspark-Makes/Jarvis">Source</a><a href="https://github.com/Jspark-Makes/Jarvis/releases">Releases</a><a href="https://github.com/Jspark-Makes/Jarvis/issues">Feedback &amp; issues</a></nav></div></footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>© <span id="year">2026</span> Jspark-Makes · NEO</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://github.com/Jspark-Makes/Neo">Source</a>
+        <a href="https://github.com/Jspark-Makes/Neo/releases">Releases</a>
+        <a href="https://github.com/Jspark-Makes/Neo/issues">Feedback &amp; issues</a>
+      </nav>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>

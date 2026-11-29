@@ -2,10 +2,10 @@
 
 The static product site is in `website/` and is published at:
 
-https://jspark-makes.github.io/Jarvis/
+https://jspark-makes.github.io/Neo/
 
 `.github/workflows/deploy-site.yml` publishes it on changes to `website/` on
-`master`. In the GitHub repository, Pages must use **Settings → Pages → Build
+`main`. In the GitHub repository, Pages must use **Settings → Pages → Build
 and deployment → Source → GitHub Actions**. The workflow's URL is also shown
 in its successful deployment run.
 
