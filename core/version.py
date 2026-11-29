@@ -33,7 +33,7 @@ from dataclasses import dataclass
 # The only place the version is defined. Bump this on every release and the
 # update checker, the UI and the logs all follow.
 APP_NAME        = "Neo"
-APP_VERSION     = "0.1.18"
+APP_VERSION     = "0.1.19"
 
 # Where to look for the newest version. Point this at a GitHub repository's
 # releases endpoint, e.g.

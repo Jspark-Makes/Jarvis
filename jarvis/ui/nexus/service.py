@@ -646,17 +646,21 @@ class _Chat:
             current_provider = ""
             response_started = time.perf_counter()
             first_token_at: float | None = None
+            last_delta_at = 0.0
+            last_delta_text = ""
 
             def on_provider(provider: str, model: str) -> None:
-                nonlocal current_provider
+                nonlocal current_provider, last_delta_at, last_delta_text
                 if current_provider and provider != current_provider:
                     reply_parts.clear()
+                    last_delta_text = ""
+                    last_delta_at = 0.0
                     self._emit("chat.delta", {"text": "", "replace": True})
                 current_provider = provider
                 self._emit("chat.provider", {"provider": provider, "model": model})
 
             def on_token(token: str) -> None:
-                nonlocal first_token_at
+                nonlocal first_token_at, last_delta_at, last_delta_text
                 if first_token_at is None:
                     first_token_at = time.perf_counter()
                     self._emit("performance.response", {
@@ -665,7 +669,13 @@ class _Chat:
                         "total_ms": None,
                     })
                 reply_parts.append(token)
-                self._emit("chat.delta", {"text": "".join(reply_parts)})
+                now = time.perf_counter()
+                # Show the first token immediately, then cap UI refreshes at
+                # 25 Hz instead of rebuilding the full chat bubble per token.
+                if not last_delta_text or now - last_delta_at >= 0.04:
+                    last_delta_text = "".join(reply_parts)
+                    last_delta_at = now
+                    self._emit("chat.delta", {"text": last_delta_text})
 
             from intelligence.types import ChatRequest, Message, RoutingError
             from core.personality import apply as apply_personality
@@ -712,6 +722,8 @@ class _Chat:
                     return {"ok": True, "reply": "", "stopped": True}
                 self._emit("jarvis.state", {"state": "ERROR"})
                 return {"ok": False, "error": "The selected provider returned an empty answer."}
+            if reply != last_delta_text:
+                self._emit("chat.delta", {"text": reply})
             self.history.append({"role": "assistant", "text": reply})
             if current_provider == "gemini":
                 self._gemini_blocked_until = 0.0

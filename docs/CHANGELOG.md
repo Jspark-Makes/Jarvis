@@ -1,5 +1,9 @@
 # JARVIS Changelog
 
+## 2026-11-29 — 0.1.19
+
+- Keep the first streamed answer visible immediately while limiting repeated full-message redraws to 25 per second and flushing the complete answer at the end.
+
 ## 2026-11-29 — 0.1.18
 
 - Rebuilt the floating NEO companion with a hover-revealed glance bar, contextual now-playing display, and a simplified assistant deck.

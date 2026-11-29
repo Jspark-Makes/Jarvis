@@ -74,6 +74,33 @@ class NexusAIRoutingTests(unittest.TestCase):
         self.assertIn(("provider.status", unittest.mock.ANY), events)
         self.assertEqual(chat.provider_status, "OFFLINE — OLLAMA")
 
+    def test_stream_renders_first_token_immediately_and_flushes_complete_reply(self):
+        events = []
+        chat = self._chat(events)
+
+        class TokenBurstRouter:
+            def stream(self, _request, on_token, _stop_event, on_provider):
+                on_provider("ollama", "local")
+                on_token("Quick")
+                first_visible = any(
+                    event == "chat.delta" and data.get("text") == "Quick"
+                    for event, data in events)
+                on_token(" answer")
+                self.first_visible_was_immediate = first_visible
+                return ChatResult("Quick answer", "ollama", "local")
+
+        router = TokenBurstRouter()
+        with patch.object(chat, "_settings_and_preferences",
+                          return_value=(None, {"mode": "automatic"})), \
+                patch.object(chat, "_router", return_value=router):
+            result = chat.send({"text": "hello"})
+
+        self.assertTrue(result["ok"], result)
+        self.assertTrue(router.first_visible_was_immediate)
+        deltas = [data["text"] for event, data in events if event == "chat.delta"]
+        self.assertEqual(deltas[0], "Quick")
+        self.assertEqual(deltas[-1], "Quick answer")
+
     def test_nvidia_manual_mode_selects_the_nvidia_provider(self):
         events = []
         chat = self._chat(events)
