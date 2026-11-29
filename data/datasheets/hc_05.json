@@ -1,0 +1,43 @@
+{
+  "name": "HC-05",
+  "source": "https://components101.com/sites/default/files/component_datasheet/HC-05%20Datasheet.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "VCC": {
+      "function": "Power supply",
+      "voltage": "3.6-6V",
+      "notes": "The breakout board carries a regulator, so 5V is fine on most modules. The bare chip is 3.3V only."
+    },
+    "GND": {
+      "function": "Ground",
+      "voltage": "0V",
+      "notes": "Common ground."
+    },
+    "TXD": {
+      "function": "UART transmit",
+      "voltage": "3.3V logic",
+      "notes": "Module output. Connect to the microcontroller's RXD."
+    },
+    "RXD": {
+      "function": "UART receive",
+      "voltage": "3.3V logic (NOT 5V tolerant)",
+      "notes": "Module input. Connect to the microcontroller's TXD. Key: it is 3.3V logic, so a 5V TX driving it needs a divider on many boards."
+    },
+    "EN": {
+      "function": "Enable / key",
+      "voltage": "3.3V logic",
+      "notes": "Held high enables the module; also used with the STATE pin for AT command mode."
+    },
+    "STATE": {
+      "function": "Connection status",
+      "voltage": "3.3V logic",
+      "notes": "Goes HIGH while a Bluetooth link is established."
+    }
+  },
+  "electrical": {
+    "supply_min_v": 3.6,
+    "supply_max_v": 6.0,
+    "logic_v": 3.3,
+    "notes": "Classic Bluetooth SPP serial module (HC-05 is master/slave capable; the HC-06 is slave-only). It appears to the host as a serial port, so on a microcontroller you talk to it over a UART exactly as you would the USB serial. TXD and RXD are 3.3V logic — a 5V Arduino TX can usually drive RXD directly, but a voltage divider is the safe wiring. Default baud is 38400 for AT commands and often 9600 for data. CRITICAL: never connect the module's RXD to a 5V TX line without checking your board, and never swap TX/RX — cross them (module TX to board RX)."
+  }
+}

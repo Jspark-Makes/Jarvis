@@ -1,0 +1,28 @@
+{
+  "name": "BC547",
+  "source": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "1": {
+      "function": "Collector",
+      "voltage": "n/a",
+      "notes": "TO-92 package: looking at the FLAT face with legs pointing down, pin 1 is on the LEFT."
+    },
+    "2": {
+      "function": "Base",
+      "voltage": "n/a",
+      "notes": "Middle leg. Small current here controls the larger collector-emitter current."
+    },
+    "3": {
+      "function": "Emitter",
+      "voltage": "n/a",
+      "notes": "Right leg. Normally toward the negative rail, via a resistor if driving an LED."
+    }
+  },
+  "electrical": {
+    "vce_max_v": 45,
+    "ic_max_ma": 100,
+    "hfe": 110,
+    "notes": "NPN small-signal transistor. hFE varies 110-800 by grade (BC547A/B/C). Base-emitter turn-on about 0.7 V. Drive the base through a resistor (typ. 1k-10k) - never directly from a GPIO. TO-92 pinout depends on the SIDE you look at; confirm against the flat-face view."
+  }
+}

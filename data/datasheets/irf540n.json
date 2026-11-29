@@ -1,0 +1,29 @@
+{
+  "name": "IRF540N",
+  "source": "https://www.infineon.com/dgdl/irf540n.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "1": {
+      "function": "Gate",
+      "voltage": "drive level dependent",
+      "notes": "With the metal tab facing AWAY and legs pointing down, pin 1 is on the LEFT. The control input."
+    },
+    "2": {
+      "function": "Drain",
+      "voltage": "up to 100V",
+      "notes": "Middle leg, and connected to the metal tab. The switched load side."
+    },
+    "3": {
+      "function": "Source",
+      "voltage": "0V (low side)",
+      "notes": "Right leg. Tied to ground in the usual low-side switching configuration."
+    }
+  },
+  "electrical": {
+    "vds_max_v": 100,
+    "id_max_a": 33,
+    "rds_on_mohm": 44,
+    "vgs_threshold_v": "2-4",
+    "notes": "N-channel power MOSFET, TO-220 package. This is the usual choice for switching a load (motor, LED strip, heater) from a microcontroller. CRITICAL: it is a standard-threshold MOSFET, not a logic-level one — its r_on is specified at 10V gate drive, so from a 3.3V GPIO it will NOT turn on properly and will overheat. Use a logic-level part (e.g. IRLZ44N) for 3.3V drive, or add a gate driver / level shifter. Use a gate resistor (about 100 ohm) and a pull-down (10k) from gate to source so the load stays off while the microcontroller boots. Add a flyback diode across inductive loads. The tab is electrically live (drain) — insulate it from the heatsink if the heatsink is grounded."
+  }
+}

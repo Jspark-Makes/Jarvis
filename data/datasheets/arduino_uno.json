@@ -1,0 +1,105 @@
+{
+  "name": "Arduino Uno",
+  "source": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "5V": {
+      "function": "Regulated 5V supply",
+      "voltage": "5V",
+      "notes": "Output from the on-board regulator when powered by USB or VIN."
+    },
+    "3V3": {
+      "function": "Regulated 3.3V supply",
+      "voltage": "3.3V",
+      "notes": "Output only. Max about 50 mA - do not power a shield from it."
+    },
+    "GND": {
+      "function": "Ground",
+      "voltage": "0V",
+      "notes": "Several GND pins, all common."
+    },
+    "VIN": {
+      "function": "Unregulated input",
+      "voltage": "7-12V",
+      "notes": "Feed 7-12 V here to power the board from an external supply."
+    },
+    "D0": {
+      "function": "Digital 0 / RX",
+      "voltage": "5V logic",
+      "notes": "Serial receive. Disconnect while uploading."
+    },
+    "D1": {
+      "function": "Digital 1 / TX",
+      "voltage": "5V logic",
+      "notes": "Serial transmit. Disconnect while uploading."
+    },
+    "D2": {
+      "function": "Digital 2 / INT0",
+      "voltage": "5V logic",
+      "notes": "External interrupt."
+    },
+    "D3": {
+      "function": "Digital 3 / PWM",
+      "voltage": "5V logic",
+      "notes": "PWM capable."
+    },
+    "D5": {
+      "function": "Digital 5 / PWM",
+      "voltage": "5V logic",
+      "notes": "PWM capable."
+    },
+    "D6": {
+      "function": "Digital 6 / PWM",
+      "voltage": "5V logic",
+      "notes": "PWM capable."
+    },
+    "D9": {
+      "function": "Digital 9 / PWM",
+      "voltage": "5V logic",
+      "notes": "PWM capable."
+    },
+    "D10": {
+      "function": "Digital 10 / SPI SS",
+      "voltage": "5V logic",
+      "notes": "SPI chip select."
+    },
+    "D11": {
+      "function": "Digital 11 / SPI MOSI",
+      "voltage": "5V logic",
+      "notes": "SPI data out."
+    },
+    "D12": {
+      "function": "Digital 12 / SPI MISO",
+      "voltage": "5V logic",
+      "notes": "SPI data in."
+    },
+    "D13": {
+      "function": "Digital 13 / SPI SCK",
+      "voltage": "5V logic",
+      "notes": "SPI clock. Also the on-board LED."
+    },
+    "A0": {
+      "function": "Analog input 0",
+      "voltage": "0-5V",
+      "notes": "10-bit ADC."
+    },
+    "A4": {
+      "function": "Analog 4 / I2C SDA",
+      "voltage": "0-5V",
+      "notes": "I2C data."
+    },
+    "A5": {
+      "function": "Analog 5 / I2C SCL",
+      "voltage": "0-5V",
+      "notes": "I2C clock."
+    }
+  },
+  "electrical": {
+    "supply_min_v": 7.0,
+    "supply_max_v": 12.0,
+    "logic_v": 5.0,
+    "dc_current_per_pin_ma": 20,
+    "dc_current_total_ma": 200,
+    "notes": "5V logic. Unlike the ESP32 these pins ARE 5V tolerant as outputs, but never exceed 40 mA absolute on one pin and 200 mA total. The 3V3 pin is a 50 mA output, not an input."
+  }
+}

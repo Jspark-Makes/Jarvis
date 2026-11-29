@@ -1,5 +1,12 @@
 # JARVIS Changelog
 
+## 2026-11-29 — 0.1.14
+
+- Fix Windows release tests for chat takeover logging, sandbox path handling,
+  credential-independent provider tests, OpenSky fixtures, exit phrases and
+  capability counts.
+- Include the curated component datasheets needed by offline component lookup.
+
 ## 2026-11-28 — 0.1.13
 
 - Include the existing globe and live-data Python modules in source releases;

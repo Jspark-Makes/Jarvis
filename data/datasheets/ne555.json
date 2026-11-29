@@ -1,0 +1,53 @@
+{
+  "name": "NE555",
+  "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "1": {
+      "function": "GND",
+      "voltage": "0V",
+      "notes": "Ground / negative supply."
+    },
+    "2": {
+      "function": "TRIG",
+      "voltage": "0.3-1.7V",
+      "notes": "Trigger input. Falling edge below 1/3 Vcc starts the timing cycle. Active LOW."
+    },
+    "3": {
+      "function": "OUT",
+      "voltage": "0-4.8V",
+      "notes": "Output. Swings near GND to near Vcc - can source/sink about 200 mA."
+    },
+    "4": {
+      "function": "RESET",
+      "voltage": "0-4.5V",
+      "notes": "Active LOW master reset. Tie to Vcc when unused, do NOT leave floating."
+    },
+    "5": {
+      "function": "CONT",
+      "voltage": "2/3 Vcc",
+      "notes": "Control voltage. Normally 0.01 uF to GND; setting it overrides the timing thresholds."
+    },
+    "6": {
+      "function": "THRES",
+      "voltage": "0.3-4.5V",
+      "notes": "Threshold input. Rising edge above 2/3 Vcc ends the timing cycle."
+    },
+    "7": {
+      "function": "DISCH",
+      "voltage": "0-4.8V",
+      "notes": "Discharge. Open collector - pulls the timing capacitor to GND."
+    },
+    "8": {
+      "function": "Vcc",
+      "voltage": "4.5-16V",
+      "notes": "Positive supply. Bypass with 0.01 uF to GND."
+    }
+  },
+  "electrical": {
+    "supply_min_v": 4.5,
+    "supply_max_v": 16.0,
+    "output_current_ma": 200,
+    "notes": "DIP-8, pin 1 is normally marked by a dot or notch. Standard 555 pinout; the CMOS TLC555 uses the same pin arrangement."
+  }
+}

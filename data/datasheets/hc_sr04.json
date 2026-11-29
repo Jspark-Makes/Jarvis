@@ -1,0 +1,33 @@
+{
+  "name": "HC-SR04",
+  "source": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "VCC": {
+      "function": "Power supply",
+      "voltage": "5V",
+      "notes": "Requires a 5V supply. At 3.3V it is unreliable or does not run at all."
+    },
+    "TRIG": {
+      "function": "Trigger input",
+      "voltage": "5V logic",
+      "notes": "Send a 10 microsecond HIGH pulse here to start a measurement."
+    },
+    "ECHO": {
+      "function": "Echo output",
+      "voltage": "5V logic",
+      "notes": "Goes HIGH for the round-trip time. OUTPUTS 5V — see the divider warning below."
+    },
+    "GND": {
+      "function": "Ground",
+      "voltage": "0V",
+      "notes": "Common ground."
+    }
+  },
+  "electrical": {
+    "supply_v": 5.0,
+    "logic_v": 5.0,
+    "range_cm": "2-400",
+    "notes": "Ultrasonic distance sensor. IMPORTANT: it is a 5V device. Its ECHO pin drives a 5V output, which can DAMAGE a 3.3V microcontroller such as an ESP32 or a 3.3V-only board. Use a voltage divider on ECHO — e.g. 1k from ECHO to the GPIO and 2k from the GPIO to ground — so the input sees about 3.3V. TRIG is a 5V-level input but most 3.3V boards tolerate driving it directly; a level shifter is the safe choice. Distance in cm is roughly the echo pulse width in microseconds divided by 58."
+  }
+}

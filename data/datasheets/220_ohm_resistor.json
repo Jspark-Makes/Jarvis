@@ -1,0 +1,23 @@
+{
+  "name": "220 ohm resistor",
+  "source": "https://www.vishay.com/docs/28729/rsquare.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "1": {
+      "function": "Terminal 1",
+      "voltage": "n/a",
+      "notes": "No polarity - a resistor can be fitted either way round."
+    },
+    "2": {
+      "function": "Terminal 2",
+      "voltage": "n/a",
+      "notes": "No polarity - a resistor can be fitted either way round."
+    }
+  },
+  "electrical": {
+    "resistance_ohm": 220,
+    "power_w": 0.25,
+    "tolerance_pct": 5,
+    "notes": "Common LED series resistor. Colour code for 220 ohm 5%: red-red-brown-gold. Power dissipated = I^2 * R, so at 20 mA that is 0.088 W - comfortably inside a 1/4 W part. Current at 5 V across it = 5/220 = 23 mA."
+  }
+}

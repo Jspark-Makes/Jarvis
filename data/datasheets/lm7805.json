@@ -1,0 +1,29 @@
+{
+  "name": "LM7805",
+  "source": "https://www.ti.com/lit/ds/symlink/lm340.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "1": {
+      "function": "INPUT",
+      "voltage": "7-35V",
+      "notes": "With the FLAT metal face towards you and legs pointing down, pin 1 is on the LEFT. Feed the unregulated supply here."
+    },
+    "2": {
+      "function": "GROUND",
+      "voltage": "0V",
+      "notes": "Middle leg. Common ground."
+    },
+    "3": {
+      "function": "OUTPUT",
+      "voltage": "5V regulated",
+      "notes": "Right leg. The regulated 5V output."
+    }
+  },
+  "electrical": {
+    "output_v": 5.0,
+    "input_min_v": 7.0,
+    "input_max_v": 35.0,
+    "output_current_a": 1.5,
+    "notes": "Classic TO-220 linear 5V regulator. IMPORTANT pinout note: the lead order is IN / GND / OUT, which is NOT the same as the pinout of the LM317 or of many clones — always confirm from the flat-face view. It needs about 2V of headroom (so at least 7V in for a clean 5V out) and wastes the difference as HEAT: dropping 12V to 5V at 1A dissipates 7W and needs a heatsink. Recommended capacitors: 0.33 uF on the input and 0.1 uF on the output for stability."
+  }
+}

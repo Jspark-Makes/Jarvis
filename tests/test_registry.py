@@ -91,14 +91,14 @@ class CacheAndPayloadTests(unittest.TestCase):
         json.dumps(payload)
         self.assertIn("summary", payload)
         self.assertIn("capabilities", payload)
-        self.assertEqual(len(payload["capabilities"]), 74)
+        self.assertEqual(len(payload["capabilities"]), registry.EXPECTED_TOTAL)
         item = payload["capabilities"][0]
         for key in ("id", "name", "status", "status_label", "where", "evidence", "notes"):
             self.assertIn(key, item)
 
     def test_status_line_reads_like_a_sentence(self):
         line = registry.status_line()
-        self.assertIn("74 capabilities", line)
+        self.assertIn(f"{registry.EXPECTED_TOTAL} capabilities", line)
         self.assertIn("%", line)
 
 

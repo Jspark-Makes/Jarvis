@@ -89,6 +89,7 @@ class OpenSkyCase(unittest.TestCase):
     def use(self, states, token_status=200):
         session = FakeSession(states, token_status=token_status)
         patches = [
+            patch.object(opensky, "credentials", return_value=("test-id", "test-secret")),
             patch.object(opensky.requests, "post", session.post),
             patch.object(opensky.requests, "get", session.get),
         ]
@@ -221,7 +222,8 @@ class FeedTests(OpenSkyCase):
         def get(url, **kw):
             return FakeResponse({}, status=401)
 
-        with patch.object(opensky.requests, "get", get):
+        with patch.object(opensky, "credentials", return_value=("test-id", "test-secret")), \
+                patch.object(opensky.requests, "get", get):
             with self.assertRaises(opensky.OpenSkyError):
                 opensky.fetch_states()
         self.assertIsNone(opensky._token["value"])
@@ -323,7 +325,8 @@ class RateTests(OpenSkyCase):
                                 headers={"X-Rate-Limit-Retry-After-Seconds": "42"})
 
         with patch.object(opensky.requests, "get", get):
-            with patch.object(opensky.requests, "post",
+            with patch.object(opensky, "credentials", return_value=("test-id", "test-secret")), \
+                    patch.object(opensky.requests, "post",
                               FakeSession([]).post):
                 with self.assertRaises(opensky.OpenSkyError) as ctx:
                     opensky.fetch_states(use_cache=False)

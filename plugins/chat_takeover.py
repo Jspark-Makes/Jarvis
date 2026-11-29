@@ -601,6 +601,8 @@ def _takeover_loop(user_instruction: str, duration_s: float, player,
                         sent.append(part)
                         _state["exchanges"].append(("", part))
                     if sent:
+                        for part in sent:
+                            _log(f"CHAT_SENT: {part}")
                         last_burst = verdict
                         recent_replies.append(" / ".join(sent))
                         del recent_replies[:-3]   # remember the last 3 bursts

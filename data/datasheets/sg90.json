@@ -1,0 +1,28 @@
+{
+  "name": "SG90",
+  "source": "http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "1": {
+      "function": "Ground",
+      "voltage": "0V",
+      "notes": "The BROWN wire. Connect to common ground."
+    },
+    "2": {
+      "function": "Power",
+      "voltage": "4.8-6V",
+      "notes": "The RED wire. Needs a supply able to deliver the stall current (hundreds of mA) — do NOT power it from a microcontroller 5V pin."
+    },
+    "3": {
+      "function": "PWM signal",
+      "voltage": "3.3-5V logic",
+      "notes": "The ORANGE (or yellow/white) wire. A 50 Hz PWM signal; about 1 ms pulse = one end of travel, 1.5 ms = centre, 2 ms = the other end."
+    }
+  },
+  "electrical": {
+    "supply_min_v": 4.8,
+    "supply_max_v": 6.0,
+    "torque_kgcm": 1.8,
+    "notes": "Micro hobby servo, roughly 180 degrees of travel. Wire colours are the usual convention, but confirm them: some clones swap power and ground. IMPORTANT: never power a servo from the microcontroller's 5V/3V3 pin — the current spikes during motion brown out the board and cause random resets. Use a separate supply with a COMMON GROUND to the microcontroller. A decoupling capacitor (100-470 uF) across the servo supply helps. Driving without a common ground produces jitter or no movement."
+  }
+}

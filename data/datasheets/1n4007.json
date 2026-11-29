@@ -1,0 +1,23 @@
+{
+  "name": "1N4007",
+  "source": "https://www.vishay.com/docs/88503/1n4001.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "A": {
+      "function": "Anode",
+      "voltage": "n/a",
+      "notes": "The end WITHOUT the band. Current flows anode -> cathode."
+    },
+    "K": {
+      "function": "Cathode",
+      "voltage": "n/a",
+      "notes": "The end WITH the painted band. Connect toward the more negative side."
+    }
+  },
+  "electrical": {
+    "forward_current_a": 1.0,
+    "peak_reverse_voltage_v": 1000,
+    "forward_voltage_v": 1.1,
+    "notes": "General purpose rectifier. 1 A average, 1000 V repetitive reverse voltage. Forward drop about 0.7 V at low current, 1.1 V at 1 A."
+  }
+}

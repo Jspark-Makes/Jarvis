@@ -1,0 +1,138 @@
+{
+  "name": "ESP32 DevKitC",
+  "source": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "3V3": {
+      "function": "Regulated 3.3V output / input",
+      "voltage": "3.3V",
+      "notes": "On-board regulator output. Can source limited current to small external parts. Do NOT feed 5V here."
+    },
+    "GND": {
+      "function": "Ground",
+      "voltage": "0V",
+      "notes": "Two GND pins on most DevKitC boards. Common ground for everything."
+    },
+    "5V": {
+      "function": "5V from USB",
+      "voltage": "5V",
+      "notes": "Connected to the USB 5V rail when powered over USB. Useful for powering 5V sensors, but NOT a logic level — the ESP32 GPIO are 3.3V."
+    },
+    "EN": {
+      "function": "Enable / reset",
+      "voltage": "3.3V logic",
+      "notes": "Held high via onboard pull-up for normal operation. Pulling it low resets the chip."
+    },
+    "IO0": {
+      "function": "GPIO / boot mode strap",
+      "voltage": "3.3V logic",
+      "notes": "The BOOT button. Held low at reset puts the chip in download/flash mode. Has an onboard pull-up."
+    },
+    "IO2": {
+      "function": "GPIO / onboard LED",
+      "voltage": "3.3V logic",
+      "notes": "Many DevKitC boards wire the blue onboard LED here. Must be high or floating at boot."
+    },
+    "IO4": {
+      "function": "GPIO / ADC2 channel",
+      "voltage": "3.3V logic",
+      "notes": "General purpose I/O."
+    },
+    "IO5": {
+      "function": "GPIO / VSPI CS / strap",
+      "voltage": "3.3V logic",
+      "notes": "Strap pin with internal pull-up; outputs a PWM/clock pulse at boot, so avoid it for sensitive inputs."
+    },
+    "IO12": {
+      "function": "GPIO / HSPI MISO / strap",
+      "voltage": "3.3V logic",
+      "notes": "Strap pin — must be LOW at boot (flash voltage select). Pulling it high at boot can stop the board booting."
+    },
+    "IO13": {
+      "function": "GPIO / HSPI MOSI",
+      "voltage": "3.3V logic",
+      "notes": "General purpose I/O."
+    },
+    "IO14": {
+      "function": "GPIO / HSPI CLK",
+      "voltage": "3.3V logic",
+      "notes": "General purpose I/O; outputs a pulse at boot."
+    },
+    "IO15": {
+      "function": "GPIO / HSPI CS / strap",
+      "voltage": "3.3V logic",
+      "notes": "Strap pin — must be HIGH at boot. Has internal pull-up."
+    },
+    "IO18": {
+      "function": "GPIO / VSPI SCK",
+      "voltage": "3.3V logic",
+      "notes": "General purpose I/O."
+    },
+    "IO19": {
+      "function": "GPIO / VSPI MISO",
+      "voltage": "3.3V logic",
+      "notes": "General purpose I/O."
+    },
+    "IO21": {
+      "function": "GPIO / default I2C SDA",
+      "voltage": "3.3V logic",
+      "notes": "Conventional SDA pin for the default Wire library."
+    },
+    "IO22": {
+      "function": "GPIO / default I2C SCL",
+      "voltage": "3.3V logic",
+      "notes": "Conventional SCL pin for the default Wire library."
+    },
+    "IO23": {
+      "function": "GPIO / VSPI MOSI",
+      "voltage": "3.3V logic",
+      "notes": "General purpose I/O."
+    },
+    "IO25": {
+      "function": "GPIO / DAC1 / ADC2",
+      "voltage": "3.3V logic",
+      "notes": "One of two true analog OUTPUT pins (DAC)."
+    },
+    "IO26": {
+      "function": "GPIO / DAC2 / ADC2",
+      "voltage": "3.3V logic",
+      "notes": "The second true analog OUTPUT pin (DAC)."
+    },
+    "IO32": {
+      "function": "GPIO / ADC1 / touch",
+      "voltage": "3.3V logic",
+      "notes": "ADC1 channel — usable while Wi-Fi is active (ADC2 is not)."
+    },
+    "IO33": {
+      "function": "GPIO / ADC1 / touch",
+      "voltage": "3.3V logic",
+      "notes": "ADC1 channel."
+    },
+    "IO34": {
+      "function": "GPIO / ADC1 (INPUT ONLY)",
+      "voltage": "3.3V logic",
+      "notes": "INPUT ONLY — has no output driver. Cannot drive an LED or be used as an output."
+    },
+    "IO35": {
+      "function": "GPIO / ADC1 (INPUT ONLY)",
+      "voltage": "3.3V logic",
+      "notes": "INPUT ONLY — no output driver."
+    },
+    "TXD0": {
+      "function": "UART0 TX",
+      "voltage": "3.3V logic",
+      "notes": "Serial console output; shared with the USB-serial chip."
+    },
+    "RXD0": {
+      "function": "UART0 RX",
+      "voltage": "3.3V logic",
+      "notes": "Serial console input; shared with the USB-serial chip."
+    }
+  },
+  "electrical": {
+    "supply_min_v": 3.0,
+    "supply_max_v": 3.6,
+    "logic_v": 3.3,
+    "notes": "ESP32-WROOM-32 based development board. All GPIO are 3.3V and are NOT 5V tolerant — apply 5V to an input and you damage the chip. Pull-ups/pull-downs are available in software on most pins. Pins 34-39 are input-only. ADC2 pins do not work while Wi-Fi is enabled, so prefer ADC1 (32-39) for analog reads in connected projects. Power the board from USB 5V or 3.3V on the 3V3 pin; never both at once."
+  }
+}

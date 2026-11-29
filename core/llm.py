@@ -241,7 +241,7 @@ def describe() -> str:
                 return "Gemini is not configured; NVIDIA NIM is tried before local fallback."
         except Exception:
             pass
-        return "No Gemini key configured — deterministic fallback only."
+        return "Gemini is not configured (no API key); deterministic fallback only."
     if _quota_exhausted:
         try:
             from core.secrets import has

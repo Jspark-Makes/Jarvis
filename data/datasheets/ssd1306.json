@@ -1,0 +1,48 @@
+{
+  "name": "SSD1306",
+  "source": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "GND": {
+      "function": "Ground",
+      "voltage": "0V",
+      "notes": "Common ground."
+    },
+    "VCC": {
+      "function": "Power supply",
+      "voltage": "3.3-5V",
+      "notes": "Most modules carry an onboard regulator and accept 3.3-5V; bare panels are 3.3V only."
+    },
+    "SCL": {
+      "function": "I2C clock",
+      "voltage": "3.3-5V logic",
+      "notes": "Serial clock. On an ESP32 the default is typically IO22."
+    },
+    "SDA": {
+      "function": "I2C data",
+      "voltage": "3.3-5V logic",
+      "notes": "Serial data. On an ESP32 the default is typically IO21."
+    },
+    "RES": {
+      "function": "Reset",
+      "voltage": "3.3V logic",
+      "notes": "Reset line on 7-pin modules. Held high normally."
+    },
+    "DC": {
+      "function": "Data/command select",
+      "voltage": "3.3V logic",
+      "notes": "SPI variants only: low = command, high = data."
+    },
+    "CS": {
+      "function": "Chip select",
+      "voltage": "3.3V logic",
+      "notes": "SPI variants only."
+    }
+  },
+  "electrical": {
+    "supply_min_v": 3.3,
+    "supply_max_v": 5.0,
+    "resolution": "128x64",
+    "notes": "Monochrome OLED display controller, usually sold as a 128x64 module. Two wiring variants exist: a 4-pin I2C module (GND/VCC/SCL/SDA) and a 7-pin SPI module (adds RES/DC/CS). They are NOT interchangeable — check the pin count before wiring. The I2C address is commonly 0x3C, sometimes 0x3D. I2C pins are open-drain, so the module relies on pull-ups, which most boards include; if the display stays blank, run an I2C address scanner first."
+  }
+}

@@ -5,12 +5,12 @@ from __future__ import annotations
 import re
 
 _GOODBYE = re.compile(
-    r"^(?:(?:hey\s+)?neo[\s,:-]+)?"
-    r"(?:goodbye|good-bye|bye(?:\s+(?:now|for now))?|good night|"
+    r"^(?:(?:hey\s+)?(?:neo|jarvis)[\s,:-]+)?"
+    r"(?:goodbye|good-bye|bye(?:\s+(?:now|for now))?|good\s*night|"
     r"see you(?:\s+later)?|that's all|that is all|"
     r"i(?:'m| am) leaving|i have to go|"
-    r"close neo|shut down neo|exit neo)"
-    r"(?:[\s,:-]+neo)?[.!?]*$",
+    r"close\s+(?:neo|jarvis)|shut down\s+(?:neo|jarvis)|exit\s+(?:neo|jarvis))"
+    r"(?:[\s,:-]+(?:neo|jarvis))?[.!?]*$",
     re.IGNORECASE,
 )
 

@@ -1,0 +1,30 @@
+{
+  "name": "AMS1117-3.3",
+  "source": "https://www.advanced-monolithic.com/pdf/ds1117.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "GND": {
+      "function": "Ground / ADJ",
+      "voltage": "0V",
+      "notes": "Common ground. Connected to the tab on the SOT-223 package."
+    },
+    "VOUT": {
+      "function": "Regulated output",
+      "voltage": "3.3V",
+      "notes": "Fixed 3.3 V output. Needs an output capacitor, see electrical notes."
+    },
+    "VIN": {
+      "function": "Input supply",
+      "voltage": "4.75-15V",
+      "notes": "Unregulated input. Must stay at least ~1.1 V above the output (dropout)."
+    }
+  },
+  "electrical": {
+    "output_v": 3.3,
+    "input_min_v": 4.75,
+    "input_max_v": 15.0,
+    "dropout_v": 1.1,
+    "max_current_a": 1.0,
+    "notes": "Low-dropout linear regulator. Requires a 10 uF tantalum (or 22 uF electrolytic) on the INPUT and a 22 uF on the OUTPUT for stability - it can oscillate without them. Dissipates (Vin - 3.3) * I as heat, so it runs hot from 5 V at high current."
+  }
+}

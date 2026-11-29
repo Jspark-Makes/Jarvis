@@ -1,0 +1,22 @@
+{
+  "name": "5mm LED",
+  "source": "https://www.vishay.com/docs/83010/tlhg420.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "A": {
+      "function": "Anode",
+      "voltage": "n/a",
+      "notes": "The LONGER leg. Connect toward the positive side, through a series resistor."
+    },
+    "K": {
+      "function": "Cathode",
+      "voltage": "n/a",
+      "notes": "The SHORTER leg, on the flat side of the rim. Connect toward ground."
+    }
+  },
+  "electrical": {
+    "forward_voltage_v": 2.0,
+    "forward_current_ma": 20,
+    "notes": "Forward voltage depends on colour: roughly 1.8-2.2 V red/orange/yellow, 3.0-3.4 V blue/white/green. ALWAYS use a series resistor - an LED driven directly from 3.3 V or 5 V will draw excessive current and fail. Resistor = (Vsupply - Vf) / 0.02, e.g. 5V red: (5-2)/0.02 = 150 ohm (use 220 ohm for margin)."
+  }
+}

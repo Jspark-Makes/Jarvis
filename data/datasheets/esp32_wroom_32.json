@@ -1,0 +1,93 @@
+{
+  "name": "ESP32-WROOM-32",
+  "source": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "3V3": {
+      "function": "Power supply input",
+      "voltage": "3.3V",
+      "notes": "Regulated 3.3V only. Do NOT feed 5V here."
+    },
+    "GND": {
+      "function": "Ground",
+      "voltage": "0V",
+      "notes": "Common ground."
+    },
+    "EN": {
+      "function": "Chip enable / reset",
+      "voltage": "3.3V logic",
+      "notes": "Pull high to run; typically 10k to 3V3."
+    },
+    "IO0": {
+      "function": "GPIO / boot strap",
+      "voltage": "3.3V logic",
+      "notes": "Low at boot = flash mode; has internal pull-up."
+    },
+    "IO2": {
+      "function": "GPIO / bootstrap",
+      "voltage": "3.3V logic",
+      "notes": "Must be high or floating at boot."
+    },
+    "IO4": {
+      "function": "GPIO / ADC",
+      "voltage": "3.3V logic",
+      "notes": "General purpose."
+    },
+    "IO5": {
+      "function": "GPIO / VSPI CS",
+      "voltage": "3.3V logic",
+      "notes": "Strap pin; has internal pull-up."
+    },
+    "IO12": {
+      "function": "GPIO / HSPI MISO",
+      "voltage": "3.3V logic",
+      "notes": "Strap pin — must be low at boot (flash voltage select)."
+    },
+    "IO13": {
+      "function": "GPIO / HSPI MOSI",
+      "voltage": "3.3V logic",
+      "notes": "General purpose."
+    },
+    "IO18": {
+      "function": "GPIO / VSPI SCK",
+      "voltage": "3.3V logic",
+      "notes": "General purpose."
+    },
+    "IO19": {
+      "function": "GPIO / VSPI MISO",
+      "voltage": "3.3V logic",
+      "notes": "General purpose."
+    },
+    "IO21": {
+      "function": "GPIO / I2C SDA",
+      "voltage": "3.3V logic",
+      "notes": "Default I2C data."
+    },
+    "IO22": {
+      "function": "GPIO / I2C SCL",
+      "voltage": "3.3V logic",
+      "notes": "Default I2C clock."
+    },
+    "IO23": {
+      "function": "GPIO / VSPI MOSI",
+      "voltage": "3.3V logic",
+      "notes": "General purpose."
+    },
+    "TXD0": {
+      "function": "UART0 TX",
+      "voltage": "3.3V logic",
+      "notes": "Serial console output."
+    },
+    "RXD0": {
+      "function": "UART0 RX",
+      "voltage": "3.3V logic",
+      "notes": "Serial console input."
+    }
+  },
+  "electrical": {
+    "supply_min_v": 3.0,
+    "supply_max_v": 3.6,
+    "logic_v": 3.3,
+    "notes": "All GPIO are 3.3V logic and NOT 5V tolerant."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "1N5819",
+  "source": "https://www.vishay.com/docs/88526/1n5817.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "A": {
+      "function": "Anode",
+      "voltage": "n/a",
+      "notes": "The end WITHOUT the band."
+    },
+    "K": {
+      "function": "Cathode",
+      "voltage": "n/a",
+      "notes": "The end WITH the band. Stripe marks the cathode."
+    }
+  },
+  "electrical": {
+    "forward_voltage_v": 0.32,
+    "forward_current_a": 1,
+    "reverse_voltage_v": 40,
+    "notes": "Schottky rectifier, DO-41 package. Its low forward drop (about 0.32 V, versus 0.7 V for a normal silicon diode) makes it the usual choice for reverse-polarity protection and for OR-ing power rails where the volt of loss matters. 1 A average forward current, 40 V reverse. Schottky diodes have higher reverse leakage than standard silicon."
+  }
+}

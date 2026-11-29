@@ -1,0 +1,58 @@
+{
+  "name": "L293D",
+  "source": "https://www.ti.com/lit/ds/symlink/l293.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "1": {
+      "function": "Enable 1 (EN1)",
+      "voltage": "3.3-5V logic",
+      "notes": "Pin 1. Enables motor driver channels 1 and 2. PWM here to control speed. Must be HIGH for those channels to run."
+    },
+    "2": {
+      "function": "Input 1 (IN1)",
+      "voltage": "3.3-5V logic",
+      "notes": "Pin 2. Direction control for channel 1."
+    },
+    "3": {
+      "function": "Output 1 (OUT1)",
+      "voltage": "motor supply",
+      "notes": "Pin 3. Connect to motor 1 terminal A."
+    },
+    "4": {
+      "function": "Ground",
+      "voltage": "0V",
+      "notes": "Pins 4, 5, 12, 13 are all GND."
+    },
+    "8": {
+      "function": "VCC2 (motor supply)",
+      "voltage": "4.5-36V",
+      "notes": "Pin 8. The MOTOR supply — separate from the logic supply. This is the pin that powers the motors."
+    },
+    "9": {
+      "function": "Enable 2 (EN2)",
+      "voltage": "3.3-5V logic",
+      "notes": "Pin 9. Enables channels 3 and 4."
+    },
+    "10": {
+      "function": "Input 3 (IN3)",
+      "voltage": "3.3-5V logic",
+      "notes": "Pin 10. Direction control for channel 3."
+    },
+    "15": {
+      "function": "Input 4 (IN4)",
+      "voltage": "3.3-5V logic",
+      "notes": "Pin 15. Direction control for channel 4."
+    },
+    "16": {
+      "function": "VCC1 (logic supply)",
+      "voltage": "4.5-5V",
+      "notes": "Pin 16. The LOGIC supply, kept separate from VCC2 so motor noise does not reset the logic."
+    }
+  },
+  "electrical": {
+    "logic_v": "4.5-5",
+    "motor_v": "4.5-36",
+    "current_per_channel_ma": 600,
+    "notes": "Dual H-bridge motor driver, 16-pin DIP, drives two DC motors or one stepper. Each channel controls one motor: set the two input pins opposite for forward/reverse, and PWM the enable pin for speed. It has TWO separate supplies that must BOTH be connected: VCC1 (pin 16, logic, usually 5V) and VCC2 (pin 8, motors). Leaving VCC2 unconnected is the most common reason the motors do not move even though the logic works. The chip includes internal flyback diodes, so no external ones are needed for motors. Do not let a 3.3V board drive a 5V motor supply directly without checking the modules' level shifting; the inputs are TTL and usually tolerate 3.3V."
+  }
+}

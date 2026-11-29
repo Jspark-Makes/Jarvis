@@ -1,0 +1,23 @@
+{
+  "name": "1N4148",
+  "source": "https://www.vishay.com/docs/81857/1n4148.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "A": {
+      "function": "Anode",
+      "voltage": "n/a",
+      "notes": "The end WITHOUT the black band. Current flows anode to cathode when forward biased."
+    },
+    "K": {
+      "function": "Cathode",
+      "voltage": "n/a",
+      "notes": "The end WITH the black band. This is the striped end — the stripe marks the cathode."
+    }
+  },
+  "electrical": {
+    "forward_voltage_v": 0.72,
+    "forward_current_ma": 200,
+    "reverse_voltage_v": 75,
+    "notes": "Small-signal silicon switching diode, DO-35 glass package. Forward drop about 0.7 V at 10 mA. Conducts only anode-to-cathode; reverse-biased it blocks up to 75 V. Commonly used for flyback protection across relay/inductive loads and for signal steering. Ratings are 200 mA continuous, 75 V reverse."
+  }
+}

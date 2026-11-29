@@ -1,0 +1,34 @@
+{
+  "name": "DHT11",
+  "source": "https://www.mouser.com/datasheet/2/758/DHT11-Technical-Data-Sheet-Translated-Version-1143054.pdf",
+  "verified": "2026-01-01",
+  "pins": {
+    "1": {
+      "function": "VCC",
+      "voltage": "3.3-5V",
+      "notes": "With the grille facing you and legs pointing down, pin 1 is on the LEFT. Power it here."
+    },
+    "2": {
+      "function": "DATA",
+      "voltage": "3.3/5V logic",
+      "notes": "Single-wire data. Needs a pull-up resistor, typically 4.7k-10k, from DATA to VCC."
+    },
+    "3": {
+      "function": "Not connected",
+      "voltage": "n/a",
+      "notes": "No internal connection. Leave it unconnected."
+    },
+    "4": {
+      "function": "GND",
+      "voltage": "0V",
+      "notes": "Right-hand leg. Common ground."
+    }
+  },
+  "electrical": {
+    "supply_min_v": 3.3,
+    "supply_max_v": 5.0,
+    "humidity_pct": "20-90",
+    "temp_c": "0-50",
+    "notes": "Low-cost temperature and humidity sensor using a proprietary one-wire protocol (NOT I2C, despite looking similar). Humidity accuracy is about +/-5% and temperature about +/-2 C, so it suits indicating conditions, not precision logging. Reading it faster than about once every 1-2 seconds returns stale values. Use the DHT11/DHT library rather than hand-rolling the timing, which is sensitive."
+  }
+}

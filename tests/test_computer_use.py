@@ -223,8 +223,12 @@ class PlannerTests(SandboxCase):
         # on Windows and avoid backslash escaping inside the template).
         # Windows paths are case-insensitive; the sandbox temp directory may
         # differ in casing between Path and the string emitted by the planner.
-        self.assertIn(str(self.shared).replace("\\", "/").casefold(), code.casefold())
-        self.assertIn((str(self.shared / "Invoice")).replace("\\", "/").casefold(), code.casefold())
+        # The Windows runner may resolve its 8.3 temp alias to the long user
+        # folder name. Compare the canonical path the sandbox itself uses.
+        root = sandbox.allowed_roots()[0].as_posix().casefold()
+        self.assertIn(root, code.casefold())
+        self.assertIn((sandbox.allowed_roots()[0] / "Invoice").as_posix().casefold(),
+                      code.casefold())
 
     def test_no_shared_folder_is_a_plan_error(self):
         sandbox.save_config({"folders": [], "always_allow": []})
@@ -465,25 +469,21 @@ class LlmProviderTests(unittest.TestCase):
     """core/llm.py: the provider every model-driven feature falls back from."""
 
     def test_project_config_is_found_from_this_file(self):
-        """parents[1], not parents[2]: this file is core/llm.py.
-
-        The key itself now lives in .env (core/secrets.py), so this checks that
-        the project root is resolved correctly and that the credential resolves
-        through the one shared resolver — not that the tracked JSON holds it.
-        """
+        """Project root is correct without requiring a private keys file."""
         from pathlib import Path
 
         from core import llm, secrets
 
         root = Path(llm.__file__).resolve().parents[1]
-        self.assertTrue((root / 'config' / 'api_keys.json').exists(), str(root))
+        self.assertTrue((root / 'config').is_dir(), str(root))
         self.assertEqual(secrets._PROJECT_ROOT, root)
 
     def test_key_is_read_when_present(self):
         from core import llm
 
-        self.assertTrue(llm.available())
-        self.assertTrue(llm._api_key())
+        with patch('core.secrets.get', return_value='test-key'):
+            self.assertTrue(llm.available())
+            self.assertEqual(llm._api_key(), 'test-key')
 
     def test_a_missing_key_disables_it_cleanly(self):
         from core import llm
@@ -516,7 +516,9 @@ class LlmProviderTests(unittest.TestCase):
         class FakeClient:
             models = FakeModels()
 
-        with patch('google.genai.Client', return_value=FakeClient()):
+        with patch.object(llm, '_api_key', return_value='test-key'), \
+                patch.object(llm, '_nvidia_fallback', return_value=None), \
+                patch('google.genai.Client', return_value=FakeClient()):
             text = llm.ask('hi')
         self.assertEqual(text, 'ok from fallback')
         self.assertEqual(calls, [llm.MODELS[0], llm.MODELS[1]])
@@ -533,7 +535,8 @@ class LlmProviderTests(unittest.TestCase):
                 raise RuntimeError('quota')
 
         client = type('C', (), {'models': Boom()})()
-        with patch('google.genai.Client', return_value=client), \
+        with patch.object(llm, '_api_key', return_value='test-key'), \
+                patch('google.genai.Client', return_value=client), \
                 patch.object(llm, '_nvidia_fallback', return_value=None):
             self.assertIsNone(llm.ask('hi'))
 
