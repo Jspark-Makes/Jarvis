@@ -38,7 +38,7 @@ QML = BASE / "island.qml"
 
 # -------------------------------------------------------------- constants
 MINI_W, MINI_H = 68, 68
-PILL_W, PILL_H = 300, 72
+PILL_W, PILL_H = 408, 76
 COMPACT_W, COMPACT_H = 420, 520
 EXPAND_W, EXPAND_H = COMPACT_W, COMPACT_H
 NOTIF_H = 112
@@ -646,6 +646,12 @@ class IslandBridge(QObject):
         if s:
             s.toggle_expanded()
 
+    @Slot(bool)
+    def hoverCompact(self, entered: bool) -> None:            # noqa: N802
+        s = self._shell()
+        if s:
+            s.hover_compact(bool(entered))
+
     @Slot()
     def collapse(self) -> None:
         s = self._shell()
@@ -819,6 +825,11 @@ class IslandShell:
         self._anim: QPropertyAnimation | None = None
         self._morph_notification = False
         self._target_state = MINI
+        self._hover_compact = False
+        self._hover_collapse_timer = QTimer()
+        self._hover_collapse_timer.setSingleShot(True)
+        self._hover_collapse_timer.setInterval(320)
+        self._hover_collapse_timer.timeout.connect(self._collapse_hover_pill)
         self._music_auto_pill = False
         self._built = False
         self._panels: dict = {}
@@ -1090,6 +1101,8 @@ class IslandShell:
             self._build()
 
     def hide(self) -> None:
+        self._hover_collapse_timer.stop()
+        self._hover_compact = False
         if self._anim is not None and \
                 self._anim.state() == QPropertyAnimation.State.Running:
             self._anim.stop()
@@ -1264,13 +1277,33 @@ class IslandShell:
             self.hide()
 
     def toggle_expanded(self) -> None:
+        self._hover_collapse_timer.stop()
+        self._hover_compact = False
         if self.bridge.musicOpen:
             self.bridge.set_music_open(False)
             self.set_companion_state(PILL)
             return
-        current = self.bridge.companionState
+        current = (self._target_state if self._anim is not None and
+                   self._anim.state() == QPropertyAnimation.State.Running
+                   else self.bridge.companionState)
         self.set_companion_state(PILL if current == MINI else
                                  COMPACT if current == PILL else PILL)
+
+    def hover_compact(self, entered: bool) -> None:
+        """Let a brief hover reveal the pill; clicks still open the assistant."""
+        if entered:
+            self._hover_collapse_timer.stop()
+            if (self.bridge.companionState == MINI and self.visible
+                    and not self.bridge.notifActive and not self.bridge.musicOpen):
+                self._hover_compact = True
+                self._morph_state(PILL)
+        elif self._hover_compact:
+            self._hover_collapse_timer.start()
+
+    def _collapse_hover_pill(self) -> None:
+        if self._hover_compact and self.bridge.companionState == PILL:
+            self._hover_compact = False
+            self._morph_state(MINI)
 
     def open_music(self) -> None:
         if not self.bridge.musicAvailable:
@@ -1296,6 +1329,9 @@ class IslandShell:
 
     def set_companion_state(self, state: int) -> None:
         state = max(MINI, min(COMPACT, int(state)))
+        if state != PILL:
+            self._hover_compact = False
+            self._hover_collapse_timer.stop()
         if not self.visible:
             self.show()
         self._morph_state(state)

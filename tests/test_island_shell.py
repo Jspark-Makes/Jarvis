@@ -634,6 +634,17 @@ class TestIslandVisibility(unittest.TestCase):
                 sh._morph_state(state)
                 self.assertEqual(sh._view.geometry(), target)
 
+    def test_hover_reveals_pill_then_returns_to_mini(self):
+        sh = self.shell
+        sh.set_reduced_motion(True)
+        sh.show()
+        sh.set_companion_state(island.MINI)
+        sh.hover_compact(True)
+        self.assertEqual(sh.bridge.companionState, island.PILL)
+        sh.hover_compact(False)
+        self._pump(360)
+        self.assertEqual(sh.bridge.companionState, island.MINI)
+
     def test_compact_quick_actions_route_to_shell_settings(self):
         sh = self.shell
         old_top = sh.always_on_top

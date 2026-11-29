@@ -1,5 +1,10 @@
 # JARVIS Changelog
 
+## 2026-11-29 — 0.1.18
+
+- Rebuilt the floating NEO companion with a hover-revealed glance bar, contextual now-playing display, and a simplified assistant deck.
+- Kept live assistant, voice, approval, gesture, tools, and VYNEX controls connected to the existing backend.
+
 ## 2026-11-29 — 0.1.17
 
 - Removed the required “Neo” wake phrase. Voice input is available whenever the microphone is unmuted.
