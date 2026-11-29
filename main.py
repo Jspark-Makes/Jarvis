@@ -56,6 +56,20 @@ import traceback
 from datetime import datetime
 from pathlib import Path
 
+# Used by the Windows installer to register startup before the normal app UI
+# opens. Keep this ahead of the heavyweight AI/UI imports so setup stays quick.
+if __name__ == "__main__" and "--enable-autostart" in _sys.argv:
+    from core import autostart as _autostart_setup
+    from memory.config_manager import _patch_config as _patch_app_config
+
+    _startup_result = _autostart_setup.set_enabled(True)
+    if _startup_result.ok and _startup_result.enabled:
+        _patch_app_config(autostart_enabled=True)
+    else:
+        _sys.stderr.write(_startup_result.message + "\n")
+        raise SystemExit(1)
+    raise SystemExit(0)
+
 # sounddevice is NOT imported here. It was imported and never used in this
 # module (verified: the only occurrence of `sd` was the import line), and it
 # costs ~430 ms of startup - the single largest remaining item after the action

@@ -399,6 +399,38 @@ def _windows_task_exists() -> bool:
     return r.returncode == 0
 
 def _enable_windows() -> Result:
+    # Packaged Neo has no source launcher or Python interpreter beside the app.
+    # Register the installed executable directly so setup and the Settings
+    # switch use the same per-user logon task.
+    if getattr(sys, "frozen", False):
+        exe = Path(sys.executable).resolve()
+        quoted_exe = str(exe).replace("'", "''")
+        quoted_dir = str(exe.parent).replace("'", "''")
+        script = (
+            "$ErrorActionPreference='Stop';"
+            "$a = New-ScheduledTaskAction -Execute '%s' -WorkingDirectory '%s';"
+            "$t = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME;"
+            "$s = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries "
+            "-DontStopIfGoingOnBatteries -StartWhenAvailable "
+            "-MultipleInstances IgnoreNew;"
+            "$p = New-ScheduledTaskPrincipal -UserId \"$env:USERDOMAIN\\$env:USERNAME\" "
+            "-LogonType Interactive -RunLevel Limited;"
+            "Register-ScheduledTask -TaskName '%s' -Action $a -Trigger $t "
+            "-Settings $s -Principal $p -Force | Out-Null;"
+            "Write-Output 'OK'"
+        ) % (quoted_exe, quoted_dir, _WIN_TASK_NAME)
+        create = _ps_run(script)
+        enabled = create.returncode == 0 and "OK" in (create.stdout or "") and is_enabled()
+        return Result(
+            enabled, enabled,
+            "Auto-start enabled (Neo at Windows sign-in)." if enabled
+            else "Auto-start could not be registered with Task Scheduler.",
+            detail="Task '%s' launches %s." % (_WIN_TASK_NAME, exe),
+            warnings=[] if enabled else [
+                (create.stderr or create.stdout or "Task Scheduler did not confirm the task.").strip()
+            ],
+        )
+
     warnings = []
     interpreter = find_interpreter()
     if _is_store_alias(interpreter):

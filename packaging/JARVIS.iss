@@ -1,5 +1,5 @@
 #define AppName "Neo (Beta)"
-#define AppVersion "0.1.20-beta"
+#define AppVersion "0.1.21-beta"
 #define AppPublisher "Jspark-Makes"
 #define AppExeName "Neo.exe"
 #define AppSource "..\dist\Neo"
@@ -35,4 +35,5 @@ Source: "{#AppSource}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs 
 Name: "{group}\Neo"; Filename: "{app}\{#AppExeName}"; WorkingDir: "{app}"
 Name: "{autodesktop}\Neo"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon; WorkingDir: "{app}"
 [Run]
+Filename: "{app}\{#AppExeName}"; Parameters: "--enable-autostart"; Flags: runhidden waituntilterminated
 Filename: "{app}\{#AppExeName}"; Description: "Launch Neo"; Flags: postinstall nowait skipifsilent

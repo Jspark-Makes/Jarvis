@@ -1,5 +1,11 @@
 # JARVIS Changelog
 
+## 2026-11-29 — 0.1.21-beta
+
+- Enable Windows sign-in startup automatically from the installer.
+- Register the installed app directly so startup settings can still enable or
+  disable it after installation.
+
 ## 2026-11-29 — 0.1.20-beta
 
 - Introduce the new NEO dashboard and floating companion styling with the
