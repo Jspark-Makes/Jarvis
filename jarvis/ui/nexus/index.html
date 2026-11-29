@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>NEO NEXUS</title>
+<title>NEO (BETA) · NEXUS</title>
 <link rel="stylesheet" href="theme.css">
 <script>
   try {
@@ -49,44 +49,18 @@
   <!-- ================= HEADER ================= -->
   <header class="topbar">
     <div class="brand" id="brandHome">
-      <div class="brand-mark"><img src="assets/neo-mark.png" alt="Neo"/><span class="pulse"></span></div>
+      <div class="brand-mark"><img src="assets/neo-icon.png" alt="NEO"/><span class="pulse"></span></div>
       <div class="brand-text"><b>NEO</b><span>PERSONAL AI</span></div>
       <div class="brand-sep"></div>
       <div class="brand-meta">PERSONAL AI SYSTEM<b id="brandBuild">CORE ONLINE</b></div>
     </div>
 
-    <!-- dynamic island -->
-    <div class="island" id="island">
-      <div class="island-row">
-        <div class="reactor"><span class="halo"></span><span class="ring1"></span><span class="ring2"></span><span class="core"></span></div>
-        <div class="island-name"><b>NEO</b><span id="islState">ONLINE</span></div>
-        <div class="island-div"></div>
-        <div class="wave" id="islWave"></div>
-        <div class="island-div"></div>
-        <div class="island-mic" id="islMic">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-            <rect x="5.6" y="2" width="4.8" height="7.2" rx="2.4"/><path d="M3.4 8a4.6 4.6 0 0 0 9.2 0M8 12.6V14"/>
-          </svg>
-          <span id="islMicLabel">MIC ACTIVE</span>
-        </div>
-        <div class="island-activity"><span class="dot"></span><span id="islActivity">IDLE</span></div>
-      </div>
-      <div class="island-row island-extra">
-        <div class="island-log" id="islLog">Connected — waiting for events…</div>
-        <div class="sep"></div>
-        <button class="ibtn" id="islMute">MUTE</button>
-        <button class="ibtn" id="islInterrupt">INTERRUPT</button>
-        <select id="islVoice" style="background:rgba(4,10,13,.7);border:1px solid rgba(96,214,240,.2);border-radius:7px;color:#e9f6fa;font:8.5px 'Cascadia Mono',monospace;height:26px;padding:0 6px;outline:none">
-          <option>Charon</option><option>Puck</option><option>Kore</option><option>Fenrir</option><option>Aoede</option>
-        </select>
-        <button class="ibtn" id="islChat">CHAT</button>
-      </div>
-    </div>
-
     <div class="top-right">
+      <div class="neo-live-state"><span class="live-dot"></span><span id="islState">ONLINE</span><div class="wave" id="islWave"></div><span class="live-divider"></span><span class="mic-state" id="islMic"><b>●</b><span id="islMicLabel">MIC READY</span></span><span id="islActivity" class="sr-only">IDLE</span></div>
       <div class="clock" id="clockChip"><b id="clockTime">--:--</b><span id="clockDate"></span></div>
       <div class="chips" id="topChips"></div>
-      <div class="avatar">JK</div>
+      <button class="top-action" id="showCompanion" type="button" title="Show floating companion">Floating NEO</button>
+      <button class="top-action close" id="exitNeo" type="button" title="Close NEO">×</button>
     </div>
   </header>
 
@@ -101,7 +75,7 @@
 <a data-page="voice"><svg viewBox="0 0 24 24"><path d="M3 12h2.5M7 8.5v7M10.5 5.5v13M14 9v6M17.5 7v10M20.5 10v4"/></svg><span>Voice</span></a>
 <a data-page="agents"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M10 2.5v4M14 2.5v4M10 17.5v4M14 17.5v4M2.5 10h4M2.5 14h4M17.5 10h4M17.5 14h4"/></svg><span>Agents</span><b class="badge" id="navAgentsBadge">0</b></a>
 <a data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1V4a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a2 2 0 1 1 0 4h-.2Z"/></svg><span>Settings</span></a>
-<details class="nav-group"><summary><span class="nav-more-icon">···</span><span>More</span><b class="nav-group-count">10</b></summary>
+<details class="nav-group"><summary><span class="nav-more-icon">···</span><span>More</span><b class="nav-group-count">11</b></summary>
 <a data-page="explain3d"><svg viewBox="0 0 24 24"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4Z"/><path d="m4.2 7.5 7.8 4.6 7.8-4.6M12 12v9"/></svg><span>3D Explain</span></a>
 <a data-page="flights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.3 4 5.3 4 8.5s-1.4 6.2-4 8.5c-2.6-2.3-4-5.3-4-8.5s1.4-6.2 4-8.5Z"/></svg><span>Flights</span></a>
 <a data-page="tools"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Tools</span><b class="badge" id="navToolsBadge">0</b></a>
@@ -142,25 +116,33 @@
             <div class="rule"></div>
             <div class="hs"><span>UPTIME</span><b id="hsUp">—</b></div>
           </div>
-          <div class="stage">
-            <div class="reactor-back"></div>
-            <div class="orbit o1"><span class="orbit-tick" style="left:12px;top:52%"></span></div>
-            <div class="orbit o2"><span class="orbit-tick" style="right:20px;top:34%"></span></div>
-            <div class="orbit o3"></div>
-            <div class="robot"><svg viewBox="0 0 460 360" id="robotSvg"></svg></div>
+          <div class="stage neo-mark-stage" aria-hidden="true">
+            <div class="neo-mark-orbit orbit o1"></div><div class="neo-mark-orbit orbit o2"></div>
+            <div class="neo-mark-frame"><img src="assets/neo-icon.png" alt=""/></div>
           </div>
           <div class="hero-copy">
-            <div class="kicker" id="greetKicker">GOOD EVENING, SIR</div>
+            <div class="home-welcome-copy">
+            <div class="kicker" id="greetKicker">GOOD EVENING</div>
             <h1>How can I help you?</h1>
             <div class="hero-sub"><i></i><span>NEO IS READY</span><em>·</em><span id="heroState">ALL SYSTEMS NOMINAL</span></div>
+            </div>
           </div>
           <div class="mic-wrap">
             <button class="mic-btn" id="micBtn" title="Send a command / open chat">
               <svg viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="11" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V21"/></svg>
             </button>
-            <div class="mic-label">TAP TO INTERRUPT <b>· DOUBLE-TAP TO OPEN CHAT</b></div>
+            <div class="mic-label">STOP CURRENT SPEECH</div>
           </div>
         </div>
+
+        <section class="home-quick-actions" aria-label="Quick actions">
+          <button class="home-action" data-home-page="voice"><span class="home-action-icon blue">⌁</span><span><b>Voice</b><small>Microphone and speech</small></span><span class="home-action-arrow">↗</span></button>
+          <button class="home-action" data-home-page="tools"><span class="home-action-icon violet">▦</span><span><b>Apps</b><small>Available tools</small></span><span class="home-action-arrow">↗</span></button>
+          <button class="home-action" data-home-page="files"><span class="home-action-icon cyan">▤</span><span><b>Files</b><small>File tools</small></span><span class="home-action-arrow">↗</span></button>
+          <button class="home-action" data-home-bridge="gestures"><span class="home-action-icon pink">✣</span><span><b>Gestures</b><small>Hand control</small></span><span class="home-action-arrow">↗</span></button>
+          <button class="home-action" data-home-page="memory"><span class="home-action-icon cyan">◉</span><span><b>Memory</b><small>Saved context</small></span><span class="home-action-arrow">↗</span></button>
+          <button class="home-action" data-home-page="settings"><span class="home-action-icon violet">⚙</span><span><b>Settings</b><small>Configure NEO</small></span><span class="home-action-arrow">↗</span></button>
+        </section>
 
         <div class="cards">
           <article class="panel flight" id="flightCard">
@@ -256,8 +238,8 @@
 
       <div class="page" id="page-computer">
         <div class="page-head">
-          <div><div class="eyebrow">LOCAL DESKTOP AGENT</div><h1>Computer Use</h1><p>NEO observes the active window, plans one step, acts, then checks the result. Screenshots stay on this PC and are used only with local vision models.</p></div>
-          <div class="page-actions"><span class="chip ok"><i></i>OLLAMA · LOCAL ONLY</span></div>
+          <div><div class="eyebrow">DESKTOP AGENT</div><h1>Computer Use</h1><p>NEO reads visible accessibility controls and verifies each action. With cloud routing, visible control labels and values go to your configured provider; screenshots stay on this PC and are used only by local vision models.</p></div>
+          <div class="page-actions"><span class="chip ok"><i></i>CLOUD FIRST · OLLAMA OFFLINE</span></div>
         </div>
         <div style="display:grid;grid-template-columns:minmax(300px,.85fr) minmax(340px,1.15fr);gap:14px;flex:1;min-height:0">
           <article class="panel card" style="display:flex;flex-direction:column;gap:12px;min-height:0;padding:18px">
@@ -265,7 +247,7 @@
             <label class="fld"><span>WINDOW</span><select id="computerWindow"><option value="">Active window</option></select></label>
             <label class="fld" style="flex:1"><span>WHAT SHOULD NEO DO?</span><textarea id="computerTask" rows="5" maxlength="800" placeholder="Example: Use my computer to open Settings and find the sound output options." style="width:100%;resize:vertical;min-height:120px"></textarea></label>
             <div class="row"><button class="btn" id="computerRefresh">REFRESH WINDOW</button><button class="btn acc" id="computerRun">RUN TASK</button><button class="btn warn" id="computerCancel" disabled>STOP</button></div>
-            <div class="subtle" id="computerStatus">Ready · window contents stay on this PC and go only to localhost Ollama.</div>
+            <div class="subtle" id="computerStatus">Ready · cloud planning uses visible accessibility labels; screenshots stay local to Ollama.</div>
             <div id="computerActions" class="tlist" style="flex:1;min-height:100px;overflow:auto"></div>
           </article>
           <article class="panel card" style="display:flex;flex-direction:column;min-height:0;padding:18px">
@@ -821,7 +803,13 @@
       </div>
     </section>
   </div>
-
+  <form class="command-dock" id="commandDock" autocomplete="off" aria-label="Ask NEO">
+    <span class="dock-spark" aria-hidden="true">✦</span>
+    <input id="commandInput" maxlength="2000" placeholder="Ask NEO anything…" aria-label="Ask NEO anything"/>
+    <span class="dock-hint">ENTER TO SEND</span>
+    <button class="dock-mic" id="commandMic" type="button" title="Open voice controls" aria-label="Open voice controls">⌁</button>
+    <button class="dock-send" id="commandSend" type="submit" aria-label="Send to NEO">↑</button>
+  </form>
 </div>
 
 <!-- overlays -->
@@ -989,7 +977,7 @@ function pushLog(text,cmd){
   const line={t:Date.now(),text};
   App.log.unshift(line);App.log.length=Math.min(App.log.length,120);
   if(cmd||/^(CMD|TXT|VOICE|SYS)/i.test(text)){App.commands.unshift(line);App.commands.length=Math.min(App.commands.length,20)}
-  $("#islLog").textContent=text.slice(0,130);
+  const log=$("#islLog");if(log)log.textContent=text.slice(0,130);
   const te=$("#vTranscript");
   if(te&&App.page==="voice"){te.insertAdjacentHTML("afterbegin",trow({icon:"💬",title:esc(text.slice(0,90)),sub:fmtTime(Date.now()/1000)}));
     if(te.children.length>60)te.lastChild.remove()}
@@ -1007,10 +995,11 @@ function paintState(){
   const map={listen:"LISTENING",awake:"LISTENING",speaking:"SPEAKING",thinking:"PROCESSING",sleeping:"SLEEPING",
     starting:"STARTING",thinking2:"PROCESSING"};
   const s=App.state.toUpperCase()||"ONLINE";
-  $("#islState").textContent=s;$("#islActivity").textContent=map[s.toLowerCase()]||s;
-  $("#heroState").textContent=App.muted?"MIC MUTED":"ALL SYSTEMS NOMINAL";
-  $("#micBtn").classList.toggle("hot",!!App.listening);
-  $("#sideStatus").textContent=s==="SLEEPING"?"SLEEPING · READY":"SYSTEM NOMINAL";
+  const state=$("#islState"),activity=$("#islActivity"),hero=$("#heroState"),mic=$("#micBtn"),side=$("#sideStatus");
+  if(state)state.textContent=s;if(activity)activity.textContent=map[s.toLowerCase()]||s;
+  if(hero)hero.textContent=App.muted?"MICROPHONE MUTED":(map[s.toLowerCase()]||"READY");
+  if(mic)mic.classList.toggle("hot",!!App.listening);
+  if(side)side.textContent=s==="SLEEPING"?"SLEEPING · READY":"SYSTEM NOMINAL";
 }
 function paintWave(){
   const w=$("#islWave");if(!w)return;
@@ -1028,11 +1017,10 @@ function paintWave(){
 }
 setInterval(()=>{if(document.hidden)return;paintWave()},110);
 function paintMic(){
-  const mic=$("#islMic");if(!mic)return;
+  const mic=$("#islMic"),label=$("#islMicLabel");if(!mic)return;
   mic.classList.toggle("off",App.muted);
-  $("#islMicLabel").textContent=App.muted?"MUTED":"MIC ACTIVE";
-  $("#islMute").textContent=App.muted?"UNMUTE":"MUTE";
-  if(App.page==="home")$("#heroState").textContent=App.muted?"MIC MUTED":"ALL SYSTEMS NOMINAL";
+  if(label)label.textContent=App.muted?"MIC MUTED":(App.listening?"LISTENING":"MIC READY");
+  if(App.page==="home"){const hero=$("#heroState");if(hero)hero.textContent=App.muted?"MICROPHONE MUTED":(App.listening?"LISTENING":"READY WHEN YOU ARE")}
 }
 /* ---------- router ---------- */
 const PAGE_LOADERS={};
@@ -1108,7 +1096,7 @@ async function refreshComputer(keepWindow){
     const label=[c.type,c.name,c.automation_id?"#"+c.automation_id:"",c.enabled?"":"DISABLED"].filter(Boolean).join(" · ");
     return '<div class="trow"><span class="ic">'+esc(String(c.index))+'</span><div class="grow"><b>'+esc(label)+'</b></div></div>';
   }).join("")||'<div class="empty">No accessible controls in this window.</div>';
-  $("#computerStatus").textContent="Ready · "+rows.length+" accessible controls · local Ollama only.";
+  $("#computerStatus").textContent="Ready · "+rows.length+" accessible controls · planner follows your AI routing setting.";
 }
 PAGE_LOADERS.computer=async function(){await refreshComputer(true)};
 $("#computerRefresh").addEventListener("click",()=>refreshComputer(true));
@@ -1116,7 +1104,7 @@ $("#computerCapture").addEventListener("click",async()=>{const b=$("#computerCap
 $("#computerRun").addEventListener("click",async()=>{
   const task=$("#computerTask").value.trim();if(!task){toast("Computer Use","Describe the task first.",true);return}
   computerBusy=true;$("#computerRun").disabled=true;$("#computerCancel").disabled=false;
-  $("#computerActions").innerHTML="";$("#computerStatus").textContent="Reading the selected app locally…";
+  $("#computerActions").innerHTML="";$("#computerStatus").textContent="Checking the selected app…";
   const r=await api("computer.run",{task,window:$("#computerWindow").value});
   computerBusy=false;$("#computerRun").disabled=false;$("#computerCancel").disabled=true;
   $("#computerStatus").textContent=r&&r.ok?(r.message||"Task complete."):(r&&r.error)||"Task stopped safely.";
@@ -1320,15 +1308,14 @@ function paintStatus(){
     if(p&&p.ok){
       App.prefs=p;
       const names=p.voice_options||["Charon","Puck","Kore","Fenrir","Aoede"];
-      const sel=$("#islVoice");
-      sel.innerHTML=names.map(v=>`<option ${v===p.voice_name?"selected":""}>${esc(v)}</option>`).join("");
-      $("#hsVoice").innerHTML=esc(p.voice_name||names[0])+"<em>· LIVE</em>";
+      const pills=$("#voicePills");if(pills)pills.innerHTML=names.map(v=>'<button class="voice-pill '+(v===p.voice_name?'on':'')+'" data-voice="'+esc(v)+'" type="button">'+esc(v)+'</button>').join("");
+      const hs=$("#hsVoice");if(hs)hs.innerHTML=esc(p.voice_name||names[0])+"<em>· LIVE</em>";
     }
   });
 }
 function greet(){
   const h=new Date().getHours();
-  $("#greetKicker").textContent=(h<5?"GOOD NIGHT":h<12?"GOOD MORNING":h<18?"GOOD AFTERNOON":"GOOD EVENING")+", SIR";
+  $("#greetKicker").textContent=h<5?"GOOD NIGHT":h<12?"GOOD MORNING":h<18?"GOOD AFTERNOON":"GOOD EVENING";
 }
 function homeTick(){
   if(App.page==="home")api("telemetry",{}).then(r=>{if(r&&r.telemetry){App.telemetry=r.telemetry;paintTelemetry(r.telemetry)}}).catch(()=>{});
@@ -1601,6 +1588,22 @@ async function sendChat(){
 $("#chatSend").addEventListener("click",sendChat);
 $("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
 $("#chatClear").addEventListener("click",()=>api("chat.clear",{}).then(()=>{$("#msgs").innerHTML="";App.chatCount=0;$("#navChatBadge").textContent="0";PAGE_LOADERS.chat()}));
+$("#commandDock").addEventListener("submit",e=>{
+  e.preventDefault();const input=$("#commandInput"),text=input.value.trim();if(!text)return;
+  input.value="";activate("chat");$("#chatInput").value=text;sendChat();
+});
+$$("[data-home-page]").forEach(button=>button.addEventListener("click",()=>activate(button.dataset.homePage)));
+$$("[data-home-bridge]").forEach(button=>button.addEventListener("click",()=>{
+  if(bridge)bridge.call(JSON.stringify({req:"g"+(++App.seq),method:"ui.gestures",data:{}}));
+}));
+$("#commandMic").addEventListener("click",()=>activate("voice"));
+$("#showCompanion").addEventListener("click",()=>bridge&&bridge.call(JSON.stringify({req:"t"+(++App.seq),method:"ui.tray",data:{}})));
+$("#exitNeo").addEventListener("click",()=>bridge&&bridge.call(JSON.stringify({req:"x"+(++App.seq),method:"ui.exit",data:{}})));
+$("#voicePills").addEventListener("click",e=>{const b=e.target.closest("[data-voice]");if(!b)return;
+  bridge&&bridge.call(JSON.stringify({req:"v"+(++App.seq),method:"ui.voice",data:{voice:b.dataset.voice}}));
+  $$("#voicePills [data-voice]").forEach(x=>x.classList.toggle("on",x===b));
+  const hs=$("#hsVoice");if(hs)hs.innerHTML=esc(b.dataset.voice)+"<em>· LIVE</em>";
+});
 let lastMicClick=0;
 
 /* ---- voice ---- */
@@ -1650,16 +1653,7 @@ $("#devApply").addEventListener("click",async()=>{
 });
 $("#vMute").addEventListener("click",()=>{bridge&&bridge.call(JSON.stringify({req:"m"+(++App.seq),method:"ui.mute",data:{}}))});
 $("#vInterrupt").addEventListener("click",()=>{bridge&&bridge.call(JSON.stringify({req:"i"+(++App.seq),method:"ui.interrupt",data:{}}));toast("Voice","Interrupt sent")});
-$("#islMute").addEventListener("click",e=>{e.stopPropagation();bridge&&bridge.call(JSON.stringify({req:"m"+(++App.seq),method:"ui.mute",data:{}}))});
-$("#islInterrupt").addEventListener("click",e=>{e.stopPropagation();bridge&&bridge.call(JSON.stringify({req:"i"+(++App.seq),method:"ui.interrupt",data:{}}));toast("Voice","Interrupt sent")});
-$("#islChat").addEventListener("click",e=>{e.stopPropagation();activate("chat")});
-$("#micBtn").addEventListener("click",()=>{const now=Date.now();if(now-lastMicClick<350){activate("chat")}else{bridge&&bridge.call(JSON.stringify({req:"i"+(++App.seq),method:"ui.interrupt",data:{}}));toast("Voice","Interrupt sent")}lastMicClick=now});
-$("#island").addEventListener("click",()=>$("#island").classList.toggle("big"));
-$("#islVoice").addEventListener("click",e=>e.stopPropagation());
-$("#islVoice").addEventListener("change",e=>{const v=e.target.value;
-  bridge&&bridge.call(JSON.stringify({req:"v"+(++App.seq),method:"ui.voice",data:{voice:v}}));
-  toast("Voice","Switching to "+v);$("#hsVoice").innerHTML=esc(v)+"<em>· LIVE</em>"});
-$("#island").addEventListener("click",()=>$("#island").classList.toggle("big"));
+$("#micBtn").addEventListener("click",()=>{bridge&&bridge.call(JSON.stringify({req:"i"+(++App.seq),method:"ui.interrupt",data:{}}));toast("Voice","Interrupt sent")});
 /* ---------- activity bar painter ---------- */
 function paintActivity(){
   const cut=(s,n)=>esc(String(s||"").slice(0,n));

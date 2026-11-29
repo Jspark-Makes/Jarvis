@@ -38,8 +38,8 @@ QML = BASE / "island.qml"
 
 # -------------------------------------------------------------- constants
 MINI_W, MINI_H = 68, 68
-PILL_W, PILL_H = 408, 76
-COMPACT_W, COMPACT_H = 420, 520
+PILL_W, PILL_H = 500, 76
+COMPACT_W, COMPACT_H = 500, 620
 EXPAND_W, EXPAND_H = COMPACT_W, COMPACT_H
 NOTIF_H = 112
 TOP_GAP = 12
@@ -824,7 +824,7 @@ class IslandShell:
         self._hotkey: IslandHotkey | None = None
         self._anim: QPropertyAnimation | None = None
         self._morph_notification = False
-        self._target_state = MINI
+        self._target_state = PILL
         self._hover_compact = False
         self._hover_collapse_timer = QTimer()
         self._hover_collapse_timer.setSingleShot(True)
@@ -873,7 +873,7 @@ class IslandShell:
         self._enabled = self._prefs.value("enabled", True, type=bool)
         self._always_on_top = self._prefs.value("alwaysOnTop", True, type=bool)
         self.bridge.set_always_on_top(self._always_on_top)
-        self.bridge.set_companion_state(MINI)
+        self.bridge.set_companion_state(PILL)
         self.animations.set_enabled(self._enabled)
         try:
             from jarvis.ui import settings
@@ -955,7 +955,7 @@ class IslandShell:
         if view.status() == QQmlComponent.Error:
             errors = "; ".join(e.toString() for e in view.errors()[:4])
             raise RuntimeError(f"island.qml failed to load: {errors}")
-        icon = BASE / "assets" / "nexus.png"
+        icon = BASE / "assets" / "neo-icon.png"
         if icon.exists():
             view.setIcon(QIcon(str(icon)))
         screen = self._position_screen()
@@ -963,7 +963,7 @@ class IslandShell:
             view.setScreen(screen)
             self._screen_name = screen.name()
             self._prefs.setValue("screenName", self._screen_name)
-        view.resize(*self._size_for_state(MINI))
+        view.resize(*self._size_for_state(PILL))
         if self._position_mode == "custom" and self._custom_position is not None:
             try:
                 geo = screen.availableGeometry() if screen else QRect()
@@ -1001,7 +1001,7 @@ class IslandShell:
             self._screen_name = screen.name()
             self._prefs.setValue("screenName", self._screen_name)
         geo = screen.availableGeometry() if screen else QRect()
-        width, height = self._size_for_state(MINI)
+        width, height = self._size_for_state(PILL)
         view.resize(width, height)
         x, y = self._top_center_position(geo, width, height)
         view.setPosition(x, y)
@@ -1123,7 +1123,7 @@ class IslandShell:
         self.animations.set_enabled(enabled)
         if enabled:
             self.show()
-            self._morph_state(MINI)
+            self._morph_state(PILL)
         else:
             self.hide()
             self.animations.set_enabled(False)
@@ -1271,9 +1271,7 @@ class IslandShell:
             if self.bridge.musicOpen:
                 self.bridge.set_music_open(False)
             self.set_companion_state(PILL)
-        elif current == PILL:
-            self.set_companion_state(MINI)
-        else:
+        elif current == MINI:
             self.hide()
 
     def toggle_expanded(self) -> None:
@@ -1569,13 +1567,18 @@ class IslandShell:
 
     def menu_action(self, kind: str) -> None:
         kind = str(kind or "").strip().lower()
-        if kind in ("window", "3d", "settings"):
+        dashboard_pages = {
+            "window": None, "3d": "explain3d", "settings": "settings",
+            "voice": "voice", "computer": "computer", "apps": "tools",
+            "files": "files", "memory": "memory", "skills": "tools",
+            "activity": "home", "flights-page": "flights",
+        }
+        if kind in dashboard_pages:
             self.bridge.note_log("Opening the full Neo window")
             self.hide()
             if self.on_summon:
-                page = {"3d": "explain3d", "settings": "settings"}.get(kind)
                 try:
-                    self.on_summon(page)
+                    self.on_summon(dashboard_pages[kind])
                 except TypeError:
                     self.on_summon()
         elif kind == "quit":

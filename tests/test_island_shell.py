@@ -476,6 +476,20 @@ class TestIslandShell(unittest.TestCase):
         sh.menu_action("agents")     # singleton: raises, doesn't duplicate
         self.assertEqual(len([k for k in sh._panels if k == "agents"]), 1)
 
+    def test_reference_tabs_open_existing_dashboard_pages(self):
+        sh = self.shell
+        opened = []
+        sh.on_summon = opened.append
+        expected = {
+            "voice": "voice", "computer": "computer", "apps": "tools",
+            "files": "files", "memory": "memory", "skills": "tools",
+            "settings": "settings", "activity": "home", "3d": "explain3d",
+        }
+        for command, page in expected.items():
+            with self.subTest(command=command):
+                sh.menu_action(command)
+                self.assertEqual(opened[-1], page)
+
     def test_gesture_panel_is_available_without_opening_camera(self):
         from PySide6.QtCore import QObject, Signal
 
@@ -566,11 +580,19 @@ class TestIslandVisibility(unittest.TestCase):
     def test_starts_hidden(self):
         self.assertFalse(self.shell.visible)
 
+    def test_reference_companion_starts_as_a_pill_and_escape_keeps_it_available(self):
+        sh = self.shell
+        self.assertEqual(sh.bridge.companionState, island.PILL)
+        self.assertEqual((sh._view.width(), sh._view.height()),
+                         sh._size_for_state(island.PILL))
+        sh.collapse()
+        self.assertEqual(sh.bridge.companionState, island.PILL)
+
     def test_legacy_position_defaults_to_primary_top_centre(self):
         sh = self.shell
         screen = QGuiApplication.primaryScreen()
         self.assertIsNotNone(screen)
-        expected = sh._geometry_for_state(island.MINI)
+        expected = sh._geometry_for_state(island.PILL)
         self.assertEqual(sh._position_mode, "top-centre")
         self.assertEqual(sh._screen_name, screen.name())
         self.assertEqual(sh._view.geometry(), expected)

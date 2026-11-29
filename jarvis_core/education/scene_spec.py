@@ -383,7 +383,7 @@ def _normalize_scene(value: Any) -> dict[str, Any]:
 
 
 def generate_scene(topic: str, router=None) -> dict[str, Any]:
-    """Ask the configured router for bounded scene JSON, preferring local models."""
+    """Ask the configured router for bounded scene JSON, preferring cloud when available."""
     topic = str(topic or "").strip()
     if not topic or len(topic) > 500:
         raise ValueError("Ask a question between 1 and 500 characters long")
@@ -411,7 +411,7 @@ def generate_scene(topic: str, router=None) -> dict[str, Any]:
         temperature=0.15,
         max_tokens=3000,
         needs=frozenset({"chat"}),
-        privacy="prefer_local",
+        privacy="any",
         complexity="medium",
     )
     result = router.complete(request)
@@ -470,7 +470,7 @@ def answer_component(topic: str, component: str, description: str, question: str
         ),),
         temperature=0.25,
         max_tokens=600,
-        privacy="prefer_local",
+        privacy="any",
         complexity="low",
     ))
     return {"ok": True, "answer": result.text, "provider": result.provider,
