@@ -1,12 +1,14 @@
 # JARVIS Changelog
 
-## 2026-11-29 — 0.1.15
+## 2026-11-29 — 0.1.16
 
 - Start the installed local Ollama service when needed, discover an already
   installed model automatically, and avoid blocking the voice/UI thread.
 - Speak a clear acknowledgement when cloud or offline AI is unavailable, and
   recover recognized speech if a live AI stream disconnects before replying.
 - Reduce Windows packaging collection for MediaPipe and pywinauto.
+- Fix the release workflow's Windows version-resource replacement, which
+  previously produced invalid `$10.1.15` metadata and stopped PyInstaller.
 
 ## 2026-11-29 — 0.1.14
 

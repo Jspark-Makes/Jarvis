@@ -32,8 +32,10 @@ jobs:
           $verTuple = ($parts -join ', ') + ', 0'
           $info = Get-Content packaging/version_info.txt -Raw
           $info = [regex]::Replace($info, 'filevers=\([^)]*\), prodvers=\([^)]*\)', "filevers=($verTuple), prodvers=($verTuple)")
-          $info = [regex]::Replace($info, "('FileVersion',\s*')[^']+(')", ('$1' + $version + '$2'))
-          $info = [regex]::Replace($info, "('ProductVersion',\s*')[^']+(')", ('$1' + $version + '$2'))
+          # Braced group references prevent versions like 0.1.15 from merging
+          # with $1 into the ambiguous replacement token $10.1.15.
+          $info = [regex]::Replace($info, "('FileVersion',\s*')[^']+(')", ('${1}' + $version + '${2}'))
+          $info = [regex]::Replace($info, "('ProductVersion',\s*')[^']+(')", ('${1}' + $version + '${2}'))
           Set-Content packaging/version_info.txt -Value $info
           $versionFile = Get-Content jarvis/version.py -Raw
           $versionFile = [regex]::Replace($versionFile, '(?m)^__version__\s*=\s*"[^"]+"$', '__version__ = "' + $version + '"')
