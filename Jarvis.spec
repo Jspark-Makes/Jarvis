@@ -11,8 +11,7 @@ hiddenimports = []
 # PyInstaller's Qt and OpenCV hooks collect only imported bindings and their
 # required plugins. `collect_all` for these two packages bundles every unused
 # Qt module/QML plugin and OpenCV data file, adding hundreds of megabytes.
-for package in ("sounddevice", "mediapipe",
-                "qrcode", "fitz", "pyttsx3", "vosk", "pywinauto"):
+for package in ("sounddevice", "qrcode", "fitz", "pyttsx3", "vosk"):
     try:
         package_datas, package_binaries, package_hidden = collect_all(package)
         datas += package_datas
@@ -20,6 +19,31 @@ for package in ("sounddevice", "mediapipe",
         hiddenimports += package_hidden
     except Exception:
         pass
+
+# Gesture tracking only uses MediaPipe's legacy Hands solution. collect_all()
+# also pulled in its test suites, GenAI tasks, and unrelated models, making the
+# Windows analysis unnecessarily large and prone to resource failures.
+try:
+    datas += collect_data_files("mediapipe", includes=[
+        "modules/hand_landmark/hand_landmark_lite.tflite",
+        "modules/hand_landmark/hand_landmark_tracking_cpu.binarypb",
+        "modules/hand_landmark/handedness.txt",
+        "modules/palm_detection/palm_detection_lite.tflite",
+    ])
+    binaries += collect_dynamic_libs("mediapipe")
+    hiddenimports += ["mediapipe.python.solutions.hands"]
+except Exception:
+    pass
+
+# pywinauto is imported dynamically by computer use; ship its modules without
+# its self-tests and reference fixtures.
+try:
+    datas += collect_data_files("pywinauto")
+    binaries += collect_dynamic_libs("pywinauto")
+    hiddenimports += collect_submodules(
+        "pywinauto", filter=lambda name: ".tests" not in name)
+except Exception:
+    pass
 
 # The Google SDK ships a large test suite inside its wheel. Those modules are
 # not needed at runtime and make clean Windows packaging needlessly slow/large.

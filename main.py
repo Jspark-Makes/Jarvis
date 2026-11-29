@@ -908,11 +908,16 @@ class JarvisLive:
         if not self._loop or not self.session:
             if not self._try_local_fallback(text):
                 # Neither Live nor a local model answered. Hold the command for
-                # the next successful connect rather than dropping it silently —
-                # text that disappears with no reply is indistinguishable from
-                # JARVIS ignoring the user.
+                # the next successful connect rather than dropping it silently.
                 self._pending_text    = text
                 self._pending_text_at = time.monotonic()
+                self.ui.write_log(
+                    "SYS: AI is offline; request queued for the next connection."
+                )
+                self._speak_local(
+                    "I heard you, but I can't reach an AI model right now. "
+                    "I'll retry your request when I reconnect."
+                )
             return
         future = asyncio.run_coroutine_threadsafe(
             self.session.send_client_content(
@@ -1012,15 +1017,23 @@ class JarvisLive:
             from core import local_fallback
         except Exception:
             return False
-        if not local_fallback.is_available():
-            self.ui.write_log("SYS: Offline and no local model — command not processed.")
-            return False
-        self.ui.write_log("SYS: Using local model fallback...")
+        self.ui.write_log("SYS: Checking the offline Ollama model...")
         self.ui.set_state("THINKING")
+        self._speak_local("One moment, I'm checking my offline model.")
 
         def _worker():
-            tool_decls = list(TOOL_DECLARATIONS) + self._plugin_registry.get_tool_declarations()
             try:
+                if not local_fallback.is_available():
+                    self._pending_text = text
+                    self._pending_text_at = time.monotonic()
+                    self.ui.write_log(
+                        "SYS: No local Ollama model is ready; request queued for reconnection."
+                    )
+                    self._speak_local(
+                        "I heard you, but Ollama isn't ready and no cloud model is "
+                        "connected. I'll retry when I reconnect."
+                    )
+                    return
                 tool_decls = list(TOOL_DECLARATIONS) + self._plugin_registry.get_tool_declarations()
                 reply = local_fallback.complete_with_tools(text, tool_decls)
                 if reply.get("type") == "tool_call":
@@ -1038,6 +1051,7 @@ class JarvisLive:
                 self._speak_local("I heard you, but the offline model failed to respond.")
 
         threading.Thread(target=_worker, daemon=True, name="local-fallback").start()
+        # The check and any Ollama startup happen off the UI/audio thread.
         return True
     def _replay_pending_text(self) -> None:
         """Re-send a command that arrived while Live was down, once it is back.

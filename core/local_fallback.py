@@ -42,46 +42,123 @@ DELIBERATE LIMITS
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import subprocess
+import threading
+import time
 import urllib.request
 import urllib.error
 from typing import Optional
 
 
 _DEFAULT_BASE  = "http://127.0.0.1:11434"      # Ollama convention
-_DEFAULT_MODEL = "llama3.1"                    # a model with decent tool calling
+_DEFAULT_MODEL = ""                            # choose an installed model
 _TIMEOUT       = 60
+_START_LOCK = threading.Lock()
+_LAST_START_AT = 0.0
+_ACTIVE_BASE = ""
+_ACTIVE_MODEL = ""
 
 
 def _config() -> tuple[str, str]:
     try:
         from memory.config_manager import load_api_keys
         cfg = load_api_keys()
-        base  = str(cfg.get("local_llm_base") or _DEFAULT_BASE).rstrip("/")
-        model = str(cfg.get("local_llm_model") or _DEFAULT_MODEL)
+        base = str(cfg.get("local_llm_base") or os.environ.get("OLLAMA_BASE_URL")
+                   or _DEFAULT_BASE).rstrip("/")
+        model = str(cfg.get("local_llm_model") or os.environ.get("OLLAMA_MODEL")
+                    or _DEFAULT_MODEL).strip()
         return base, model
     except Exception:
         return _DEFAULT_BASE, _DEFAULT_MODEL
 
 
-def is_available() -> bool:
-    """True when a local model server answers. Cheap, and never raises.
-
-    Any failure (no Ollama, port closed, slow) means 'not available' and the
-    caller keeps its normal cloud path — this must never be the reason the app
-    hangs."""
-    base, _ = _config()
-    req = urllib.request.Request(f"{base}/api/tags", method="GET")
+def _models_at(base: str, timeout: float = 1.5) -> tuple[str, ...]:
     try:
-        with urllib.request.urlopen(req, timeout=2.0) as resp:
-            return 200 <= resp.status < 300
+        req = urllib.request.Request(f"{base}/api/tags", method="GET")
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        return tuple(str(item.get("name")) for item in payload.get("models", [])
+                     if isinstance(item, dict) and item.get("name"))
     except Exception:
-        # Also accept an OpenAI-compatible /v1/models endpoint.
+        return ()
+
+
+def _start_ollama(base: str) -> bool:
+    """Start the installed local Ollama server only for its default localhost URL."""
+    global _LAST_START_AT
+    if base.rstrip("/").lower() not in (
+            _DEFAULT_BASE.lower(), "http://localhost:11434"):
+        return False
+    with _START_LOCK:
+        if time.monotonic() - _LAST_START_AT < 30:
+            return True
+        executable = shutil.which("ollama")
+        if not executable and os.name == "nt":
+            local_app = os.environ.get("LOCALAPPDATA", "")
+            candidate = os.path.join(local_app, "Programs", "Ollama", "ollama.exe")
+            if os.path.isfile(candidate):
+                executable = candidate
+        if not executable:
+            return False
         try:
-            req2 = urllib.request.Request(f"{base}/v1/models", method="GET")
-            with urllib.request.urlopen(req2, timeout=2.0) as resp:
-                return 200 <= resp.status < 300
+            options = dict(stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, close_fds=True)
+            if os.name == "nt":
+                options["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+            else:
+                options["start_new_session"] = True
+            subprocess.Popen([executable, "serve"], **options)
+            _LAST_START_AT = time.monotonic()
+            return True
         except Exception:
             return False
+
+
+def _select_model(names: tuple[str, ...], configured: str) -> str:
+    if configured:
+        configured_key = configured.casefold()
+        for name in names:
+            if name.casefold() == configured_key:
+                return name
+        if names:
+            # The saved preference may name an unavailable model. Keep the
+            # assistant usable with an installed one rather than failing silent.
+            pass
+    return next((name for name in names
+                 if not any(part in name.casefold()
+                            for part in ("embed", "rerank"))), "")
+
+
+def ensure_ollama(base: str = _DEFAULT_BASE, wait_seconds: float = 8.0) -> tuple[str, ...]:
+    """Return installed models, starting the default local Ollama service if needed."""
+    names = _models_at(base)
+    if names or not _start_ollama(base):
+        return names
+    deadline = time.monotonic() + max(0.0, wait_seconds)
+    while time.monotonic() < deadline:
+        time.sleep(.4)
+        names = _models_at(base)
+        if names:
+            break
+    return names
+
+
+def is_available() -> bool:
+    """Ensure Ollama is reachable and resolve a model that is already installed.
+
+    In the default Ollama setup, start the installed local server if needed.
+    This runs on a worker thread in the voice path, never on the UI thread.
+    """
+    global _ACTIVE_BASE, _ACTIVE_MODEL
+    base, configured = _config()
+    names = ensure_ollama(base)
+    model = _select_model(names, configured)
+    if not model:
+        return False
+    _ACTIVE_BASE, _ACTIVE_MODEL = base, model
+    return True
 
 
 def _tool_schema(tool_declarations: list[dict]) -> list[dict]:
@@ -126,6 +203,12 @@ def complete_with_tools(user_text: str, tool_declarations: list[dict],
         {"type": "error",     "text": str}     # caller surfaces this and moves on
     """
     base, model = _config()
+    if not model and _ACTIVE_BASE == base:
+        model = _ACTIVE_MODEL
+    if not model:
+        model = _select_model(_models_at(base), "")
+    if not model:
+        return {"type": "error", "text": "No installed Ollama model is available."}
     messages = [{"role": "system", "content": _system_prompt()}]
     for turn in (history or [])[-8:]:         # keep it small for a local context
         if isinstance(turn, dict) and turn.get("role") in ("user", "assistant"):

@@ -1,5 +1,13 @@
 # JARVIS Changelog
 
+## 2026-11-29 — 0.1.15
+
+- Start the installed local Ollama service when needed, discover an already
+  installed model automatically, and avoid blocking the voice/UI thread.
+- Speak a clear acknowledgement when cloud or offline AI is unavailable, and
+  recover recognized speech if a live AI stream disconnects before replying.
+- Reduce Windows packaging collection for MediaPipe and pywinauto.
+
 ## 2026-11-29 — 0.1.14
 
 - Fix Windows release tests for chat takeover logging, sandbox path handling,

@@ -475,6 +475,20 @@ async def receive_audio(host):
                         function_responses=fn_responses
                     )
     except Exception as e:
+        # A provider can drop the live stream after recognizing the user but
+        # before it sends turn_complete. Preserve that transcript and give a
+        # clear spoken fallback instead of losing the whole utterance during
+        # reconnect. This path is only used when we actually captured speech.
+        interrupted_input = " ".join(in_buf).strip()
+        if interrupted_input and not host._pending_vision:
+            host.ui.write_log(
+                "SYS: AI stream ended before replying; trying the offline model."
+            )
+            if not host._try_local_fallback(interrupted_input):
+                host._speak_local(
+                    "I heard you, but my AI connection ended before I could answer. "
+                    "Please try again in a moment."
+                )
         # A dropped Live session is normal and the loop reconnects on its own.
         # Dumping a Traceback plus the TaskGroup's ExceptionGroup for every
         # drop buries the lines that do matter under an identical 40-line wall.

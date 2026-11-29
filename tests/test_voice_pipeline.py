@@ -267,6 +267,26 @@ class LiveConnectTimeoutTests(unittest.TestCase):
 
 
 class OfflineSpeechTests(unittest.TestCase):
+    def test_offline_command_gets_a_spoken_acknowledgement_when_no_model_is_up(self):
+        from main import JarvisLive
+
+        host = object.__new__(JarvisLive)
+        host._loop = None
+        host.session = None
+        host._pending_text = None
+        host._pending_text_at = 0.0
+        host.ui = Mock()
+
+        with patch("main.command_router", Mock(route=Mock(return_value=None))), \
+                patch.object(host, "_try_local_fallback", return_value=False), \
+                patch.object(host, "_speak_local") as speak:
+            host._on_text_command("What time is it?")
+
+        self.assertEqual(host._pending_text, "What time is it?")
+        self.assertTrue(host._pending_text_at > 0)
+        speak.assert_called_once()
+        self.assertIn("can't reach an AI model", speak.call_args.args[0])
+
     def test_reply_uses_local_speech_when_live_session_is_down(self):
         import threading
 

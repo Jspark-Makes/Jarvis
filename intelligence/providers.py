@@ -296,7 +296,17 @@ class OllamaProvider(Provider):
     """Ollama's native /api/chat. No key, no cloud, no cost."""
 
     def _discover(self) -> list[str]:
-        status, payload = self._get(f"{self.base_url}/api/tags")
+        try:
+            status, payload = self._get(f"{self.base_url}/api/tags")
+        except ProviderError:
+            # The assistant is expected to work offline. If the installed
+            # default Ollama service is stopped, start it once and discover
+            # models again; custom endpoints remain user-managed.
+            from core.local_fallback import ensure_ollama
+            models = ensure_ollama(self.base_url)
+            if models:
+                return list(models)
+            raise
         self._require_ok(status, payload)
         return [str(item.get("name")) for item in payload.get("models", [])
                 if isinstance(item, dict) and item.get("name")]

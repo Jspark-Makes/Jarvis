@@ -189,6 +189,17 @@ class GeminiAdapterTests(unittest.TestCase):
 
 
 class OllamaAdapterTests(unittest.TestCase):
+    def test_discovery_starts_installed_local_ollama_after_connection_refusal(self):
+        def unavailable(*_args, **_kwargs):
+            raise ProviderError("http", "ConnectionRefusedError")
+
+        provider = OllamaProvider(
+            id="ollama", label="Ollama", kind="local",
+            base_url="http://127.0.0.1:11434", http=unavailable)
+        with patch("core.local_fallback.ensure_ollama",
+                   return_value=("lfm3-vl:latest",)):
+            self.assertEqual(provider._discover(), ["lfm3-vl:latest"])
+
     def test_local_chat_has_no_auth_header(self):
         http = FakeTransport((200, {"message": {"content": "local"},
                                     "prompt_eval_count": 12, "eval_count": 3}))

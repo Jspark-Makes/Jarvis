@@ -7,11 +7,11 @@ VSVersionInfo(
       StringTable('040904B0', [
         StringStruct('CompanyName', 'Jspark-Makes'),
         StringStruct('FileDescription', 'Neo desktop assistant'),
-        StringStruct('FileVersion', '0.1.14'),
+        StringStruct('FileVersion', '0.1.15'),
         StringStruct('InternalName', 'Neo'),
         StringStruct('OriginalFilename', 'Neo.exe'),
         StringStruct('ProductName', 'Neo'),
-        StringStruct('ProductVersion', '0.1.14')
+        StringStruct('ProductVersion', '0.1.15')
       ])
     ]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
