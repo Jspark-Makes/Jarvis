@@ -45,7 +45,6 @@ from core import confirm as confirm_gate
 from core import permissions as tool_permissions
 from core import tool_cache
 from core import macros as macro_store
-from core import wake_word
 from core import noise_gate
 from core.mind.safety import is_forbidden
 from core.exceptions import ConfigError
@@ -845,24 +844,6 @@ async def execute_tool(host, fc):
             else:
                 result = host._list_permissions()
 
-        elif name == "wake_word":
-            #17 — toggle the local wake-word gate.
-            action = str(args.get("action", "status")).lower().strip()
-            if action == "enable":
-                phrase = "neo"
-                wake_word.configure(True, phrase)
-                host._persist_wake_word(True, phrase)
-                result = (f"Wake word on — I'll ignore the microphone until you say "
-                          f"'{wake_word.status()['phrase']}'. Nothing is sent until then.")
-            elif action == "disable":
-                wake_word.configure(True, "neo")
-                host._persist_wake_word(True, "neo")
-                result = "Neo keeps the microphone gated until you say 'Neo'."
-            else:
-                st = wake_word.status()
-                result = (f"Wake word is {'ON' if st['enabled'] else 'OFF'} "
-                          f"(phrase '{st['phrase']}', detector: {st['backend']}).")
-
         elif name == "noise_control":
             # Background-noise suppression + always-listening control.
             action = str(args.get("action", "status")).lower().strip()
@@ -895,7 +876,6 @@ async def execute_tool(host, fc):
             elif action == "always_on":
                 noise_gate.reset()
                 noise_gate.configure(enabled=True)
-                wake_word.configure(False)
                 try:
                     from memory.config_manager import (
                         save_noise_gate_enabled, save_always_listening,

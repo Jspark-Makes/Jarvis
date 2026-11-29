@@ -12,8 +12,8 @@ HOW THE SPLIT WORKS
     Each function takes the live JarvisLive session as `host`, exactly the way
     the old methods used `self`. The body is a verbatim move: `self.` became
     `host.` and the four `_name(self)` signatures became `name(host)`. Nothing
-    was reordered or rewritten, so the audio behaviour — including the noise
-    gate ordering, the wake-word gate and the interrupt slicing — is unchanged.
+    was reordered or rewritten, so the audio behaviour — including optional
+    noise filtering and interrupt slicing — is unchanged.
 
 WHY THIS MODULE CANNOT IMPORT main.py
     main.py imports this module, so importing back would be a cycle. The sample
@@ -34,7 +34,6 @@ import sounddevice as sd
 
 from core import audio_devices
 from core import noise_gate
-from core import wake_word
 from core.reconnect import is_transient_disconnect as _is_transient_disconnect
 from memory.config_manager import (
     get_input_device, get_output_device,
@@ -129,37 +128,13 @@ def _feed_hud(host, indata) -> None:
 
 
 def _local_gates(indata) -> bool:
-    """Apply the local frame filters in order. Returns True if the frame is
-    gated (drop it) and False if it should continue down the pipeline.
-
-    Both gates run LOCALLY: a frame that a gate rejects never reaches the
-    network, but the HUD waveform is still fed so the mic visibly works even
-    while the room is being filtered out. A gate failure must never silence
-    the mic entirely, so every gate error is swallowed here.
-    """
-    for enabled, process in (
-        # 🎙️ Background-noise suppression: a frame the learned noise floor says
-        # is not speech (fan, fridge, traffic, TV murmur) is dropped here.
-        (noise_gate.is_enabled, noise_gate.process),
-        # 17 — wake-word gate: while it is on, the frame is inspected LOCALLY
-        # first; only after the phrase is detected (or the gate is already
-        # open) does anything reach the network. Nothing else about the
-        # pipeline changes — this is a filter, not a second audio path.
-        (wake_word.is_enabled, None),
-    ):
-        try:
-            if not enabled():
-                continue
-            if process is not None:
-                if not process(indata.tobytes(), SEND_SAMPLE_RATE):
-                    return True
-                continue
-            if not wake_word.is_open():
-                wake_word.detect(indata.tobytes(), SEND_SAMPLE_RATE)
-            if not wake_word.is_open():
-                return True
-        except Exception:
-            pass   # a gate failure must never silence the mic entirely
+    """Apply optional local noise filtering; voice stays active when unmuted."""
+    try:
+        if noise_gate.is_enabled() and not noise_gate.process(
+                indata.tobytes(), SEND_SAMPLE_RATE):
+            return True
+    except Exception:
+        pass  # a filter failure must never silence the microphone
     return False
 
 
@@ -183,9 +158,8 @@ async def listen_audio(host):
     def callback(indata, frames, time_info, status):
         with host._speaking_lock:
             jarvis_speaking = host._is_speaking
-        # 🎙️ Local gates first: a frame the noise gate or the wake-word gate
-        # rejects is dropped here and never reaches the network, the wake
-        # gate, or the model. The HUD waveform is still fed inside the gate
+        # 🎙️ Optional local noise filtering runs before audio is sent. The HUD
+        # waveform is still fed inside the gate
         # helper so the mic visibly works even while the room is filtered out.
         if _local_gates(indata):
             _feed_hud(host, indata)

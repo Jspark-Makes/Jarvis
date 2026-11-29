@@ -1,5 +1,10 @@
 # JARVIS Changelog
 
+## 2026-11-29 — 0.1.17
+
+- Removed the required “Neo” wake phrase. Voice input is available whenever the microphone is unmuted.
+- Removed the obsolete wake-word control and cleared old saved wake-word settings during startup.
+
 ## 2026-11-29 — 0.1.16
 
 - Start the installed local Ollama service when needed, discover an already

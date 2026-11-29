@@ -371,10 +371,7 @@ def save_noise_gate_level(level: float) -> None:
 
 
 def get_always_listening() -> bool:
-    """When True, the microphone streams continuously and the wake-word gate
-    stays off — JARVIS hears everything it is spoken to without a wake phrase.
-    This is the default experience; the wake-word gate remains available for
-    users who want privacy mode."""
+    """Return whether microphone input is enabled while the app is unmuted."""
     value = load_api_keys().get("always_listening", True)
     return value if isinstance(value, bool) else True
 

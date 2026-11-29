@@ -203,7 +203,6 @@ from core                      import audio_devices
 from core                      import permissions as tool_permissions
 from core                      import tool_cache
 from core.exit_intent import is_goodbye_request
-from core                      import wake_word
 from core                      import noise_gate
 from core                      import version as app_version
 from core                      import app_logging
@@ -484,9 +483,8 @@ class JarvisLive:
         self._start_plugin_watcher()             #16 — live plugin hot reload
         self._start_update_check()               # auto-check for a newer release
         # ── Feature wiring (#13 #17 #18 #19 #20) ─────────────────────────────
-        # Permissions, the wake-word gate and the tool cache are all config-driven
-        # and re-read on change, so they are configured once here from the same
-        # blob everything else reads.
+        # Permissions and the tool cache are loaded from the same local
+        # settings blob used by the rest of the application.
         try:
             _cfg = json.loads(open(API_CONFIG_PATH, encoding="utf-8").read())
         except Exception:
@@ -499,19 +497,16 @@ class JarvisLive:
             tool_cache.configure(_cfg.get("tool_cache_ttls"))
         except Exception:
             pass
-        try:
-            # Only forward microphone audio after locally hearing Neo's wake word.
-            wake_word.configure(True, "neo")
-            if _cfg.get("wake_word_phrase") != "neo" or not _cfg.get("wake_word_enabled"):
-                _cfg["wake_word_phrase"] = "neo"
-                _cfg["wake_word_enabled"] = True
-                try:
-                    from memory.config_manager import CONFIG_FILE
-                    CONFIG_FILE.write_text(json.dumps(_cfg, indent=4), encoding="utf-8")
-                except Exception:
-                    pass
-        except Exception as e:
-            print(f"[WakeWord] config load failed: {e}")
+        # Clear the old persisted gate so previous installs do not keep
+        # blocking live voice behind a wake phrase.
+        if "wake_word_enabled" in _cfg or "wake_word_phrase" in _cfg:
+            _cfg.pop("wake_word_enabled", None)
+            _cfg.pop("wake_word_phrase", None)
+            try:
+                from memory.config_manager import CONFIG_FILE
+                CONFIG_FILE.write_text(json.dumps(_cfg, indent=4), encoding="utf-8")
+            except Exception:
+                pass
         try:
             # 🎙️ Background-noise suppression. Loaded here so the settings are
             # live for any audio device the session opens, and reapplied on
@@ -802,20 +797,6 @@ class JarvisLive:
         self.ui.write_log(f"SYS: '{tool}' permission set to {profile}.")
         return f"'{tool}' is now '{profile}'."
 
-    # ── #17 wake word persistence ────────────────────────────
-
-    def _persist_wake_word(self, enabled: bool, phrase: str) -> None:
-        try:
-            from memory.config_manager import load_api_keys, CONFIG_FILE, ensure_config_dir
-            import json as _json
-            ensure_config_dir()
-            data = load_api_keys() or {}
-            data["wake_word_enabled"] = bool(enabled)
-            if phrase:
-                data["wake_word_phrase"] = phrase
-            CONFIG_FILE.write_text(_json.dumps(data, indent=4), encoding="utf-8")
-        except Exception:
-            pass
     def request_reconnect(self, keep_context: bool = True, reason: str = ""):
         """Thread-safe: ask the run loop to tear down and rebuild the Live
         session. Called from the Qt thread. No-op until the async loop and

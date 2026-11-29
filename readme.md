@@ -11,7 +11,7 @@ A real-time voice AI that can hear, see, understand, and control your computer �
 
 NEO is built to become *yours*. Pick the voice it speaks with, tune the colour of the whole HUD, and watch it power on with a boot chime and a swelling animation like a machine coming to life. The interface now breathes with you too — the waveform and the arc-reactor core pulse to your **real** voice while you speak and to NEO's own voice while it answers.
 
-Created and maintained by **Jspark-Makes**. Voice wake detection uses the local phrase **“Neo”** and keeps audio gated if its Vosk model is unavailable. Error summaries can be sent to the locally configured email recipient; stack traces and credentials are not included. Feedback stays on this PC.
+Created and maintained by **Jspark-Makes**. Voice input works whenever the microphone is unmuted; no wake phrase is required. Error summaries can be sent to the locally configured email recipient; stack traces and credentials are not included. Feedback stays on this PC.
 
 Underneath sits a plugin engine you extend without ever touching the core, native audio that hears the emotion in your voice, knows when you're not talking to it, and can hold one conversation for hours.
 

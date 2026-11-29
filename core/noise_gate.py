@@ -10,10 +10,8 @@ WHY
     leaves the machine: decide locally which frames are speech and forward only
     those.
 
-    This is the same philosophy as core/wake_word.py (a local gate in front of
-    the mic callback), but the goal here is different: instead of waiting for a
-    wake phrase, we continuously separate "someone is talking to me" from "the
-    room is just being a room".
+    The microphone stays available while unmuted; this optional local filter
+    reduces steady background noise before audio is sent.
 
 DESIGN
     Per-frame, cheap, and never blocking — it runs on the PortAudio callback

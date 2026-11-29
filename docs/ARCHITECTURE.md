@@ -46,8 +46,8 @@ those are not yet adapters owned by the independent core. See
 
 ## Neo-specific behavior
 
-- The live voice lane gates microphone audio on the local Vosk wake phrase
-  `Neo`. It fails closed when the recognizer/model is unavailable.
+- The live voice lane streams audio whenever the microphone is unmuted. The
+  optional local noise filter can suppress background frames.
 - Enabled plugins and live tool declarations are supplied to the assistant
   when a voice session connects. Hand gestures open through the Dynamic Island
   gesture panel and still require camera consent.

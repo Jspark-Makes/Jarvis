@@ -1217,29 +1217,6 @@ TOOL_DECLARATIONS = [
         },
     },
     {
-        "name": "wake_word",
-        "description": (
-            "Controls the wake-word privacy gate: when on, no microphone audio "
-            "leaves the machine until the user says the wake phrase. Use for "
-            "'turn on the wake word', 'only listen after I say Neo', or 'privacy "
-            "mode'. The phrase is fixed to Neo and cannot be disabled by voice."
-        ),
-        "parameters": {
-            "type": "OBJECT",
-            "properties": {
-                "action": {
-                    "type": "STRING",
-                    "description": "enable | status; disable keeps the required Neo wake phrase",
-                },
-                "phrase": {
-                    "type": "STRING",
-                    "description": "Fixed wake phrase: Neo.",
-                },
-            },
-            "required": [],
-        },
-    },
-    {
         "name": "player_fullscreen",
         "description": "Toggle fullscreen for the currently open Neo video player.",
         "parameters": {"type": "OBJECT", "properties": {}},
