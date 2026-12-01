@@ -1,5 +1,9 @@
 # JARVIS Changelog
 
+## 2026-12-01 — 0.1.22-beta
+
+- Restore the Gemini microphone after offline push-to-talk finishes or fails.
+
 ## 2026-11-29 — 0.1.21-beta
 
 - Enable Windows sign-in startup automatically from the installer.

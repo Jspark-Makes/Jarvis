@@ -1,5 +1,5 @@
 #define AppName "Neo (Beta)"
-#define AppVersion "0.1.21-beta"
+#define AppVersion "0.1.22-beta"
 #define AppPublisher "Jspark-Makes"
 #define AppExeName "Neo.exe"
 #define AppSource "..\dist\Neo"

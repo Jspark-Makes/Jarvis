@@ -838,7 +838,7 @@ const trow=(o)=>`<div class='trow' ${o.attrs||""}><span class='ic'>${o.icon||"�
 
 const App={pend:new Map(),seq:0,page:"home",ready:false,
   confirmToken:"",
-  log:[],commands:[],notifs:[],state:"",muted:false,level:0,
+  log:[],commands:[],notifs:[],state:"",muted:false,level:0,localVoiceRestoreMic:false,
   status:{},telemetry:null,agents:[],chatCount:0,chatBusy:false,chatLive:null,chatProvider:"",
   radar:{zoom:1,ox:0,oy:0,tex:null,texReady:false,sel:null,drag:null,ik:0},
   selfrepair:{events:[],jobs:[],proposals:[],snapshots:[],selectedError:"",selectedProposal:"",timer:null},
@@ -859,6 +859,13 @@ function setChatProvider(provider,model){
   const name=String(provider||"").trim().toUpperCase()||"CHECKING";
   pill.replaceChildren(document.createElement("i"),document.createTextNode(name));
   pill.title=String(model||"");
+}
+function restoreLiveMicAfterLocalVoice(){
+  if(!App.localVoiceRestoreMic)return;
+  App.localVoiceRestoreMic=false;
+  // Restore only the mute that local push-to-talk changed. Respect a later
+  // manual mute/unmute choice made by the user while local voice was active.
+  if(App.muted&&bridge)bridge.call(JSON.stringify({req:"m"+(++App.seq),method:"ui.mute",data:{}}));
 }
 (function bootBridge(){
   if(!window.qt||!qt.webChannelTransport){toast("Stand-alone view","Run NEO (python main.py) for live data.",true);return}
@@ -910,6 +917,7 @@ function onEvent(type,data){
       const label={LISTENING:"LISTENING ON DEVICE… CLICK TO FINISH",THINKING:"TRANSCRIBING LOCALLY…",SPEAKING:"OLLAMA REPLY · SPEAKING OFFLINE",READY:"READY · OLLAMA OFFLINE",ERROR:"LOCAL VOICE NEEDS ATTENTION"}[String(data.state||"")]||String(data.state||"");
       const status=$("#localVoiceStatus");if(status)status.textContent=label;
       const button=$("#localVoiceBtn");if(button){button.dataset.listening=data.state==="LISTENING"?"1":"0";button.textContent=data.state==="LISTENING"?"FINISH SPEAKING":"START LOCAL VOICE";button.disabled=["THINKING","SPEAKING"].includes(data.state)}
+      if(data.state==="READY"||data.state==="ERROR")restoreLiveMicAfterLocalVoice();
       break}
     case "voice.local.transcript":toast("Heard you",String(data.text||""));break;
     case "voice.local.error":toast("Offline voice",String(data.error||"Could not start local voice."),true);break;
@@ -1639,10 +1647,11 @@ $("#localVoiceBtn").addEventListener("click",async()=>{
   }
   const ready=await api("voice.local.status",{});
   if(!ready.ok){$("#localVoiceStatus").textContent="LOCAL SPEECH MODEL NOT SET UP";toast("Offline voice",ready.error||"Set up a local Vosk model first.",true);return;}
-  if(!App.muted){bridge&&bridge.call(JSON.stringify({req:"m"+(++App.seq),method:"ui.mute",data:{}}));}
+  App.localVoiceRestoreMic=!App.muted;
+  if(App.localVoiceRestoreMic){bridge&&bridge.call(JSON.stringify({req:"m"+(++App.seq),method:"ui.mute",data:{}}));}
   button.dataset.listening="1";button.disabled=true;button.textContent="STARTING…";
   const r=await api("voice.local.start",{});
-  if(!r.ok){button.dataset.listening="0";button.disabled=false;button.textContent="START LOCAL VOICE";$("#localVoiceStatus").textContent="LOCAL SETUP NEEDED";toast("Offline voice",r.error||"Could not start local voice.",true);return;}
+  if(!r.ok){button.dataset.listening="0";button.disabled=false;button.textContent="START LOCAL VOICE";$("#localVoiceStatus").textContent="LOCAL SETUP NEEDED";restoreLiveMicAfterLocalVoice();toast("Offline voice",r.error||"Could not start local voice.",true);return;}
   button.disabled=false;button.textContent="LISTENING… CLICK TO FINISH";
   $("#localVoiceStatus").textContent="MICROPHONE AUDIO STAYS ON THIS PC";
 });
