@@ -491,6 +491,15 @@ class JarvisLive:
             core_tool_names=_core_names,
             logger=lambda msg: (print(f"[Plugins] {msg}"), self.ui.write_log(f"SYS: {msg}")),
         )
+        # Manual chat uses the same declared tools and guarded dispatcher as
+        # voice; it never runs model-supplied shell commands directly.
+        nexus_api = getattr(getattr(self.ui, "_win", None), "api", None)
+        nexus_chat = getattr(nexus_api, "chat", None)
+        if nexus_chat is not None:
+            nexus_chat.configure_tools(
+                lambda: list(TOOL_DECLARATIONS) + self._plugin_registry.get_tool_declarations(),
+                self._execute_chat_tool,
+            )
         self.ui.get_plugins = self._plugin_registry.list_for_ui
         self.ui.request_say = self.plugin_say   # plugins: mid-task speech channel
         app_logging.event("plugins_loaded", count=len(self._plugin_registry.list_for_ui()))
@@ -1364,6 +1373,20 @@ class JarvisLive:
         from core.tools_dispatch import execute_tool
         return await execute_tool(self, fc)
 
+    def _execute_chat_tool(self, name: str, args: dict) -> str:
+        """Run a manual-chat tool through the normal permission and confirm gates."""
+        if self._loop is None or not self._loop.is_running():
+            return "The assistant is not ready to run tools; nothing was done."
+        from types import SimpleNamespace
+        call = SimpleNamespace(id=f"manual-{time.time_ns()}", name=name, args=args)
+        try:
+            response = asyncio.run_coroutine_threadsafe(
+                self._execute_tool(call), self._loop).result(timeout=300)
+            data = getattr(response, "response", {})
+            return str(data.get("result") or "Done.") if isinstance(data, dict) else str(data)
+        except Exception as exc:
+            return f"{name} could not complete: {exc}"
+
     async def _execute_tool_confirmed(self, fc) -> str:
         """Run a confirm-gated tool's work once the user pressed CONFIRM.
 
@@ -1502,10 +1525,12 @@ class JarvisLive:
                 plans = diagnosis.diagnose(rep)
                 critical = [p for p in plans if p.finding.severity == "critical"]
                 high = [p for p in plans if p.finding.severity == "high"]
+                medium = [p for p in plans if p.finding.severity == "medium"]
+                advisory = [p for p in plans if p.finding.severity == "low"]
                 lines = [
                     f"Scanned {rep.files_scanned} files, {rep.total_lines:,} lines.",
-                    f"Critical: {len(critical)}   High: {len(high)}   "
-                    f"Total findings: {len(rep.findings)}",
+                    f"Critical errors: {len(critical)}   High: {len(high)}   "
+                    f"Medium: {len(medium)}   Advisory notes: {len(advisory)}",
                 ]
                 if any(p.strategy == "auto_safe" for p in plans):
                     lines.append(

@@ -146,6 +146,80 @@ class NexusAIRoutingTests(unittest.TestCase):
         self.assertIn(("chat.provider", {"provider": "local-offline-tool",
                                          "model": "system_status"}), events)
 
+    def test_manual_chat_executes_declared_tool_and_returns_real_result(self):
+        events = []
+        chat = self._chat(events)
+        declaration = {"name": "open_app", "description": "Open an application",
+                       "parameters": {"type": "OBJECT", "properties": {}}}
+        executed = []
+        chat.configure_tools(lambda: [declaration],
+                             lambda name, args: executed.append((name, args)) or "Opened Notepad.")
+
+        class ToolRouter:
+            request = None
+            def stream(self, request, _on_token, _stop_event, on_provider):
+                self.request = request
+                on_provider("ollama", "local")
+                return ChatResult("", "ollama", "local", tool_calls=(
+                    {"name": "open_app", "args": {"app_name": "Notepad"}},))
+
+        router = ToolRouter()
+        with patch.object(service, "_run_offline_intent", return_value=None), \
+                patch.object(chat, "_settings_and_preferences",
+                             return_value=(None, {"mode": "automatic"})), \
+                patch.object(chat, "_router", return_value=router):
+            result = chat.send({"text": "Open Notepad"})
+
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(executed, [("open_app", {"app_name": "Notepad"})])
+        self.assertEqual(result["reply"], "Opened Notepad.")
+        self.assertIn("tools", router.request.needs)
+        self.assertEqual(router.request.tools, (declaration,))
+
+    def test_morning_briefing_request_loads_real_tools(self):
+        chat = self._chat([])
+        declaration = {"name": "weather_report", "description": "Live weather",
+                       "parameters": {"type": "OBJECT", "properties": {}}}
+        chat.configure_tools(lambda: [declaration], lambda *_: "Live weather unavailable.")
+
+        class BriefingRouter:
+            request = None
+            def stream(self, request, _on_token, _stop_event, on_provider):
+                self.request = request
+                on_provider("ollama", "local")
+                return ChatResult("Sources unavailable.", "ollama", "local")
+
+        router = BriefingRouter()
+        with patch.object(service, "_run_offline_intent", return_value=None), \
+                patch.object(chat, "_settings_and_preferences",
+                             return_value=(None, {"mode": "automatic"})), \
+                patch.object(chat, "_router", return_value=router):
+            result = chat.send({
+                "text": "Generate a morning briefing using live weather and calendar sources; do not invent current information."
+            })
+
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(router.request.tools, (declaration,))
+
+    def test_manual_chat_blocks_unavailable_model_tool_name(self):
+        chat = self._chat([])
+        chat.configure_tools(lambda: [{"name": "known_tool"}],
+                             lambda *_args: self.fail("invalid tool must not run"))
+
+        class ToolRouter:
+            def stream(self, _request, _on_token, _stop_event, on_provider):
+                on_provider("ollama", "local")
+                return ChatResult("", "ollama", "local", tool_calls=(
+                    {"name": "not_declared", "args": {}},))
+
+        with patch.object(service, "_run_offline_intent", return_value=None), \
+                patch.object(chat, "_settings_and_preferences",
+                             return_value=(None, {"mode": "automatic"})), \
+                patch.object(chat, "_router", return_value=ToolRouter()):
+            result = chat.send({"text": "Launch something"})
+        self.assertTrue(result["ok"], result)
+        self.assertIn("blocked", result["reply"])
+
     def test_connectivity_recovery_does_not_cancel_an_active_local_reply(self):
         events = []
         chat = self._chat(events)

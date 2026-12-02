@@ -104,7 +104,8 @@ DEFAULTS: dict[str, ProviderDefaults] = {
     ),
     "ollama": ProviderDefaults(
         label="Ollama (local)", kind="local", base_url="http://127.0.0.1:11434",
-        base_env="OLLAMA_BASE_URL", model_env="OLLAMA_MODEL", auto_select=True,
+        base_env="OLLAMA_BASE_URL", model_env="OLLAMA_MODEL",
+        capabilities=frozenset({"chat", "tools"}), auto_select=True,
     ),
     "lmstudio": ProviderDefaults(
         label="LM Studio (local)", kind="local", base_url="http://127.0.0.1:1234/v1",
@@ -209,7 +210,7 @@ def load_settings(*, path: Optional[Path] = None,
         # until the JSON describes it, because its family is unknown.
         if hint and not any(spec.name == hint for spec in specs):
             caps = (defaults.capabilities
-                    if provider_id in ("gemini", "nvidia", "openai", "anthropic")
+                    if provider_id in ("gemini", "nvidia", "openai", "anthropic", "ollama")
                     else frozenset({"chat"}))
             specs = specs + (ModelSpec(name=hint, capabilities=caps),)
 

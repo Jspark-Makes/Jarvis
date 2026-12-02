@@ -62,10 +62,11 @@ TOOL_DECLARATIONS = [
     {
         "name": "control_vynex",
         "description": (
-            "Controls the independent VYNEX music player over its authenticated "
-            "localhost API. Use for play or search requests, playlist playback, "
-            "pause/resume, stop, previous/next, volume, current track, or opening VYNEX. "
-            "Never claim playback succeeded unless VYNEX returns confirmed status."
+            "Controls the music player selected in Neo Settings. VYNEX supports "
+            "confirmed track and playlist controls through its localhost API. "
+            "Spotify desktop mode supports app launch, Spotify search, and Windows "
+            "media keys, but cannot confirm playback or track details. Never claim "
+            "a track is playing unless the selected player confirms it."
         ),
         "parameters": {
             "type": "OBJECT",

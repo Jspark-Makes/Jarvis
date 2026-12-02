@@ -22,6 +22,14 @@ _DEFAULT_URL = "http://127.0.0.1:47831/v1"
 _ACTIONS = {"play", "pause", "toggle", "stop", "next", "previous", "volume", "track", "playlist", "liked", "seek"}
 
 
+def selected_player() -> str:
+    try:
+        from memory.config_manager import load_api_keys
+        return "spotify" if str(load_api_keys().get("music_player") or "vynex").lower() == "spotify" else "vynex"
+    except Exception:
+        return "vynex"
+
+
 def _config() -> tuple[str, str, str]:
     try:
         from memory.config_manager import load_api_keys
@@ -228,6 +236,11 @@ def handle_command(action: str, query: str = "", volume: float | None = None) ->
 
 
 def dispatch_tool(args: dict) -> str:
+    if selected_player() == "spotify":
+        from core.features import spotify
+        result = spotify.control(str((args or {}).get("action") or "status"),
+                                 query=str((args or {}).get("query") or ""))
+        return str(result.get("message") or result.get("error") or "Spotify did not confirm the request.")
     action = str(args.get("action") or "").strip().lower()
     query = str(args.get("query") or "").strip()[:160]
     if action == "resume":
@@ -356,6 +369,9 @@ def stop_monitor() -> None:
 
 def route_command(text: str) -> str | None:
     """Small, deterministic natural-language music command grammar."""
+    if selected_player() == "spotify":
+        from core.features import spotify
+        return spotify.route_command(text)
     raw = " ".join(str(text or "").strip().split())
     t = raw.lower().strip(" .!?")
     if not t:

@@ -336,6 +336,13 @@ class _Chat:
         self._router_cache = None
         self._router_cache_at = 0.0
         self._monitor = _ConnectivityMonitor(self._on_connectivity_change)
+        self._tool_declarations = None
+        self._tool_executor = None
+
+    def configure_tools(self, declarations, executor) -> None:
+        """Bind the same permission-checked tools used by voice chat."""
+        self._tool_declarations = declarations
+        self._tool_executor = executor
 
     def _emit(self, event: str, data: dict) -> None:
         if self._push:
@@ -619,28 +626,26 @@ class _Chat:
                 return {"ok": True, "reply": computer_reply, "provider": "computer-use"}
         with self._send_lock:
             local_only = bool(payload.get("local_only"))
-            if local_only:
-                try:
-                    turn = _run_offline_intent(text)
-                except Exception as exc:
-                    # A broken optional Core V1 tool must not take down offline
-                    # chat; keep the local Ollama route available as fallback.
-                    print(f"[OfflineCore] {type(exc).__name__}: {exc}")
-                    turn = None
-                if turn is not None:
-                    reply = str(turn.reply or "").strip()
-                    if reply:
-                        self.history.extend(({"role": "user", "text": text},
-                                             {"role": "assistant", "text": reply}))
-                        self._emit("chat.delta", {"text": reply, "replace": True})
-                        self._emit("chat.provider", {
-                            "provider": "local-offline-tool",
-                            "model": str((turn.intent or {}).get("tool") or "JARVIS Core"),
-                        })
-                        self._emit("jarvis.state", {"state": "SPEAKING"})
-                        return {"ok": True, "reply": reply,
-                                "provider": "local-offline-tool",
-                                "approval_required": bool(turn.needs_approval)}
+            try:
+                turn = _run_offline_intent(text)
+            except Exception as exc:
+                # A broken optional Core V1 tool must not take down chat.
+                print(f"[OfflineCore] {type(exc).__name__}: {exc}")
+                turn = None
+            if turn is not None:
+                reply = str(turn.reply or "").strip()
+                if reply:
+                    self.history.extend(({"role": "user", "text": text},
+                                         {"role": "assistant", "text": reply}))
+                    self._emit("chat.delta", {"text": reply, "replace": True})
+                    self._emit("chat.provider", {
+                        "provider": "local-offline-tool" if local_only else "local-command",
+                        "model": str((turn.intent or {}).get("tool") or "JARVIS Core"),
+                    })
+                    self._emit("jarvis.state", {"state": "SPEAKING"})
+                    return {"ok": True, "reply": reply,
+                            "provider": "local-offline-tool" if local_only else "local-command",
+                            "approval_required": bool(turn.needs_approval)}
             network_online = False if local_only else self._monitor.online()
             route_online = network_online
             try:
@@ -711,14 +716,38 @@ class _Chat:
             # falls back through providers to Ollama. Local-only is reserved
             # for explicit offline/private requests.
             privacy = "local_only" if local_only else "any"
+            action_request = bool(
+                self._tool_executor and self._tool_declarations
+                and re.search(
+                    r"\b(open|launch|start|close|quit|install|uninstall|run|execute|"
+                    r"search|find|download|save|create|make|build|edit|modify|delete|"
+                    r"remove|move|copy|rename|send|play|pause|resume|skip|turn|switch|"
+                    r"enable|disable|set|change|take|capture|screenshot|check|scan|"
+                    r"repair|fix|control|use|book|track|show|display|clean|restart|"
+                    r"generate|briefing|"
+                    r"shutdown|lock|unlock|gesture|feature|task)\b", text, re.I))
+            declarations = ()
+            if action_request:
+                try:
+                    declarations = tuple(self._tool_declarations())
+                except Exception as exc:
+                    print(f"[Chat tools] Could not load tool list: {exc}")
+                    action_request = False
+            request_system = apply_personality(self.PROMPT)
+            if declarations:
+                request_system += (
+                    " For requests to perform actions, use the supplied tools. "
+                    "Never claim an action succeeded until the tool result confirms it."
+                )
             request = ChatRequest(
                 messages=tuple(Message(
                     "assistant" if item["role"] == "assistant" else "user",
                     str(item["text"])) for item in self.history),
-                system=apply_personality(self.PROMPT),
+                system=request_system,
                 temperature=0.2, max_tokens=512,
                 privacy=privacy,
                 complexity=complexity,
+                tools=declarations,
             )
             try:
                 result = router.stream(request, on_token, stop_event, on_provider)
@@ -739,7 +768,27 @@ class _Chat:
                     if self._stop_event is stop_event:
                         self._stop_event = None
 
-            reply = "".join(reply_parts).strip() or result.text.strip()
+            if result.tool_calls:
+                allowed = {str(tool.get("name")) for tool in declarations
+                           if isinstance(tool, dict) and tool.get("name")}
+                outcomes = []
+                for call in result.tool_calls[:3]:
+                    name = str(call.get("name") or "")
+                    args = call.get("args")
+                    if name not in allowed or not isinstance(args, dict):
+                        outcomes.append("I blocked an invalid or unavailable tool request.")
+                        continue
+                    try:
+                        outcome = str(self._tool_executor(name, args) or "Done.")
+                    except Exception as exc:
+                        outcome = f"{name} failed safely: {exc}"
+                    outcomes.append(outcome)
+                reply = "\n".join(outcomes).strip()
+                reply_parts.clear()
+                last_delta_text = ""
+                self._emit("chat.delta", {"text": reply, "replace": True})
+            else:
+                reply = "".join(reply_parts).strip() or result.text.strip()
             if not reply:
                 self.history.pop()
                 if stop_event.is_set():
@@ -1189,8 +1238,13 @@ class NexusAPI:
             "selfrepair.updated", event) if self._push else None
         monitor.add_listener(self._selfrepair_listener)
         try:
-            from core.features.vynex import update_monitor
-            update_monitor(lambda state: push("music.update", state))
+            from core.features import vynex
+            if vynex.selected_player() == "spotify":
+                vynex.stop_monitor()
+                from core.features.spotify import status
+                push("music.update", status())
+            else:
+                vynex.update_monitor(lambda state: push("music.update", state))
         except Exception:
             pass
 
@@ -1322,11 +1376,20 @@ class NexusAPI:
             return {"ok": False, "error": f"Unknown self-repair command: {sub}"}
         if method.startswith("music."):
             from core.features import vynex
+            selected = vynex.selected_player()
             sub = method.split(".", 1)[1]
             if sub == "status":
+                if selected == "spotify":
+                    from core.features import spotify
+                    return spotify.status()
                 return vynex.status()
             if sub == "control":
                 data = payload if isinstance(payload, dict) else {}
+                if selected == "spotify":
+                    from core.features import spotify
+                    return spotify.control(
+                        str(data.get("action") or ""),
+                        query=str(data.get("query") or ""))
                 result = vynex.control(
                     str(data.get("action") or ""),
                     query=str(data.get("query") or ""),
@@ -1338,14 +1401,31 @@ class NexusAPI:
                     self._push("music.update", result.get("status") or vynex.status())
                 return result
             if sub == "search":
+                if selected == "spotify":
+                    return {"ok": False, "error": "Spotify desktop search opens in Spotify; choose a result there to play it."}
                 return vynex.search(str((payload or {}).get("query") or ""))
             if sub == "playlists":
+                if selected == "spotify":
+                    return {"ok": False, "error": "Spotify playlists are unavailable in desktop-only mode."}
                 return vynex.playlists()
             if sub == "artwork":
+                if selected == "spotify":
+                    return {"ok": False, "error": "Spotify artwork is unavailable in desktop-only mode."}
                 return vynex.artwork(str((payload or {}).get("coverId") or ""))
             if sub == "open":
+                if selected == "spotify":
+                    from core.features import spotify
+                    return spotify.control("open")
                 return vynex.open_vynex()
             if sub == "connect":
+                if selected == "spotify":
+                    from core.features import spotify
+                    from core.features.vynex import stop_monitor
+                    stop_monitor()
+                    result = spotify.status()
+                    if self._push:
+                        self._push("music.update", result)
+                    return result
                 from core.features.vynex import update_monitor
                 update_monitor(lambda state: self._push("music.update", state))
                 result = vynex.status()

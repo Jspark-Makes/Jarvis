@@ -3,146 +3,446 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080a14">
-  <meta name="description" content="Meet NEO, a voice-first Windows desktop assistant with cloud and local AI, useful computer tools, and controls that stay in your hands.">
+  <meta name="theme-color" content="#f4f1e9">
+  <meta name="description" content="Meet NEO, a Windows desktop assistant for voice, AI, and practical computer tools. Choose local or cloud AI and stay in control.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NEO — Your desktop, working with you">
-  <meta property="og:description" content="A voice-first desktop companion with local and cloud AI, practical tools, and clear controls.">
+  <meta property="og:description" content="Voice, AI, and useful desktop tools in one Windows companion. Your settings, your call.">
   <title>NEO — Your desktop, working with you</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #080a14;
-      --surface: #101426;
-      --surface-raised: #141a2f;
-      --line: #ffffff18;
-      --text: #f5f7ff;
-      --muted: #a5aec7;
-      --blue: #438bfa;
-      --violet: #895cf4;
-      --pink: #e84bc4;
-      --cyan: #79dfff;
-      --radius: 22px;
+      color-scheme: light;
+      --paper: #f4f1e9;
+      --ink: #12151d;
+      --muted: #555b65;
+      --blue: #284fe0;
+      --cyan: #8fe6eb;
+      --lime: #d8f36a;
+      --line: #161a2424;
+      --radius: 24px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 78% 4%, #6436bd25 0, transparent 34rem),
-        radial-gradient(ellipse at 14% 22%, #146bc921 0, transparent 32rem),
-        var(--bg);
-      font: 16px/1.65 "Segoe UI", Inter, system-ui, sans-serif;
-    }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.55 "Segoe UI", Inter, system-ui, sans-serif; }
     a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-    .topbar {
-      position: sticky; top: 0; z-index: 5;
-      border-bottom: 1px solid #ffffff12;
-      background: #080a14d9; backdrop-filter: blur(18px);
-    }
-    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 850; letter-spacing: .19em; text-decoration: none; }
-    .brand-mark { width: 36px; height: 36px; filter: drop-shadow(0 0 12px #568bff69); }
-    .navlinks { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: 14px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .wrap { width: min(1220px, calc(100% - 56px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 5; background: #f4f1e9ed; backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 900; letter-spacing: .12em; text-decoration: none; }
+    .brand-mark { width: 32px; height: 32px; }
+    .navlinks { display: flex; align-items: center; gap: clamp(16px, 3vw, 38px); color: #3f444c; font-size: 13px; font-weight: 650; }
     .navlinks a, .footer a { text-decoration: none; }
-    .navlinks a:hover, .footer a:hover { color: var(--cyan); }
-    .nav-cta { padding: 9px 15px; border: 1px solid #79dfff55; border-radius: 12px; color: var(--text)!important; background: #79dfff12; }
-    .hero { min-height: 610px; padding-block: 88px 78px; display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 46px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 6px 11px; border: 1px solid #79dfff40; border-radius: 99px; color: #a9eaff; background: #79dfff0c; font-size: 12px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
-    h1 { margin: 23px 0 18px; max-width: 650px; font-size: clamp(46px, 6.5vw, 78px); line-height: 1.01; letter-spacing: -.065em; }
-    .gradient { color: transparent; background: linear-gradient(95deg, #f5f7ff 7%, var(--cyan) 44%, #9c81ff 76%, #f17bd9); background-clip: text; }
-    .intro { max-width: 560px; color: var(--muted); font-size: 18px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
-    .button { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 1px solid #83a9ff62; border-radius: 14px; background: linear-gradient(108deg, #2864d8, #7954d8 74%, #a348ce); box-shadow: 0 10px 32px #438bfa28; font-size: 14px; font-weight: 750; text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
-    .button:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 14px 40px #438bfa3b; }
-    .button.secondary { border-color: var(--line); background: #ffffff08; box-shadow: none; }
-    .microcopy { margin: 15px 0 0; color: #808ba7; font-size: 12px; }
-    .visual {
-      position: relative; min-height: 400px; display: grid; place-items: center; isolation: isolate;
-    }
-    .visual::before, .visual::after { content: ""; position: absolute; z-index: -1; border: 1px solid #67baff29; border-radius: 50%; transform: rotate(-24deg); }
-    .visual::before { width: min(440px, 90vw); height: 230px; box-shadow: 0 0 70px #397bdf17; }
-    .visual::after { width: min(490px, 94vw); height: 300px; border-color: #d76aff26; transform: rotate(28deg); }
-    .visual-grid { position: absolute; inset: 35px 0; opacity: .18; z-index: -1; background-image: radial-gradient(#a7d7ff 1px, transparent 1px); background-size: 20px 20px; mask-image: radial-gradient(ellipse, #000 10%, transparent 72%); }
-    .preview {
-      width: min(440px, 100%); padding: 20px; border: 1px solid #93acff4a; border-radius: 25px;
-      background: linear-gradient(145deg, #171d34ee, #0d1122f2); box-shadow: 0 32px 90px #0008, inset 0 1px #ffffff18;
-      transform: rotate(-2deg);
-    }
-    .preview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 15px; border-bottom: 1px solid var(--line); color: #c4cde2; font-size: 12px; }
-    .preview-brand { display: flex; align-items: center; gap: 9px; color: var(--text); font-weight: 800; letter-spacing: .17em; }
-    .preview-status { color: #9ee6ff; }
-    .preview-body { padding: 25px 8px 13px; text-align: center; }
-    .neon-mark { width: 112px; height: 112px; margin: 0 auto 18px; filter: drop-shadow(0 0 22px #598aff70); }
-    .preview-title { margin: 0; font-size: 21px; font-weight: 750; }
-    .preview-copy { margin: 5px 0 18px; color: var(--muted); font-size: 13px; }
-    .wave { height: 33px; display: flex; align-items: center; justify-content: center; gap: 4px; }
-    .wave i { width: 3px; height: var(--h); border-radius: 3px; background: linear-gradient(var(--cyan), #7a75ee); opacity: .8; }
-    .preview-foot { display: flex; justify-content: space-between; padding-top: 15px; border-top: 1px solid var(--line); color: #9ca8c4; font-size: 11px; }
-    .float-chip { position: absolute; right: 0; bottom: 12px; padding: 10px 14px; border: 1px solid #79dfff38; border-radius: 13px; background: #10182b; color: #cdeaff; font-size: 12px; box-shadow: 0 12px 35px #0006; }
-    section { scroll-margin-top: 90px; }
-    .section { padding-block: 66px; }
-    .section-head { max-width: 690px; margin-bottom: 30px; }
-    h2 { margin: 0 0 10px; font-size: clamp(29px, 4vw, 43px); line-height: 1.12; letter-spacing: -.045em; }
-    .section-lead { margin: 0; color: var(--muted); }
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .feature { min-height: 204px; padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg, #151b30dd, #0e1222dd); box-shadow: inset 0 1px #ffffff0a; }
-    .feature:nth-child(3n+1) { border-color: #438bfa55; }
-    .feature:nth-child(3n+2) { border-color: #895cf444; }
-    .feature:nth-child(3n) { border-color: #e84bc433; }
-    .feature-icon { width: 39px; height: 39px; display: grid; place-items: center; margin-bottom: 16px; border: 1px solid #79dfff38; border-radius: 13px; color: var(--cyan); background: #438bfa14; font-size: 18px; }
-    .feature h3 { margin: 0 0 6px; font-size: 17px; }
-    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .info-card { padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, #12182b, #0c1020); }
-    .info-card.ai { background: radial-gradient(ellipse at 100% 0, #438bfa20, transparent 58%), #101426; border-color: #438bfa44; }
-    .info-card.control { background: radial-gradient(ellipse at 100% 0, #e84bc41a, transparent 58%), #101426; border-color: #b05de447; }
-    .label { color: var(--cyan); font-size: 11px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
-    .info-card h3 { margin: 10px 0 7px; font-size: 23px; }
-    .info-card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
-    .tag { padding: 5px 9px; border: 1px solid #ffffff1a; border-radius: 99px; color: #d0d8eb; background: #ffffff07; font-size: 11px; }
-    .download { position: relative; overflow: hidden; padding: clamp(26px, 5vw, 48px); border: 1px solid #8d79e65a; border-radius: 26px; background: radial-gradient(ellipse at 100% 0, #e84bc426, transparent 52%), radial-gradient(ellipse at 0 100%, #438bfa23, transparent 53%), #101426; text-align: center; }
-    .download h2 { margin-top: 13px; }
-    .download .section-lead { max-width: 580px; margin: 0 auto; }
-    .download .actions { justify-content: center; }
-    .footer { margin-top: 70px; padding: 27px 0 38px; border-top: 1px solid #ffffff14; color: #8e9ab5; font-size: 13px; }
-    .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 19px; }
-    .footer a { color: #c3cde1; }
-    @keyframes breathe { 0%,100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(-1deg) translateY(-6px); } }
-    .preview { animation: breathe 7s ease-in-out infinite; }
-    @media (max-width: 840px) {
-      .hero { min-height: auto; grid-template-columns: 1fr; padding-block: 68px 55px; gap: 24px; }
+    .navlinks a:hover, .footer a:hover { color: var(--blue); }
+    .nav-cta { padding: 10px 17px; border: 1px solid var(--ink); border-radius: 99px; color: white !important; background: var(--ink); }
+    .hero { min-height: 650px; padding-block: 90px 78px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 48px; }
+    .eyebrow, .label { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--blue); }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px #284fe01c; }
+    h1 { max-width: 720px; margin: 21px 0 20px; font-size: clamp(58px, 8vw, 108px); line-height: .91; letter-spacing: -.085em; }
+    .title-accent { color: var(--blue); }
+    .intro { max-width: 540px; margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 20px); }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
+    .button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 1px solid var(--blue); border-radius: 99px; color: white; background: var(--blue); font-size: 14px; font-weight: 750; text-decoration: none; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+    .button:hover { transform: translateY(-2px); background: #1e3fc2; box-shadow: 0 10px 25px #284fe033; }
+    .button.secondary { border-color: var(--line); color: var(--ink); background: transparent; }
+    .button.secondary:hover { background: white; box-shadow: none; }
+    .microcopy { margin: 14px 0 0; color: #6f747b; font-size: 12px; }
+    .hero-art { position: relative; min-height: 430px; display: grid; place-items: center; isolation: isolate; }
+    .art-orbit { position: absolute; width: min(440px, 95%); aspect-ratio: 1; border: 1px solid #284fe04a; border-radius: 50%; transform: rotate(-24deg) scaleY(.7); }
+    .art-orbit::before, .art-orbit::after { content: ""; position: absolute; inset: 22px; border: 1px solid #1519222c; border-radius: 50%; transform: rotate(50deg) scaleY(.7); }
+    .art-orbit::after { inset: -24px; border-color: #d8f36a; transform: rotate(-52deg) scaleY(.68); }
+    .art-sticker { position: absolute; z-index: 2; top: 4%; right: 2%; width: 114px; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; background: var(--lime); text-align: center; font-size: 11px; font-weight: 900; line-height: 1.25; letter-spacing: .08em; transform: rotate(10deg); }
+    .device { position: relative; width: min(410px, 91%); padding: 11px; border: 1px solid var(--ink); border-radius: 27px; background: #fffefa; box-shadow: 12px 14px 0 var(--ink); transform: rotate(-3deg); }
+    .device-top { min-height: 37px; display: flex; align-items: center; justify-content: space-between; padding: 0 9px; border-bottom: 1px solid var(--line); font-size: 10px; font-weight: 850; letter-spacing: .12em; }
+    .device-lights { display: flex; gap: 4px; }
+    .device-lights i { width: 7px; height: 7px; border-radius: 50%; background: #c8c9c6; }
+    .device-main { min-height: 286px; display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 17px 10px 10px; }
+    .device-rail { display: flex; flex-direction: column; align-items: center; gap: 11px; padding-top: 4px; }
+    .rail-dot { width: 24px; height: 24px; border: 1px solid #19202b45; border-radius: 8px; }
+    .rail-dot.active { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 6px #fff; }
+    .mini-window { padding: 16px; border: 1px solid #12151d22; border-radius: 16px; background: #f4f1e9; }
+    .mini-overline { color: #68707c; font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .mini-window h2 { max-width: 240px; margin: 8px 0 16px; font-size: 27px; line-height: 1.02; letter-spacing: -.06em; }
+    .command { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 11px; border: 1px solid #161a2424; border-radius: 11px; color: #656a71; background: white; font-size: 10px; }
+    .command b { padding: 5px 8px; border-radius: 99px; color: white; background: var(--blue); font-size: 9px; }
+    .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+    .mini-tile { min-height: 65px; padding: 9px; border: 1px solid #161a2420; border-radius: 11px; background: white; font-size: 9px; }
+    .mini-tile strong { display: block; margin-top: 8px; font-size: 12px; }
+    .float-note { position: absolute; bottom: 5%; left: 1%; padding: 12px 16px; border: 1px solid var(--ink); border-radius: 13px; color: white; background: var(--blue); box-shadow: 4px 5px 0 var(--ink); font-size: 11px; font-weight: 800; transform: rotate(3deg); }
+    .ticker { overflow: hidden; color: white; background: var(--ink); }
+    .ticker-track { width: max-content; display: flex; align-items: center; gap: 26px; padding: 15px 0; animation: ticker 32s linear infinite; }
+    .ticker span { font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .ticker i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+    .section { padding-block: 105px; }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 37px; }
+    .section-top > div { max-width: 760px; }
+    h2 { margin: 12px 0 12px; font-size: clamp(38px, 5.7vw, 70px); line-height: .98; letter-spacing: -.075em; }
+    .section-lead { max-width: 590px; margin: 0; color: var(--muted); font-size: 17px; }
+    .index { flex: 0 0 auto; align-self: start; color: var(--blue); font-size: 12px; font-weight: 850; letter-spacing: .14em; }
+    .showcase { display: grid; grid-template-columns: 1.08fr .92fr; gap: 17px; }
+    .show-card { min-height: 395px; position: relative; overflow: hidden; padding: 28px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--blue); color: white; }
+    .show-card.alt { color: var(--ink); background: var(--lime); }
+    .show-card.dark { color: white; background: #191e2a; }
+    .show-card .label { opacity: .78; }
+    .show-card h3 { max-width: 440px; margin: 25px 0 9px; font-size: clamp(29px, 4vw, 48px); line-height: .98; letter-spacing: -.06em; }
+    .show-card p { max-width: 430px; margin: 0; opacity: .8; font-size: 14px; }
+    .card-number { position: absolute; top: 25px; right: 27px; font-size: 12px; font-weight: 850; }
+    .art-mic { position: absolute; right: 35px; bottom: -31px; width: 184px; height: 184px; display: grid; place-items: center; border: 1px solid #ffffff79; border-radius: 50%; background: #ffffff17; }
+    .art-mic::before, .art-mic::after { content: ""; position: absolute; inset: 20px; border: 1px solid #ffffff82; border-radius: 50%; }
+    .art-mic::after { inset: 39px; border-color: #d8f36a; }
+    .mic-glyph { width: 33px; height: 58px; border: 5px solid white; border-radius: 22px; position: relative; }
+    .mic-glyph::before { content: ""; position: absolute; left: -12px; top: 21px; width: 47px; height: 24px; border: 3px solid white; border-top: 0; border-radius: 0 0 25px 25px; }
+    .mini-sphere { position: absolute; right: 26px; bottom: -68px; width: 220px; height: 220px; border: 1px solid #12151d; border-radius: 46% 54% 50% 44%; background: linear-gradient(140deg, #92e9ed 3%, #d9f36a 44%, #ff9d55 100%); transform: rotate(-26deg); }
+    .mini-sphere::after { content: "N"; position: absolute; inset: 0; display: grid; place-items: center; color: #141820; font-size: 120px; font-weight: 900; letter-spacing: -.15em; }
+    .showcase-small { display: grid; grid-template-rows: 1fr 1fr; gap: 17px; }
+    .showcase-small .show-card { min-height: 189px; }
+    .showcase-small .show-card h3 { max-width: 320px; margin-top: 18px; font-size: clamp(25px, 3vw, 36px); }
+    .showcase-small .show-card p { max-width: 310px; font-size: 13px; }
+    .gesture-art { position: absolute; right: 24px; bottom: 22px; color: var(--blue); font-size: 58px; line-height: 1; transform: rotate(-13deg); }
+    .approach { color: white; background: var(--ink); }
+    .approach .section { padding-block: 96px; }
+    .approach .section-lead { color: #c1c5cc; }
+    .approach .label { color: var(--cyan); }
+    .feature-list { margin-top: 39px; border-top: 1px solid #ffffff35; }
+    .feature-row { display: grid; grid-template-columns: 72px minmax(180px, .9fr) 1.1fr 34px; align-items: center; gap: 18px; padding: 22px 0; border-bottom: 1px solid #ffffff35; text-decoration: none; transition: padding .2s ease, color .2s ease; }
+    .feature-row:hover { padding-inline: 10px; color: var(--lime); }
+    .feature-row .num { color: var(--cyan); font-size: 11px; font-weight: 800; }
+    .feature-row strong { font-size: clamp(19px, 2.2vw, 25px); letter-spacing: -.04em; }
+    .feature-row span:nth-child(3) { color: #b9bdc7; font-size: 13px; }
+    .feature-row .arrow { justify-self: end; font-size: 20px; }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 32px; }
+    .choice-card { min-height: 230px; padding: 27px; border: 1px solid var(--ink); border-radius: var(--radius); background: #fffefa; }
+    .choice-card.blue { color: white; background: var(--blue); }
+    .choice-card .label { opacity: .72; }
+    .choice-card h3 { margin: 21px 0 8px; font-size: 28px; line-height: 1.05; letter-spacing: -.05em; }
+    .choice-card p { max-width: 500px; margin: 0; opacity: .78; font-size: 14px; }
+    .faq { background: #e8e6de; }
+    .faq-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 60px; }
+    .faq-grid h2 { max-width: 420px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; cursor: pointer; list-style: none; font-size: 16px; font-weight: 750; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--blue); font-size: 23px; font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    details p { max-width: 650px; margin: -4px 0 21px; color: var(--muted); font-size: 14px; }
+    .download { position: relative; overflow: hidden; padding: clamp(36px, 7vw, 86px); border: 1px solid var(--ink); border-radius: 30px; color: white; background: var(--blue); }
+    .download::after { content: "N"; position: absolute; top: -88px; right: 4%; color: #ffffff13; font-size: clamp(260px, 38vw, 480px); font-weight: 900; line-height: 1; letter-spacing: -.17em; pointer-events: none; }
+    .download .label { color: var(--lime); }
+    .download h2 { position: relative; z-index: 1; max-width: 760px; margin-top: 15px; }
+    .download .section-lead { position: relative; z-index: 1; color: #e3e8ff; }
+    .download .actions { position: relative; z-index: 1; }
+    .download .button { border-color: white; color: var(--ink); background: white; }
+    .download .button.secondary { border-color: #ffffff80; color: white; background: transparent; }
+    .footer { padding: 28px 0 38px; border-top: 1px solid var(--line); color: #666b73; font-size: 12px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 21px; }
+    .footer a { font-weight: 700; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    @keyframes float { 0%,100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-2deg) translateY(-7px); } }
+    .device { animation: float 7s ease-in-out infinite; }
+    @media (max-width: 850px) {
+      .hero { min-height: 0; grid-template-columns: 1fr; padding-block: 76px 54px; gap: 22px; }
       .hero-copy { text-align: center; }
       .intro { margin-inline: auto; }
       .actions { justify-content: center; }
-      .visual { min-height: 340px; }
-      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-art { min-height: 400px; }
+      .section { padding-block: 76px; }
+      .section-top { align-items: start; }
+      .showcase { grid-template-columns: 1fr; }
+      .showcase-small { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .showcase-small .show-card { min-height: 245px; }
+      .faq-grid { grid-template-columns: 1fr; gap: 27px; }
     }
     @media (max-width: 560px) {
-      .wrap { width: min(100% - 28px, 1120px); }
-      .nav { min-height: 62px; }
-      .navlinks { gap: 13px; font-size: 12px; }
-      .navlinks a:nth-child(2) { display: none; }
-      .nav-cta { padding: 7px 10px; }
-      .hero { padding-top: 55px; }
-      h1 { font-size: clamp(43px, 13vw, 62px); }
-      .intro { font-size: 16px; }
-      .visual { min-height: 300px; }
-      .preview { padding: 16px; }
-      .feature-grid, .split { grid-template-columns: 1fr; }
-      .feature { min-height: 0; }
-      .section { padding-block: 48px; }
-      .float-chip { right: -4px; bottom: 0; }
+      .wrap { width: min(100% - 30px, 1220px); }
+      .nav { min-height: 65px; }
+      .navlinks { gap: 12px; font-size: 11px; }
+      .navlinks a:first-child, .navlinks a:nth-child(2) { display: none; }
+      .nav-cta { padding: 9px 13px; }
+      .hero { padding-top: 58px; }
+      h1 { font-size: clamp(55px, 16vw, 78px); }
+      .hero-art { min-height: 320px; }
+      .art-sticker { width: 84px; font-size: 9px; }
+      .device { width: 92%; box-shadow: 7px 9px 0 var(--ink); }
+      .device-main { min-height: 245px; grid-template-columns: 39px 1fr; gap: 8px; padding: 12px 6px 6px; }
+      .mini-window { padding: 12px; }
+      .mini-window h2 { font-size: 23px; }
+      .float-note { bottom: 0; font-size: 10px; }
+      .section { padding-block: 62px; }
+      .section-top { display: block; }
+      .index { display: block; margin-top: 18px; }
+      .show-card { min-height: 335px; padding: 22px; }
+      .showcase-small { grid-template-columns: 1fr; }
+      .showcase-small .show-card { min-height: 205px; }
+      .art-mic { right: 7px; width: 130px; height: 130px; }
+      .mini-sphere { width: 160px; height: 160px; }
+      .mini-sphere::after { font-size: 90px; }
+      .feature-row { grid-template-columns: 34px 1fr 24px; gap: 11px; padding-block: 18px; }
+      .feature-row span:nth-child(3) { grid-column: 2 / 3; grid-row: 2; }
+      .feature-row .arrow { grid-column: 3; grid-row: 1 / 3; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .download { padding: 32px 23px; }
+      .footer-row { align-items: start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    /* Motion-led NEO art direction: an immersive violet field with subtle scan texture. */
+    :root {
+      color-scheme: dark;
+      --paper: #3210b8;
+      --ink: #fbf8ff;
+      --muted: #ded4ff;
+      --blue: #a9f2ff;
+      --cyan: #c6acff;
+      --lime: #e7ff77;
+      --line: #ffffff35;
+    }
+    body {
+      position: relative;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 52% 0%, #702cff 0, transparent 45rem), linear-gradient(135deg, #3210b8, #4c11d8 48%, #260d91);
+      background-attachment: fixed;
+    }
+    body::before {
+      position: fixed; z-index: 10; inset: 0; content: ""; pointer-events: none; opacity: .12;
+      background: repeating-linear-gradient(to bottom, #fff 0 1px, transparent 1px 4px);
+      mix-blend-mode: soft-light;
+    }
+    body::after {
+      position: fixed; z-index: -1; inset: 0; content: ""; pointer-events: none; opacity: .15;
+      background-image: radial-gradient(#fff 0.55px, transparent .7px); background-size: 5px 5px;
+      mask-image: linear-gradient(135deg, #000, transparent 78%);
+    }
+    .topbar { border-color: #ffffff21; background: #3210b8c9; }
+    .navlinks { color: #eee8ff; }
+    .navlinks a:hover, .footer a:hover { color: var(--lime); }
+    .nav-cta { border-color: var(--lime); color: #24105f !important; background: var(--lime); }
+    .nav-cta:hover { box-shadow: 0 0 28px #e7ff7766; }
+    .hero { min-height: min(790px, calc(100svh - 76px)); }
+    .eyebrow { color: var(--lime); }
+    .live-dot { background: var(--lime); box-shadow: 0 0 0 4px #e7ff7730, 0 0 18px #e7ff77; animation: signal 2s ease-in-out infinite; }
+    h1 { text-transform: uppercase; letter-spacing: -.075em; }
+    .title-accent { color: var(--lime); text-shadow: 0 0 34px #e7ff7735; }
+    .intro, .microcopy { color: #e0d5ff; }
+    .button { border-color: var(--lime); color: #24105f; background: var(--lime); box-shadow: 0 0 30px #e7ff7722; }
+    .button:hover { border-color: white; color: #24105f; background: white; box-shadow: 0 0 35px #ffffff58; }
+    .button.secondary { border-color: #ffffff73; color: white; background: #ffffff0d; }
+    .button.secondary:hover { color: #28105f; background: white; }
+    .hero-art { perspective: 1100px; }
+    .art-orbit { border-color: #c8aaff70; animation: orbit-drift 18s linear infinite; }
+    .art-orbit::before { border-color: #ffffff55; }
+    .art-orbit::after { border-color: var(--lime); }
+    .art-sticker { color: #21105d; background: var(--lime); box-shadow: 0 0 30px #e7ff7744; animation: sticker-drift 6s ease-in-out infinite; }
+    .device {
+      border-color: #e9deff; background: #291077; box-shadow: 12px 14px 0 #1b075f, 0 0 60px #d5c1ff35;
+      transform: rotate(-3deg) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+      transition: transform .22s ease-out;
+      animation: device-float 7s ease-in-out infinite;
+    }
+    .hero-copy > * { animation: hero-rise .7s both; }
+    .hero-copy > *:nth-child(2) { animation-delay: 90ms; }
+    .hero-copy > *:nth-child(3) { animation-delay: 170ms; }
+    .hero-copy > *:nth-child(4) { animation-delay: 250ms; }
+    .hero-copy > *:nth-child(5) { animation-delay: 330ms; }
+    .device-top { border-color: #ffffff35; color: #f3edff; }
+    .device-lights i { background: #d5c1ff; }
+    .device-main { position: relative; }
+    .mini-window { color: #26105f; background: #f6f1ff; box-shadow: inset 0 0 0 1px #fff; }
+    .mini-window h2 { color: #26105f; }
+    .mini-tile, .command { color: #343044; background: #fff; }
+    .rail-dot { border-color: #ffffff6b; }
+    .rail-dot.active { border-color: var(--lime); background: var(--lime); box-shadow: inset 0 0 0 6px #3210b8; }
+    .float-note { border-color: var(--lime); color: #26105f; background: var(--lime); box-shadow: 4px 5px 0 #1b075f; animation: note-drift 4.5s ease-in-out infinite; }
+    .ticker { border-block: 1px solid #ffffff36; background: #20086d; }
+    .ticker i { box-shadow: 0 0 15px var(--lime); }
+    .section-top .label, .label { color: var(--lime); }
+    .section-lead { color: #ded4ff; }
+    .index { color: var(--lime); }
+    .show-card { border-color: #ffffff7a; background: linear-gradient(145deg, #6840e7, #3210a8); box-shadow: 0 18px 50px #19065b44; }
+    .show-card.alt { color: #28105f; background: linear-gradient(145deg, #e7ff77, #b4f5d2); }
+    .show-card.dark { color: white; background: linear-gradient(145deg, #220a70, #16064e); }
+    .show-card, .choice-card { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+    .show-card:hover, .choice-card:hover { transform: translateY(-6px) rotateX(1deg); box-shadow: 0 25px 60px #17064d70; }
+    .art-mic { animation: mic-pulse 4.5s ease-in-out infinite; }
+    .art-mic::before { animation: ring-pulse 3.6s ease-in-out infinite; }
+    .mini-sphere { animation: sphere-turn 14s ease-in-out infinite alternate; box-shadow: 0 0 45px #e7ff7750; }
+    .approach { background: linear-gradient(145deg, #1e086e, #16064d); }
+    .approach .section-lead { color: #d9cefa; }
+    .approach .label { color: var(--lime); }
+    .feature-list { border-color: #ffffff42; }
+    .feature-row { border-color: #ffffff42; }
+    .feature-row .num { color: var(--lime); }
+    .feature-row span:nth-child(3) { color: #d9cefa; }
+    .feature-row:hover { color: var(--lime); }
+    .choice-card { border-color: #ffffff6b; color: #29105f; background: #f6f1ff; }
+    .choice-card .label { color: #4526b5; }
+    .choice-card p { color: #51496a; opacity: 1; }
+    .choice-card.blue { color: #24105f; border-color: var(--lime); background: var(--lime); }
+    .choice-card.blue .label, .choice-card.blue p { color: #352663; }
+    .faq { color: white; background: #260d83; }
+    .faq .section-lead { color: #d9cefa; }
+    .faq .faq-list, .faq details { border-color: #ffffff42; }
+    .faq details p { color: #d9cefa; }
+    .faq summary::after { color: var(--lime); }
+    .download { border-color: #ffffff8f; color: white; background: linear-gradient(125deg, #7a3cff, #3610bb 63%, #230a78); box-shadow: 0 0 70px #c2a1ff21; }
+    .download .label { color: var(--lime); }
+    .download .section-lead { color: #e1d8ff; }
+    .download .button { border-color: var(--lime); color: #24105f; background: var(--lime); }
+    .download .button.secondary { border-color: #ffffff90; color: white; background: #ffffff0b; }
+    .footer { border-color: #ffffff36; color: #d2c8f2; }
+    .footer a { color: white; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .showcase .show-card:nth-child(1) { transition-delay: 70ms; }
+    .showcase-small .show-card:nth-child(1) { transition-delay: 150ms; }
+    .showcase-small .show-card:nth-child(2) { transition-delay: 230ms; }
+    .feature-row { transition: padding .2s ease, color .2s ease, background .2s ease; }
+    .feature-row:hover { background: #ffffff0a; }
+    details summary { transition: color .2s ease; }
+    details[open] summary { color: var(--lime); }
+    @keyframes signal { 50% { box-shadow: 0 0 0 9px #e7ff770d, 0 0 24px #e7ff77; } }
+    @keyframes hero-rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes device-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+    @keyframes orbit-drift { to { transform: rotate(336deg) scaleY(.7); } }
+    @keyframes sticker-drift { 0%,100% { translate: 0 0; rotate: 10deg; } 50% { translate: 0 -10px; rotate: 5deg; } }
+    @keyframes note-drift { 0%,100% { translate: 0 0; rotate: 3deg; } 50% { translate: 0 -6px; rotate: 1deg; } }
+    @keyframes mic-pulse { 0%,100% { scale: 1; } 50% { scale: 1.06; } }
+    @keyframes ring-pulse { 0%,100% { transform: scale(.94); opacity: .55; } 50% { transform: scale(1.08); opacity: 1; } }
+    @keyframes sphere-turn { to { transform: rotate(18deg) translateY(-12px); border-radius: 54% 46% 44% 56%; } }
+    @media (max-width: 560px) {
+      .hero { min-height: auto; }
+      .art-orbit { width: 90%; }
+      .device { box-shadow: 7px 9px 0 #1b075f, 0 0 40px #d5c1ff2a; }
+      .show-card:hover, .choice-card:hover { transform: translateY(-3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before { display: none; }
+      .reveal { opacity: 1; transform: none; }
+      .device, .art-orbit, .art-sticker, .float-note, .live-dot, .art-mic, .art-mic::before, .mini-sphere { animation: none !important; }
+      .device { transform: rotate(-2deg); }
+    }
+    /* Lucien-inspired NEO direction: midnight surfaces, blue light, and deliberate motion. */
+    :root {
+      color-scheme: dark;
+      --paper: #070b1b;
+      --ink: #f4f7ff;
+      --muted: #aebbd3;
+      --blue: #66b7ff;
+      --cyan: #93e7ff;
+      --lime: #b4e7ff;
+      --line: #83baff30;
+    }
+    body {
+      color: var(--ink);
+      background: radial-gradient(ellipse at 50% 0%, #123a7a 0, transparent 42rem), radial-gradient(ellipse at 95% 35%, #102457 0, transparent 35rem), #070b1b;
+    }
+    body::before { z-index: 0; opacity: .045; mix-blend-mode: screen; }
+    body::after { opacity: .2; background-image: radial-gradient(#90c8ff 0.5px, transparent .8px); }
+    header, main, footer { position: relative; z-index: 1; }
+    .topbar { border-color: #a4cfff20; background: #070b1bdc; }
+    .brand-mark { filter: drop-shadow(0 0 14px #4f9fff8c); }
+    .navlinks { color: #c4d0e5; }
+    .navlinks a:hover, .footer a:hover { color: var(--cyan); }
+    .nav-cta { border-color: #8dccff75; color: white !important; background: #ffffff0b; }
+    .nav-cta:hover { color: #06142c !important; background: var(--cyan); }
+    .hero { min-height: min(900px, calc(100svh - 76px)); grid-template-columns: 1fr; gap: 12px; padding-block: 82px 48px; }
+    .hero-copy { position: relative; z-index: 2; text-align: center; }
+    .eyebrow { color: var(--cyan); }
+    .live-dot { background: var(--cyan); box-shadow: 0 0 0 4px #93e7ff1c, 0 0 18px #61baff; }
+    h1 { max-width: 1050px; margin: 22px auto 19px; font-size: clamp(54px, 8.7vw, 112px); line-height: .98; letter-spacing: -.075em; text-transform: none; text-wrap: balance; }
+    .title-accent { color: #8ecbff; text-shadow: 0 0 42px #338cff57; }
+    .intro { max-width: 650px; margin-inline: auto; color: #cad6eb; }
+    .hero-copy .actions { justify-content: center; }
+    .microcopy { color: #91a5c2; }
+    .button { border-color: #8bcaff; color: #06142c; background: linear-gradient(110deg, #97d7ff, #69aaff); box-shadow: 0 0 30px #378df63d; }
+    .button:hover { border-color: white; background: white; box-shadow: 0 0 35px #75c5ff6b; }
+    .button.secondary { border-color: #7faad45c; color: #e1edff; background: #ffffff08; }
+    .button.secondary:hover { color: #06142c; background: #e9f5ff; }
+    .hero-art { width: min(760px, 100%); min-height: 355px; margin: 0 auto; }
+    .hero-art::before { position: absolute; z-index: -1; inset: 2% 8%; content: ""; border-radius: 50%; background: #1679ff45; filter: blur(85px); animation: hero-aura 6s ease-in-out infinite alternate; }
+    .art-orbit { width: min(560px, 94%); border-color: #5daeff59; box-shadow: 0 0 45px #287cde21; }
+    .art-orbit::before { border-color: #8dcaff40; }
+    .art-orbit::after { border-color: #95e7ff75; }
+    .art-sticker { border-color: #77baff70; color: #eaf5ff; background: #102650; box-shadow: 0 0 30px #398eff30; }
+    .device {
+      border-color: #88c6ff78; background: linear-gradient(150deg, #12284b, #0b1429); box-shadow: 0 20px 75px #0008, 0 0 45px #328dff35, inset 0 1px #ffffff22;
+    }
+    .device-top { border-color: #ffffff1c; color: #cfe2fa; }
+    .device-lights i { background: #5e84ac; }
+    .device-main { min-height: 250px; }
+    .mini-window { border-color: #85bdff31; color: #e8f3ff; background: linear-gradient(145deg, #10244a, #0b1731); box-shadow: inset 0 1px #ffffff12; }
+    .mini-window h2 { color: #f4f8ff; }
+    .mini-overline { color: #a5c7ef; }
+    .command { border-color: #96caff36; color: #b7c8df; background: #09142a; }
+    .command b { color: #07142a; background: #89d5ff; }
+    .mini-tile { border-color: #96caff2c; color: #9fb9d9; background: #0b1933; }
+    .mini-tile strong { color: #eef6ff; }
+    .rail-dot { border-color: #85bfff58; }
+    .rail-dot.active { border-color: #8cd5ff; background: #8cd5ff; box-shadow: inset 0 0 0 6px #11244a; }
+    .float-note { border-color: #9bdcff72; color: #e7f4ff; background: #102954; box-shadow: 0 9px 32px #0007; }
+    .ticker { border-block: 1px solid #8bcaff28; background: #090f22; }
+    .ticker i { background: #8edcff; box-shadow: 0 0 15px #58adff; }
+    .section-top .label, .label { color: #83caff; }
+    .section-lead { color: #b5c2d7; }
+    .index { color: #98d7ff; }
+    .show-card { border-color: #87bdff36; background: linear-gradient(145deg, #10234a, #0b142b); box-shadow: 0 20px 55px #0003, inset 0 1px #ffffff12; }
+    .show-card.alt { color: #f1f7ff; background: linear-gradient(145deg, #174785, #101d3b); }
+    .show-card.dark { color: #f1f7ff; background: linear-gradient(145deg, #111a30, #090f20); }
+    .show-card, .choice-card { transition: transform .38s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .38s ease; }
+    .show-card:hover, .choice-card:hover { transform: translateY(-7px); border-color: #8bcaff9c; box-shadow: 0 26px 70px #0006, 0 0 30px #338bff20; }
+    .art-mic { border-color: #8dc9ff65; background: #2378d528; }
+    .art-mic::before, .art-mic::after { border-color: #a6dcff7d; }
+    .art-mic::after { border-color: #b4e7ff; }
+    .mini-sphere { border-color: #b5dcff; background: radial-gradient(circle at 30% 25%, #d9f7ff, #6bbfff 29%, #2256cb 68%, #111a46); box-shadow: 0 0 55px #3f9eff5c; }
+    .mini-sphere::after { color: #eff9ff; text-shadow: 0 0 30px #ffffff99; }
+    .gesture-art { color: #8bd4ff; text-shadow: 0 0 25px #52aaff9c; }
+    .approach { color: #f4f7ff; background: linear-gradient(145deg, #0b1429, #080d1c); }
+    .approach .section-lead { color: #afc0d8; }
+    .approach .label { color: #83caff; }
+    .feature-list, .feature-row { border-color: #81b8ee30; }
+    .feature-row .num { color: #8edcff; }
+    .feature-row span:nth-child(3) { color: #aebdd2; }
+    .feature-row:hover { color: #9cdcff; background: #ffffff06; }
+    .choice-card { border-color: #87bdff36; color: #edf5ff; background: #101b32; }
+    .choice-card .label { color: #8edcff; }
+    .choice-card p { color: #b4c4db; opacity: 1; }
+    .choice-card.blue { border-color: #8bcaff67; color: #f0f7ff; background: linear-gradient(135deg, #113c78, #102044); }
+    .choice-card.blue .label { color: #9bdcff; }
+    .choice-card.blue p { color: #c4d8f0; }
+    .faq { color: #f2f6ff; background: #0a1021; }
+    .faq .section-lead { color: #aebed3; }
+    .faq .faq-list, .faq details { border-color: #91bce12b; }
+    .faq details p { color: #b5c4d8; }
+    .faq summary::after { color: #8cceff; }
+    .faq details[open] summary { color: #8cceff; }
+    .download { border-color: #85c6ff5e; color: #f3f8ff; background: radial-gradient(ellipse at 78% 0%, #2679d65e, transparent 52%), linear-gradient(130deg, #102b54, #0b142a 73%); box-shadow: 0 0 75px #2369c328; }
+    .download::after { color: #c8e9ff0b; }
+    .download .label { color: #9bdcff; }
+    .download .section-lead { color: #bdcce0; }
+    .download .button { border-color: #8bcaff; color: #06142c; background: linear-gradient(110deg, #97d7ff, #69aaff); }
+    .download .button.secondary { border-color: #8baed05c; color: #e1edff; background: #ffffff08; }
+    .footer { border-color: #8db7df25; color: #98a9c1; }
+    .footer a { color: #d8e8fa; }
+    .reveal { transform: translateY(34px); filter: blur(4px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+    .reveal.is-visible { filter: blur(0); }
+    .feature-row { transition: padding .2s ease, color .2s ease, background .2s ease; }
+    details summary { transition: color .2s ease; }
+    @keyframes hero-aura { from { opacity: .42; transform: scale(.85); } to { opacity: .85; transform: scale(1.12); } }
+    @keyframes title-in { from { opacity: 0; transform: translateY(24px); filter: blur(10px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    .hero-copy h1 { animation: title-in 1s cubic-bezier(.18,.7,.25,1) both; }
+    .hero-copy .intro { animation: title-in .9s .16s both; }
+    .hero-copy .actions { animation: title-in .9s .28s both; }
+    .hero-copy .microcopy { animation: title-in .9s .4s both; }
+    @media (max-width: 850px) { .hero { min-height: 0; } .hero-art { min-height: 335px; } }
+    @media (max-width: 560px) { .hero { padding-top: 62px; } .hero-art { min-height: 290px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-art::before, .hero-copy h1, .hero-copy .intro, .hero-copy .actions, .hero-copy .microcopy { animation: none !important; }
+      .reveal { filter: none; }
     }
   </style>
 </head>
@@ -150,18 +450,14 @@
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="NEO home">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <defs><linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#79dfff"/><stop offset=".48" stop-color="#438bfa"/><stop offset="1" stop-color="#e84bc4"/></linearGradient></defs>
-          <path d="M12 37V11c0-3 4-4 6-2l18 24V11" fill="none" stroke="url(#brandGradient)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M8 41h32" fill="none" stroke="#ffffff35" stroke-width="1"/>
-        </svg>
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 37V11c0-3 4-4 6-2l18 24V11" fill="none" stroke="#284fe0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 41h32" fill="none" stroke="#12151d55" stroke-width="1"/></svg>
         <span>NEO</span>
       </a>
       <nav class="navlinks" aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#approach">How it works</a>
+        <a href="#features">What it does</a>
+        <a href="#approach">Your control</a>
         <a href="https://github.com/Jspark-Makes/Neo">GitHub</a>
-        <a class="nav-cta" href="https://github.com/Jspark-Makes/Neo/releases/latest">Get NEO</a>
+        <a class="nav-cta" href="https://github.com/Jspark-Makes/Neo/releases/latest">Get NEO ↗</a>
       </nav>
     </div>
   </header>
@@ -169,104 +465,109 @@
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="eyebrow"><i class="live-dot" aria-hidden="true"></i> Your desktop companion</span>
-        <h1 id="hero-title">Make your desktop<br><span class="gradient">work with you.</span></h1>
-        <p class="intro">Talk to NEO, get help from AI, and use practical computer tools from one focused Windows app. You choose what it can access and when.</p>
+        <span class="eyebrow"><i class="live-dot" aria-hidden="true"></i> A desktop companion by Jspark-Makes</span>
+        <h1 id="hero-title">A calmer way<br>to work with <span class="title-accent">AI.</span></h1>
+        <p class="intro">NEO brings voice, AI, and practical computer tools into one Windows companion. Ask, create, and get things moving—with the controls in your hands.</p>
         <div class="actions">
-          <a class="button" href="https://github.com/Jspark-Makes/Neo/releases/latest">Get NEO for Windows <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="https://github.com/Jspark-Makes/Neo">Explore the source</a>
+          <a class="button" href="https://github.com/Jspark-Makes/Neo/releases/latest">Explore NEO <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/Jspark-Makes/Neo">See the project</a>
         </div>
-        <p class="microcopy">Windows desktop app · Voice works while unmuted · Gesture controls are optional</p>
+        <p class="microcopy">Windows desktop app · Optional voice and gestures · Local and cloud AI</p>
       </div>
-
-      <div class="visual" role="img" aria-label="Illustration of the NEO desktop companion interface">
-        <div class="visual-grid" aria-hidden="true"></div>
-        <div class="preview" aria-hidden="true">
-          <div class="preview-head">
-            <div class="preview-brand">
-              <svg width="22" height="22" viewBox="0 0 48 48"><path d="M12 37V11c0-3 4-4 6-2l18 24V11" fill="none" stroke="#79dfff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>NEO</span>
-            </div>
-            <span class="preview-status">Desktop companion</span>
+      <div class="hero-art" role="img" aria-label="Original illustration of the NEO desktop assistant">
+        <div class="art-orbit" aria-hidden="true"></div>
+        <div class="art-sticker" aria-hidden="true">VOICE<br>MEETS<br>DESKTOP</div>
+        <div class="device" aria-hidden="true">
+          <div class="device-top"><div class="device-lights"><i></i><i></i><i></i></div><span>NEO / COMPANION</span><span>● READY</span></div>
+          <div class="device-main">
+            <div class="device-rail"><span class="rail-dot active"></span><span class="rail-dot"></span><span class="rail-dot"></span><span class="rail-dot"></span></div>
+            <div class="mini-window"><span class="mini-overline">Your workspace, your way</span><h2>What should we work on?</h2><div class="command"><span>Ask NEO or choose a tool…</span><b>↗</b></div><div class="mini-row"><div class="mini-tile">AI ROUTING<strong>Local + cloud</strong></div><div class="mini-tile">QUICK ACCESS<strong>Voice · Tools</strong></div></div></div>
           </div>
-          <div class="preview-body">
-            <svg class="neon-mark" viewBox="0 0 120 120">
-              <defs><linearGradient id="neoGradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#2864d8"/><stop offset=".48" stop-color="#438bfa"/><stop offset=".77" stop-color="#b752dc"/><stop offset="1" stop-color="#79dfff"/></linearGradient></defs>
-              <path d="M25 91V30c0-8 10-12 16-5l47 60V31" fill="none" stroke="#23124e" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M25 91V30c0-8 10-12 16-5l47 60V31" fill="none" stroke="url(#neoGradient)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M25 91V30c0-8 10-12 16-5l47 60V31" fill="none" stroke="#c7f5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
-            </svg>
-            <p class="preview-title">Ready when you are.</p>
-            <p class="preview-copy">Voice, chat, and tools from one place.</p>
-            <div class="wave" aria-hidden="true"><i style="--h:12px"></i><i style="--h:22px"></i><i style="--h:17px"></i><i style="--h:29px"></i><i style="--h:15px"></i><i style="--h:25px"></i><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:13px"></i></div>
-          </div>
-          <div class="preview-foot"><span>Local and cloud AI</span><span>Tools you control</span></div>
         </div>
-        <div class="float-chip" aria-hidden="true">Voice · Chat · Actions</div>
+        <div class="float-note" aria-hidden="true">Say hello to NEO →</div>
       </div>
     </section>
+
+    <div class="ticker" aria-label="NEO capabilities">
+      <div class="ticker-track" aria-hidden="true"><span>Voice and chat</span><i></i><span>Local Ollama</span><i></i><span>Cloud AI</span><i></i><span>Desktop tools</span><i></i><span>Optional gestures</span><i></i><span>Voice and chat</span><i></i><span>Local Ollama</span><i></i><span>Cloud AI</span><i></i><span>Desktop tools</span><i></i><span>Optional gestures</span><i></i></div>
+    </div>
 
     <section class="wrap section" id="features" aria-labelledby="features-title">
-      <div class="section-head">
-        <span class="label">A capable companion</span>
-        <h2 id="features-title">Useful tools, one simple place.</h2>
-        <p class="section-lead">NEO brings voice and AI together with desktop tools, while keeping settings and permissions visible.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature"><div class="feature-icon" aria-hidden="true">◖</div><h3>Speak naturally</h3><p>Use voice or chat to ask questions and give commands. NEO can speak replies when voice output is configured.</p></article>
-        <article class="feature"><div class="feature-icon" aria-hidden="true">◈</div><h3>Choose your AI</h3><p>Use configured cloud providers when available, or connect an installed Ollama model for local AI.</p></article>
-        <article class="feature"><div class="feature-icon" aria-hidden="true">⌘</div><h3>Get everyday tasks done</h3><p>Open apps, work with files, and use available computer tools with confirmation for sensitive actions.</p></article>
-        <article class="feature"><div class="feature-icon" aria-hidden="true">✳</div><h3>Make it yours</h3><p>Open focused panels for chat, agents, PC health, gestures, and other features included in your setup.</p></article>
-        <article class="feature"><div class="feature-icon" aria-hidden="true">◎</div><h3>Optional gestures</h3><p>Enable hand controls when you want them. Camera use is optional, with mouse and keyboard controls available.</p></article>
-        <article class="feature"><div class="feature-icon" aria-hidden="true">↻</div><h3>Keep improving</h3><p>Find source code, release notes, and the latest Windows installer in the public GitHub project.</p></article>
+      <div class="section-top"><div><span class="label">01 / What NEO brings</span><h2 id="features-title">More than a voice<br>in a window.</h2><p class="section-lead">A practical set of assistant tools that meet you where you work: on your Windows desktop.</p></div><span class="index">VOICE · AI · ACTION</span></div>
+      <div class="showcase">
+        <article class="show-card"><span class="label">Voice, your way</span><span class="card-number">01</span><h3>Say it. See it. Get a response.</h3><p>Talk or type to NEO. Configure speech recognition and voice output for your setup, then use chat and available tools together.</p><div class="art-mic" aria-hidden="true"><span class="mic-glyph"></span></div></article>
+        <div class="showcase-small">
+          <article class="show-card alt"><span class="label">Flexible intelligence</span><span class="card-number">02</span><h3>Cloud when connected.<br>Local when you choose.</h3><p>Use supported configured providers or a running Ollama model.</p><div class="mini-sphere" aria-hidden="true"></div></article>
+          <article class="show-card dark"><span class="label">A little more hands-on</span><span class="card-number">03</span><h3>Tools that help you move.</h3><p>Access computer actions, agent tools, and optional camera gestures from the app.</p><span class="gesture-art" aria-hidden="true">✳</span></article>
+        </div>
       </div>
     </section>
 
-    <section class="wrap section" id="approach" aria-labelledby="approach-title">
-      <div class="section-head">
-        <span class="label">Designed for choice</span>
-        <h2 id="approach-title">Your AI. Your settings. Your call.</h2>
+    <section class="approach" id="approach" aria-labelledby="approach-title">
+      <div class="wrap section">
+        <div class="section-top"><div><span class="label">02 / Built around your choices</span><h2 id="approach-title">Useful by design.<br>Yours by default.</h2><p class="section-lead">Keep the parts you use close, choose how NEO connects, and decide which permissions to enable.</p></div></div>
+        <div class="feature-list">
+          <a class="feature-row" href="https://github.com/Jspark-Makes/Neo"><span class="num">01</span><strong>Voice &amp; conversation</strong><span>Speak or type, with voice features configured for your device.</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="feature-row" href="https://github.com/Jspark-Makes/Neo"><span class="num">02</span><strong>AI, on your terms</strong><span>Connect a supported cloud provider or a local Ollama model.</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="feature-row" href="https://github.com/Jspark-Makes/Neo"><span class="num">03</span><strong>Desktop tools</strong><span>Use the tools included and enabled in your NEO setup.</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="feature-row" href="https://github.com/Jspark-Makes/Neo"><span class="num">04</span><strong>Optional gestures</strong><span>Turn on camera-based controls when you want them; keep mouse and keyboard.</span><span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="choice-grid">
+          <article class="choice-card"><span class="label">Choose your connection</span><h3>Different models for different moments.</h3><p>Online providers need a working connection and configured access. Local AI needs an installed, available model. What you can use depends on your settings.</p></article>
+          <article class="choice-card blue"><span class="label">Keep control</span><h3>Permissions stay visible.</h3><p>Enable optional capabilities like camera gestures only when you want them. Review the project for current setup details and supported features.</p></article>
+        </div>
       </div>
-      <div class="split">
-        <article class="info-card ai">
-          <span class="label">Online or offline</span>
-          <h3>Pick the right path for the task.</h3>
-          <p>Connect cloud AI for supported online features, or use a local Ollama model when one is installed and running. Availability depends on your provider, model, and settings.</p>
-          <div class="tag-row"><span class="tag">Cloud providers</span><span class="tag">Local Ollama</span><span class="tag">Voice and chat</span></div>
-        </article>
-        <article class="info-card control">
-          <span class="label">Privacy and control</span>
-          <h3>Features stay optional.</h3>
-          <p>Camera gestures can be turned off. Provider keys and preferences are configured locally. NEO asks before sensitive computer actions.</p>
-          <div class="tag-row"><span class="tag">Optional camera</span><span class="tag">Local settings</span><span class="tag">Confirm sensitive actions</span></div>
-        </article>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="wrap section faq-grid">
+        <div><span class="label">03 / A few good questions</span><h2 id="faq-title">Before you get started.</h2><p class="section-lead">A quick guide to what you need and where to find the current details.</p></div>
+        <div class="faq-list">
+          <details><summary>What is NEO?</summary><p>NEO is a Windows desktop assistant project combining conversation, voice options, AI provider connections, and computer tools.</p></details>
+          <details><summary>Can I use NEO without internet?</summary><p>Local AI can work offline when Ollama and a compatible model are installed and running. Cloud providers and their features require internet access.</p></details>
+          <details><summary>Do I have to use gestures?</summary><p>No. Camera-based gesture controls are optional. Use your mouse and keyboard if you prefer.</p></details>
+          <details><summary>Where can I find releases and help?</summary><p>Visit the GitHub project for current release files, setup notes, source code, and issue reporting.</p></details>
+        </div>
       </div>
     </section>
 
     <section class="wrap section" id="download" aria-labelledby="download-title">
-      <div class="download">
-        <span class="eyebrow"><i class="live-dot" aria-hidden="true"></i> Built for Windows</span>
-        <h2 id="download-title">Meet NEO on your desktop.</h2>
-        <p class="section-lead">Get the latest installer, read the release notes, or explore the source and report an issue on GitHub.</p>
-        <div class="actions">
-          <a class="button" href="https://github.com/Jspark-Makes/Neo/releases/latest">View the latest release <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="https://github.com/Jspark-Makes/Neo/issues">Report a problem</a>
-        </div>
-        <p class="microcopy">Check the release notes and requirements before installing.</p>
-      </div>
+      <div class="download"><span class="label">Ready when you are</span><h2 id="download-title">Make room for a better flow.</h2><p class="section-lead">Explore NEO, check the latest Windows release, or browse the source and help improve the project.</p><div class="actions"><a class="button" href="https://github.com/Jspark-Makes/Neo/releases/latest">View NEO releases <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/Jspark-Makes/Neo/issues">Share feedback</a></div></div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-row">
-      <span>© <span id="year">2026</span> Jspark-Makes · NEO</span>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="https://github.com/Jspark-Makes/Neo">Source</a>
-        <a href="https://github.com/Jspark-Makes/Neo/releases">Releases</a>
-        <a href="https://github.com/Jspark-Makes/Neo/issues">Feedback &amp; issues</a>
-      </nav>
-    </div>
-  </footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <footer class="footer"><div class="wrap footer-row"><span>© <span id="year">2026</span> Jspark-Makes · NEO</span><nav class="footer-links" aria-label="Footer navigation"><a href="https://github.com/Jspark-Makes/Neo">Source</a><a href="https://github.com/Jspark-Makes/Neo/releases">Releases</a><a href="https://github.com/Jspark-Makes/Neo/issues">Feedback &amp; issues</a></nav></div></footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const revealItems = document.querySelectorAll(".section-top, .show-card, .feature-row, .choice-card, .faq-list, .download");
+    if ("IntersectionObserver" in window && !motionQuery.matches) {
+      revealItems.forEach((item) => item.classList.add("reveal"));
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: "0px 0px -35px 0px" });
+      revealItems.forEach((item) => revealObserver.observe(item));
+    }
+    const heroArt = document.querySelector(".hero-art");
+    const device = document.querySelector(".device");
+    if (heroArt && device && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !motionQuery.matches) {
+      heroArt.addEventListener("pointermove", (event) => {
+        const bounds = heroArt.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        device.style.setProperty("--tilt-x", `${x * 5}deg`);
+        device.style.setProperty("--tilt-y", `${y * -5}deg`);
+      }, { passive: true });
+      heroArt.addEventListener("pointerleave", () => {
+        device.style.setProperty("--tilt-x", "0deg");
+        device.style.setProperty("--tilt-y", "0deg");
+      }, { passive: true });
+    }
+  </script>
 </body>
 </html>

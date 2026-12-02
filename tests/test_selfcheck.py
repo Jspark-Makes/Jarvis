@@ -50,7 +50,7 @@ class SelfcheckTests(unittest.TestCase):
             detector._check_size(source, detector.ast.parse("value = 1"), report)
 
             self.assertEqual(len(report.findings), 1)
-            self.assertEqual(report.findings[0].severity, "high")
+            self.assertEqual(report.findings[0].severity, "low")
 
     def test_source_path_must_be_python_inside_project(self):
         with tempfile.NamedTemporaryFile(suffix=".py") as outside:

@@ -86,6 +86,38 @@ def _error_text(payload: dict) -> str:
     return "no detail in response"
 
 
+def _schema_lowercase(value):
+    if isinstance(value, dict):
+        return {key: (str(item).lower() if key == "type" and isinstance(item, str)
+                      else _schema_lowercase(item))
+                for key, item in value.items()}
+    if isinstance(value, list):
+        return [_schema_lowercase(item) for item in value]
+    return value
+
+
+def _openai_tools(tools: Iterable[dict]) -> list[dict]:
+    return [{"type": "function", "function": {
+        "name": str(tool.get("name") or ""),
+        "description": str(tool.get("description") or ""),
+        "parameters": _schema_lowercase(
+            tool.get("parameters") or {"type": "OBJECT", "properties": {}}),
+    }} for tool in tools if isinstance(tool, dict) and tool.get("name")]
+
+
+def _decode_tool_args(raw) -> dict:
+    if isinstance(raw, dict):
+        return raw
+    if isinstance(raw, str):
+        try:
+            parsed = json.loads(raw or "{}")
+        except json.JSONDecodeError as exc:
+            raise ProviderError("tools", f"invalid tool arguments: {exc.msg}") from None
+        if isinstance(parsed, dict):
+            return parsed
+    raise ProviderError("tools", "tool arguments must be a JSON object")
+
+
 class Provider:
     """Base adapter. Subclasses implement `_complete` and `_discover`.
 
@@ -196,14 +228,17 @@ class Provider:
         if not self.configured:
             raise ProviderError(self.id, "not configured")
         started = time.perf_counter()
-        text, usage = self._complete(request, model)
-        if not (text or "").strip():
+        response = self._complete(request, model)
+        text, usage = response[:2]
+        tool_calls = response[2] if len(response) > 2 else ()
+        if not (text or "").strip() and not tool_calls:
             raise ProviderError(self.id, f"{model} returned an empty answer")
         spec = self.spec_for(model)
         cost = spec.estimate_cost(usage.prompt_tokens, usage.completion_tokens)
-        return ChatResult(text=text.strip(), provider=self.id, model=model,
+        return ChatResult(text=(text or "").strip(), provider=self.id, model=model,
                           usage=usage, cost_usd=cost,
-                          latency_s=time.perf_counter() - started)
+                          latency_s=time.perf_counter() - started,
+                          tool_calls=tuple(tool_calls or ()))
 
     def stream(self, request: ChatRequest, model: str,
                on_token: Callable[[str], None],
@@ -276,6 +311,8 @@ class OpenAICompatibleProvider(Provider):
             "max_tokens": request.max_tokens,
             "stream": False,
         }
+        if request.tools:
+            body["tools"] = _openai_tools(request.tools)
         status, payload = self._post(f"{self.base_url}/chat/completions",
                                      self._headers(), body)
         self._require_ok(status, payload)
@@ -288,8 +325,15 @@ class OpenAICompatibleProvider(Provider):
             text = "".join(str(part.get("text", "")) for part in text
                            if isinstance(part, dict))
         use = payload.get("usage") or {}
+        calls = []
+        for item in message.get("tool_calls") or []:
+            function = item.get("function") or {}
+            name = str(function.get("name") or "")
+            if name:
+                calls.append({"id": str(item.get("id") or ""), "name": name,
+                              "args": _decode_tool_args(function.get("arguments"))})
         return str(text), Usage(int(use.get("prompt_tokens") or 0),
-                                int(use.get("completion_tokens") or 0))
+                                int(use.get("completion_tokens") or 0)), calls
 
 
 class OllamaProvider(Provider):
@@ -320,17 +364,28 @@ class OllamaProvider(Provider):
             "options": {"temperature": request.temperature,
                         "num_predict": request.max_tokens},
         }
+        if request.tools:
+            body["tools"] = _openai_tools(request.tools)
         status, payload = self._post(f"{self.base_url}/api/chat",
                                      {"Content-Type": "application/json"}, body)
         self._require_ok(status, payload)
         message = payload.get("message") or {}
+        calls = []
+        for item in message.get("tool_calls") or []:
+            function = item.get("function") or {}
+            name = str(function.get("name") or "")
+            if name:
+                calls.append({"id": str(item.get("id") or ""), "name": name,
+                              "args": _decode_tool_args(function.get("arguments"))})
         return (str(message.get("content") or ""),
                 Usage(int(payload.get("prompt_eval_count") or 0),
-                      int(payload.get("eval_count") or 0)))
+                      int(payload.get("eval_count") or 0)), calls)
 
     def stream(self, request: ChatRequest, model: str,
                on_token: Callable[[str], None],
                stop_event: threading.Event | None = None) -> ChatResult:
+        if request.tools:
+            return super().stream(request, model, on_token, stop_event)
         from intelligence.ollama import stream_chat
 
         result = stream_chat(
@@ -384,13 +439,25 @@ class AnthropicProvider(Provider):
         }
         if request.system:
             body["system"] = request.system
+        if request.tools:
+            body["tools"] = [{
+                "name": str(tool.get("name") or ""),
+                "description": str(tool.get("description") or ""),
+                "input_schema": _schema_lowercase(
+                    tool.get("parameters") or {"type": "object", "properties": {}}),
+            } for tool in request.tools if tool.get("name")]
         status, payload = self._post(f"{self.base_url}/v1/messages", self._headers(), body)
         self._require_ok(status, payload)
         parts = [block.get("text", "") for block in payload.get("content", [])
                  if isinstance(block, dict) and block.get("type") == "text"]
+        calls = [{"id": str(block.get("id") or ""), "name": str(block.get("name") or ""),
+                  "args": block.get("input") if isinstance(block.get("input"), dict) else {}}
+                 for block in payload.get("content", [])
+                 if isinstance(block, dict) and block.get("type") == "tool_use"
+                 and block.get("name")]
         use = payload.get("usage") or {}
         return "".join(parts), Usage(int(use.get("input_tokens") or 0),
-                                     int(use.get("output_tokens") or 0))
+                                     int(use.get("output_tokens") or 0)), calls
 
 
 class GeminiProvider(Provider):
@@ -462,9 +529,17 @@ class GeminiProvider(Provider):
             max_output_tokens=request.max_tokens,
             automatic_function_calling=types.AutomaticFunctionCallingConfig(
                 disable=True),
+            tools=([types.Tool(function_declarations=[
+                types.FunctionDeclaration(
+                    name=str(tool.get("name") or ""),
+                    description=str(tool.get("description") or ""),
+                    parameters=tool.get("parameters") or {"type": "OBJECT", "properties": {}},
+                ) for tool in request.tools if tool.get("name")
+            ])] if request.tools else None),
         )
         started = time.perf_counter()
         chunks: list[str] = []
+        tool_calls: list[dict] = []
         usage = Usage()
         try:
             # `system_instruction` is sent on this request. Gemini serves that
@@ -489,6 +564,15 @@ class GeminiProvider(Provider):
                 if text:
                     chunks.append(text)
                     on_token(text)
+                for candidate in getattr(chunk, "candidates", None) or []:
+                    content = getattr(candidate, "content", None)
+                    for part in getattr(content, "parts", None) or []:
+                        call = getattr(part, "function_call", None)
+                        name = str(getattr(call, "name", "") or "")
+                        if name:
+                            args = getattr(call, "args", {}) or {}
+                            tool_calls.append({"id": "", "name": name,
+                                               "args": dict(args) if isinstance(args, dict) else {}})
                 metadata = getattr(chunk, "usage_metadata", None)
                 if metadata is not None:
                     usage = Usage(
@@ -499,13 +583,14 @@ class GeminiProvider(Provider):
             raise ProviderError(self.id, f"stream failed: {exc}") from exc
 
         text = "".join(chunks).strip()
-        if not text and not (stop_event and stop_event.is_set()):
+        if not text and not tool_calls and not (stop_event and stop_event.is_set()):
             raise ProviderError(self.id, f"{model} returned an empty answer")
         spec = self.spec_for(model)
         return ChatResult(text=text, provider=self.id, model=model, usage=usage,
                           latency_s=time.perf_counter() - started,
                           cost_usd=spec.estimate_cost(
-                              usage.prompt_tokens, usage.completion_tokens))
+                              usage.prompt_tokens, usage.completion_tokens),
+                          tool_calls=tuple(tool_calls))
 
 
 PROVIDER_CLASSES = {

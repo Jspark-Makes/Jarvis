@@ -818,7 +818,8 @@ def _get_vynex() -> dict:
     cfg = config_manager.load_api_keys()
     return {"base_url": cfg.get("vynex_base_url") or "http://127.0.0.1:47831/v1",
             "token_set": secrets.has("vynex_api_token"),
-            "executable": cfg.get("vynex_executable") or ""}
+            "executable": cfg.get("vynex_executable") or "",
+            "music_player": "spotify" if str(cfg.get("music_player") or "vynex").lower() == "spotify" else "vynex"}
 
 
 def _save_vynex(data: dict) -> dict:
@@ -829,11 +830,15 @@ def _save_vynex(data: dict) -> dict:
         return _fail("VYNEX must use an HTTP localhost address.")
     token = str(data.get("token") or "").strip()
     executable = str(data.get("executable") or "").strip()
+    music_player = str(data.get("music_player") or "vynex").strip().lower()
+    if music_player not in {"vynex", "spotify"}:
+        return _fail("Choose VYNEX or Spotify as the music player.")
     if len(token) > 512 or any(c in token for c in "\r\n"):
         return _fail("The VYNEX token is invalid.")
     from memory import config_manager
     from core import secrets
-    config_manager._patch_config(vynex_base_url=base, vynex_executable=executable[:1024])
+    config_manager._patch_config(vynex_base_url=base, vynex_executable=executable[:1024],
+                                 music_player=music_player)
     if token:
         config_manager._write_env_values({secrets.env_name_for("vynex_api_token"): token})
         if not secrets.has("vynex_api_token"):

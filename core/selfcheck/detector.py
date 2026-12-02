@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 SKIP_DIRS = {
-    "venv", ".venv", "env", ".env", "__pycache__", ".git", "node_modules",
+    "venv", ".venv", ".build-venv", "env", ".env", "__pycache__", ".git", "node_modules",
     "build", "dist", ".pytest_cache", ".mypy_cache", ".ruff_cache",
     "site-packages", "models", "data", "logs", "static", "backups",
     # Source templates can contain deliberate substitution markers such as
@@ -205,15 +205,16 @@ def _check_size(path: Path, tree: ast.AST, rep: Report) -> None:
         return
     if lines > HUGE_FILE_LINES:
         rep.findings.append(Finding(
-            # File length is maintainability debt, never a runtime failure by
-            # itself. Reserve critical for findings that break execution.
-            kind="size", severity="high", path=_rel(path),
+            # File length is maintenance advice, not evidence that the app is
+            # broken. Keep it informational so self-check does not call it an
+            # error.
+            kind="size", severity="low", path=_rel(path),
             message=f"{lines} lines (over {HUGE_FILE_LINES})",
             fix_hint="split into modules - the highest-value refactor available",
         ))
     elif lines > LARGE_FILE_LINES:
         rep.findings.append(Finding(
-            kind="size", severity="high", path=_rel(path),
+            kind="size", severity="low", path=_rel(path),
             message=f"{lines} lines (over {LARGE_FILE_LINES})",
             fix_hint="consider splitting into two or more modules",
         ))
@@ -224,7 +225,7 @@ def _check_size(path: Path, tree: ast.AST, rep: Report) -> None:
                 length = (node.body[-1].lineno or node.lineno) - node.lineno
                 if length > LONG_FUNCTION_LINES:
                     rep.findings.append(Finding(
-                        kind="hotspot", severity="high", path=_rel(path),
+                        kind="hotspot", severity="low", path=_rel(path),
                         line=node.lineno,
                         message=f"function '{node.name}' is {length} lines",
                         fix_hint="extract helper functions (manual - changes behavior)",
@@ -234,7 +235,7 @@ def _check_size(path: Path, tree: ast.AST, rep: Report) -> None:
                 length = (node.body[-1].lineno or node.lineno) - node.lineno
                 if length > LONG_CLASS_LINES:
                     rep.findings.append(Finding(
-                        kind="hotspot", severity="high", path=_rel(path),
+                        kind="hotspot", severity="low", path=_rel(path),
                         line=node.lineno,
                         message=f"class '{node.name}' is {length} lines",
                         fix_hint="split into collaborators (manual - changes behavior)",

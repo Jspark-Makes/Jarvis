@@ -64,6 +64,9 @@ class ChatRequest:
     privacy: str = "any"
     complexity: str = "medium"
     max_cost_usd: float | None = None
+    # Optional callable tools, shared by the provider adapters but executed by
+    # the trusted application dispatcher, never by the model itself.
+    tools: tuple[Mapping[str, object], ...] = ()
     # Optional image paths for vision models. Adapters that cannot see will not
     # be chosen when this is non-empty (vision is added to `needs` by the router).
     images: tuple[str, ...] = ()
@@ -78,6 +81,8 @@ class ChatRequest:
             raise ValueError(f"unknown capabilities: {sorted(unknown)}")
         if self.images and "vision" not in self.needs:
             object.__setattr__(self, "needs", self.needs | {"vision"})
+        if self.tools and "tools" not in self.needs:
+            object.__setattr__(self, "needs", self.needs | {"tools"})
 
     def prompt_text(self) -> str:
         """Everything the model will read, for token estimation only."""
@@ -106,6 +111,7 @@ class ChatResult:
     usage: Usage = field(default_factory=Usage)
     latency_s: float = 0.0
     cost_usd: float = 0.0
+    tool_calls: tuple[dict, ...] = ()
 
 
 @dataclass(frozen=True)

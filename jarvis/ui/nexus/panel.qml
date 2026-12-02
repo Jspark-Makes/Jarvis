@@ -114,6 +114,7 @@ Rectangle {
 
             Rectangle {
                 id: gestureToggle
+                objectName: "gestureToggleButton"
                 visible: pv && pv.toggleLabel !== ""
                 width: content.width
                 height: 34

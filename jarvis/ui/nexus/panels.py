@@ -380,8 +380,10 @@ class GestureBridge(PanelBridge):
             starting = bool(getattr(gestures, "starting", False))
             stopping = bool(getattr(gestures, "stopping", False))
             self._toggle_active = bool(gestures.active or starting)
+            # Keep the control visible in packaged builds even if a runtime
+            # dependency is missing; pressing it shows the setup guidance.
             self._toggle_label = ("STOP CAMERA" if gestures.active or starting else
-                                  "ENABLE CAMERA" if available else "")
+                                  "ENABLE CAMERA" if available else "CHECK SETUP")
             self._status = ("Camera active · hand tracking running" if gestures.active else
                             "Starting camera…" if starting else
                             "Stopping camera…" if stopping else

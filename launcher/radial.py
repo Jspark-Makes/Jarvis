@@ -660,6 +660,11 @@ class LauncherController:
 
     @Slot(str)
     def _on_gesture_status(self, status: str) -> None:
+        push = getattr(self.parent, "_push", None)
+        if callable(push):
+            push("gesture.status", {
+                "active": bool(self.gestures.active), "status": str(status),
+            })
         if status == "active":
             self.camera_indicator.show_indicator()
             self.log("Gesture camera active. Live frames are processed in memory only.")

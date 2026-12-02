@@ -136,6 +136,7 @@
         </div>
 
         <section class="home-quick-actions" aria-label="Quick actions">
+          <button class="home-action" data-home-briefing><span class="home-action-icon pink">☼</span><span><b>Morning Briefing</b><small>Generate with available sources</small></span><span class="home-action-arrow">↗</span></button>
           <button class="home-action" data-home-page="voice"><span class="home-action-icon blue">⌁</span><span><b>Voice</b><small>Microphone and speech</small></span><span class="home-action-arrow">↗</span></button>
           <button class="home-action" data-home-page="tools"><span class="home-action-icon violet">▦</span><span><b>Apps</b><small>Available tools</small></span><span class="home-action-arrow">↗</span></button>
           <button class="home-action" data-home-page="files"><span class="home-action-icon cyan">▤</span><span><b>Files</b><small>File tools</small></span><span class="home-action-arrow">↗</span></button>
@@ -345,6 +346,7 @@
               <div><b>OFFLINE VOICE · OLLAMA</b><span>Microphone audio stays on this PC. Tap to start; NEO stops after a pause or when you tap finish.</span></div>
               <button class="btn acc" id="localVoiceBtn">START LOCAL VOICE</button>
             </div>
+            <label class="row" style="margin-top:10px;gap:9px;cursor:pointer"><input id="chatSpeechToggle" type="checkbox" checked><span><b>SPEAK CHAT REPLIES</b><small class="hinttext" style="display:block">Neo reads each chat answer aloud. Turn this off anytime.</small></span></label>
             <div class="row" style="margin-top:10px;align-items:end">
               <label class="fld grow"><span>EXTRACTED VOSK MODEL FOLDER</span><input id="voskModelPath" type="text" placeholder="Paste the extracted model folder path"></label>
               <button class="btn" id="voskSaveModel">SAVE MODEL</button>
@@ -697,15 +699,19 @@
             </div>
           </article>
           <article class="panel card" data-settings-section="music">
-            <h3><i></i>VYNEX MUSIC <small>independent local player · localhost only</small></h3>
-            <div class="grid3">
+            <h3><i></i>MUSIC PLAYER <small>choose the player Neo should control</small></h3>
+            <div class="grid3" style="margin-bottom:10px">
+              <label class="fld"><span>PLAYER</span><select id="musicPlayer"><option value="vynex">VYNEX · local integration</option><option value="spotify">Spotify · desktop controls</option></select></label>
+              <div class="subtle" id="musicPlayerHint">VYNEX provides track details and the contextual music widget.</div>
+            </div>
+            <div class="grid3" id="vynexSettings">
               <label class="fld"><span>LOCAL API</span><input id="vynexUrl" value="http://127.0.0.1:47831/v1"></label>
               <label class="fld"><span>PAIRING TOKEN</span><input id="vynexToken" type="password" autocomplete="off" placeholder="Paste token from VYNEX Settings"></label>
               <label class="fld"><span>VYNEX APP PATH</span><input id="vynexExe" placeholder="Optional · full application path"></label>
             </div>
             <div class="row" style="margin-top:10px">
-              <button class="btn acc" id="vynexSave">SAVE &amp; CONNECT</button>
-              <button class="btn" id="vynexOpen">OPEN VYNEX</button>
+              <button class="btn acc" id="vynexSave">SAVE PLAYER</button>
+              <button class="btn" id="vynexOpen">OPEN PLAYER</button>
               <span class="subtle" id="vynexHint">The music indicator appears only while VYNEX confirms a loaded track.</span>
             </div>
           </article>
@@ -843,6 +849,7 @@ const App={pend:new Map(),seq:0,page:"home",ready:false,
   radar:{zoom:1,ox:0,oy:0,tex:null,texReady:false,sel:null,drag:null,ik:0},
   selfrepair:{events:[],jobs:[],proposals:[],snapshots:[],selectedError:"",selectedProposal:"",timer:null},
   flights:{planes:new Map(),last:0,running:false,count:0,fade:true}};
+try{App.speakChatReplies=localStorage.getItem("neoSpeakChatReplies")!=="0"}catch(_){App.speakChatReplies=true}
 
 /* ---------- bridge ---------- */
 let bridge=null;
@@ -943,6 +950,12 @@ function onEvent(type,data){
       }else{const el=$("#camShot");if(el)el.src=data.src||""}
       break}
     case "camera.error":toast("Camera",String(data.error||"error"),true);break;
+    case "gesture.status":{
+      App.status.gestures=!!data.active;
+      const chips=$("#topChips"),existing=chips&&chips.querySelector(".gesture-chip");
+      if(existing)existing.remove();
+      if(chips&&App.status.gestures){const chip=document.createElement("div");chip.className="chip ok gesture-chip";chip.innerHTML="<i></i>GESTURES ACTIVE";chips.appendChild(chip)}
+      break}
     case "confirm.show":showConfirm(data.title,data.detail);break;
     case "confirm.hide":App.confirmToken="";$("#confirmBar").classList.remove("on");break;
     case "flights":ingest(data);break;
@@ -1311,7 +1324,8 @@ function paintStatus(){
   chips.innerHTML=
     (st.gemini?mk("ok","GEMINI"):mk("bad","NO GEMINI KEY"))+
     (st.opensky?mk("ok","OPENSKY"):mk("warn","NO OPENSKY"))+
-    mk("","SECURE");
+    mk("","SECURE")+
+    (st.gestures?'<div class="chip ok gesture-chip"><i></i>GESTURES ACTIVE</div>':"");
   api("settings.getPrefs",{}).then(p=>{
     if(p&&p.ok){
       App.prefs=p;
@@ -1586,12 +1600,25 @@ async function sendChat(){
   App.chatProvider="";
   setChatProvider("CHECKING","");
   tl.innerHTML="<span class='typing'><i></i><i></i><i></i></span>";
-  const r=await api("chat.send",{text});
-  App.chatLive=null;
-  App.chatBusy=false;
-  $("#chatSend").disabled=false;
-  if(r.ok){App.chatProvider=String(r.provider||"");setChatProvider(r.provider,r.model);tl.innerHTML=esc(r.reply||"")+"<small>"+esc(String(r.provider||"NEO").toUpperCase())+"</small>";attachKeep(tl,text,String(r.reply||""))}
+  let r;
+  try{r=await api("chat.send",{text})}
+  catch(error){r={ok:false,error:String(error&&error.message||error||"Chat request failed")}}
+  finally{App.chatLive=null;App.chatBusy=false;$("#chatSend").disabled=false}
+  if(r&&r.ok){App.chatProvider=String(r.provider||"");setChatProvider(r.provider,r.model);tl.innerHTML=esc(r.reply||"")+"<small>"+esc(String(r.provider||"NEO").toUpperCase())+"</small>";attachKeep(tl,text,String(r.reply||""));speakChatReply(String(r.reply||""))}
   else{tl.className="msg err";tl.textContent=r.error||"Chat failed";toast("Chat",r.error||"failed",true)}
+}
+const chatSpeechToggle=$("#chatSpeechToggle");
+if(chatSpeechToggle){chatSpeechToggle.checked=App.speakChatReplies;chatSpeechToggle.addEventListener("change",()=>{App.speakChatReplies=chatSpeechToggle.checked;try{localStorage.setItem("neoSpeakChatReplies",App.speakChatReplies?"1":"0")}catch(_){};if(!App.speakChatReplies&&window.speechSynthesis)window.speechSynthesis.cancel()})}
+function speakChatReply(text){
+  text=String(text||"").trim().slice(0,1800);if(!text||!App.speakChatReplies)return;
+  api("ui.speak",{text}).then(result=>{
+    if(result&&result.ok)return;
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast("Speech output","No local voice is available. Check Windows voice settings.",true);return}
+    window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);
+    utterance.rate=Math.max(.7,Math.min(1.3,Number(App.offlineSpeechRate)||1));
+    utterance.onerror=()=>toast("Speech output","Windows could not play its local voice.",true);
+    window.speechSynthesis.speak(utterance)
+  }).catch(()=>{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(text))}})
 }
 $("#chatSend").addEventListener("click",sendChat);
 $("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
@@ -1601,6 +1628,11 @@ $("#commandDock").addEventListener("submit",e=>{
   input.value="";activate("chat");$("#chatInput").value=text;sendChat();
 });
 $$("[data-home-page]").forEach(button=>button.addEventListener("click",()=>activate(button.dataset.homePage)));
+$("[data-home-briefing]").addEventListener("click",()=>{
+  activate("chat");
+  $("#chatInput").value="Give me today's morning briefing. Use available real weather, news, calendar, and system tools; clearly say if any source is unavailable, and never invent current information.";
+  sendChat();
+});
 $$("[data-home-bridge]").forEach(button=>button.addEventListener("click",()=>{
   if(bridge)bridge.call(JSON.stringify({req:"g"+(++App.seq),method:"ui.gestures",data:{}}));
 }));
@@ -2077,20 +2109,34 @@ async function loadOllama(preloaded){
 async function loadVynex(){
   const r=await api("settings.getVynex",{});
   if(!r||!r.ok){$("#vynexHint").textContent=(r&&r.error)||"VYNEX settings unavailable.";return}
+  $("#musicPlayer").value=r.music_player||"vynex";
   $("#vynexUrl").value=r.base_url||"http://127.0.0.1:47831/v1";
   $("#vynexExe").value=r.executable||"";
   $("#vynexToken").placeholder=r.token_set?"Saved · leave blank to keep":"Paste token from VYNEX Settings";
+  updateMusicPlayerFields();
 }
+function updateMusicPlayerFields(){
+  const spotify=$("#musicPlayer").value==="spotify";
+  $("#vynexSettings").hidden=spotify;
+  $("#musicPlayerHint").textContent=spotify
+    ?"Spotify uses Windows media keys and Spotify search. Track details, exact volume and the music widget require Spotify API access."
+    :"VYNEX provides confirmed track details, playlists and the contextual music widget.";
+  $("#vynexOpen").textContent=spotify?"OPEN SPOTIFY":"OPEN VYNEX";
+}
+$("#musicPlayer").addEventListener("change",updateMusicPlayerFields);
 $("#vynexSave").addEventListener("click",async()=>{
-  const r=await api("settings.saveVynex",{base_url:$("#vynexUrl").value.trim(),token:$("#vynexToken").value,executable:$("#vynexExe").value.trim()});
+  const provider=$("#musicPlayer").value;
+  const r=await api("settings.saveVynex",{music_player:provider,base_url:$("#vynexUrl").value.trim(),token:$("#vynexToken").value,executable:$("#vynexExe").value.trim()});
   if(!r||!r.ok){$("#vynexHint").textContent=(r&&r.error)||"Could not save VYNEX settings.";return}
   $("#vynexToken").value="";
   const c=await api("music.connect",{});
-  $("#vynexHint").textContent=c&&c.connected?"Connected · waiting for confirmed playback state.":((c&&c.error)||"Saved · VYNEX is currently unavailable.");
+  $("#vynexHint").textContent=provider==="spotify"
+    ?"Spotify selected. Desktop commands use Windows media keys; playback is not verified."
+    :(c&&c.connected?"Connected · waiting for confirmed playback state.":((c&&c.error)||"Saved · VYNEX is currently unavailable."));
 });
 $("#vynexOpen").addEventListener("click",async()=>{
   const r=await api("music.open",{});
-  $("#vynexHint").textContent=(r&&r.message)||((r&&r.error)||"VYNEX launch request failed.");
+  $("#vynexHint").textContent=(r&&r.message)||((r&&r.error)||"Music player launch request failed.");
 });
 loadVynex();
 $("#ollamaRefresh").addEventListener("click",()=>loadOllama());

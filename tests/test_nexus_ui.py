@@ -29,6 +29,12 @@ class NexusHomeTests(unittest.TestCase):
         self.assertNotIn('id="island"', self.html)
         self.assertNotIn('id="homeCommandForm"', self.html)
 
+    def test_morning_briefing_action_uses_live_chat_tools(self) -> None:
+        self.assertIn('data-home-briefing', self.html)
+        self.assertIn('activate("chat")', self.html)
+        self.assertIn('sendChat()', self.html)
+        self.assertIn('never invent current information', self.html)
+
     def test_reference_actions_use_live_voice_gesture_and_companion_controls(self) -> None:
         self.assertIn('method:"ui.gestures"', self.html)
         self.assertIn('method:"ui.tray"', self.html)
@@ -36,6 +42,17 @@ class NexusHomeTests(unittest.TestCase):
         bridge = (NEXUS / "window.py").read_text(encoding="utf-8")
         for method in ("ui.gestures", "ui.tray", "ui.exit"):
             self.assertIn(f'"{method}"', bridge)
+
+    def test_gesture_camera_state_is_reported_and_shown_only_when_active(self) -> None:
+        launcher = (ROOT / "launcher" / "radial.py").read_text(encoding="utf-8")
+        self.assertIn('push("gesture.status"', launcher)
+        self.assertIn('case "gesture.status"', self.html)
+        self.assertIn('chip ok gesture-chip', self.html)
+
+    def test_music_player_can_be_selected_as_vynex_or_spotify(self) -> None:
+        self.assertIn('id="musicPlayer"', self.html)
+        self.assertIn('<option value="spotify">Spotify · desktop controls</option>', self.html)
+        self.assertIn('music_player:provider', self.html)
 
     def test_floating_reference_tabs_and_chat_are_wired(self) -> None:
         qml = (NEXUS / "island.qml").read_text(encoding="utf-8")

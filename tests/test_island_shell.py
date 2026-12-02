@@ -521,6 +521,10 @@ class TestIslandShell(unittest.TestCase):
         panel = sh._panels["gestures"]
         self.assertTrue(panel.isVisible())
         self.assertEqual(panel.panel_bridge._status, "Gesture tracking is available.")
+        toggle = panel.rootObject().findChild(QObject, "gestureToggleButton")
+        self.assertIsNotNone(toggle, "gesture panel should contain its camera button")
+        self.assertTrue(toggle.isVisible())
+        self.assertEqual(panel.panel_bridge.toggleLabel, "ENABLE CAMERA")
         self.assertFalse(controller.gestures.active)
         panel.panel_bridge.toggle()
         self.assertEqual(controller.enabled_requests, 1)

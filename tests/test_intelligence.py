@@ -54,6 +54,25 @@ def _spec(name="m1", caps=("chat",), cost_in=0.0, cost_out=0.0, context=0):
 
 
 class OpenAIAdapterTests(unittest.TestCase):
+    def test_tool_calls_are_parsed_and_schema_types_are_normalized(self):
+        http = FakeTransport((200, {
+            "choices": [{"message": {"tool_calls": [{
+                "id": "call-1", "function": {"name": "open_app",
+                                                "arguments": "{\"app_name\":\"Notepad\"}"}
+            }]}}],
+        }))
+        provider = OpenAICompatibleProvider(
+            id="openai", label="OpenAI", kind="cloud",
+            base_url="https://api.openai.com/v1", api_key="k",
+            models=(_spec("gpt-x", ("chat", "tools")),), http=http)
+        result = provider.complete(ChatRequest(
+            messages=(Message("user", "Open Notepad"),),
+            tools=({"name": "open_app", "parameters": {
+                "type": "OBJECT", "properties": {"app_name": {"type": "STRING"}}}},)),
+            "gpt-x")
+        self.assertEqual(result.tool_calls[0]["args"], {"app_name": "Notepad"})
+        self.assertEqual(http.calls[0]["body"]["tools"][0]["function"]["parameters"]["type"], "object")
+
     def test_request_shape_and_usage(self):
         http = FakeTransport((200, {
             "choices": [{"message": {"content": " hello "}}],
@@ -105,6 +124,23 @@ class OpenAIAdapterTests(unittest.TestCase):
 
 
 class AnthropicAdapterTests(unittest.TestCase):
+    def test_tool_use_blocks_are_parsed(self):
+        http = FakeTransport((200, {
+            "content": [{"type": "tool_use", "id": "tool-1", "name": "open_app",
+                         "input": {"app_name": "Notepad"}}],
+            "usage": {"input_tokens": 4, "output_tokens": 2},
+        }))
+        provider = AnthropicProvider(
+            id="anthropic", label="Claude", kind="cloud",
+            base_url="https://api.anthropic.com", api_key="ak",
+            models=(_spec("claude-x", ("chat", "tools")),), http=http)
+        result = provider.complete(ChatRequest(
+            messages=(Message("user", "Open Notepad"),),
+            tools=({"name": "open_app", "parameters": {
+                "type": "OBJECT", "properties": {}}},)), "claude-x")
+        self.assertEqual(result.tool_calls[0]["name"], "open_app")
+        self.assertEqual(http.calls[0]["body"]["tools"][0]["input_schema"]["type"], "object")
+
     def test_system_is_top_level_and_usage_parsed(self):
         http = FakeTransport((200, {
             "content": [{"type": "text", "text": "ok"}, {"type": "text", "text": "!"}],
