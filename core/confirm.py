@@ -55,7 +55,7 @@ class _Pending:
     at:      float
     allow_always: bool = False
     on_always:    Optional[Callable[[], None]] = None
-    # NEXUS Phase 2: the approval token issued for THIS banner. The HUD gets
+    # The approval token issued for this confirmation banner. The UI gets
     # it, and must hand it back verbatim when the user presses CONFIRM. This is
     # what makes the button — not the model — the approver.
     token:   str = ""

@@ -592,6 +592,20 @@ def get_ai_routing() -> dict:
     }
 
 
+def get_ai_routing_preferences() -> dict:
+    """Read saved model preferences without probing network or local services."""
+    saved = cm.load_api_keys().get("ai_routing_preferences")
+    saved = saved if isinstance(saved, dict) else {}
+    mode = str(saved.get("mode") or "automatic")
+    if mode not in ("automatic", "ollama", "gemini", "nvidia"):
+        mode = "automatic"
+    return {"mode": mode, **{
+        key: str(saved.get(key) or "").strip()
+        for key in ("gemini_model", "nvidia_model", "openai_model",
+                    "anthropic_model", "ollama_model")
+    }}
+
+
 def set_ai_routing(payload: dict | None = None) -> dict:
     data = payload if isinstance(payload, dict) else {}
     mode = str(data.get("mode") or "").strip().lower()
@@ -799,6 +813,7 @@ def _dispatch_table() -> dict[str, Callable[[dict], dict]]:
         "testOllama":       lambda d: test_ollama(d),
         "setOllama":        lambda d: set_ollama(d),
         "getAIRouting":    lambda d: _ok(get_ai_routing()),
+        "getAIRoutingPreferences": lambda d: _ok(get_ai_routing_preferences()),
         "setAIRouting":    lambda d: set_ai_routing(d),
         "testGemini":      lambda d: test_gemini(d),
         "testNvidia":      lambda d: test_nvidia(d),

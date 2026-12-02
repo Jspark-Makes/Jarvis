@@ -1,11 +1,10 @@
 # JARVIS and VYNEX local music integration
 
-JARVIS and VYNEX remain separate applications. VYNEX owns its existing library
-and playback engine; JARVIS sends commands to its loopback API and listens for
-confirmed state over WebSocket. The JARVIS Dynamic Island raises its compact
-pill only when VYNEX reports a connected, loaded track. Clicking the music
-glyph opens the contextual panel. The regular companion click and assistant
-deck remain unchanged.
+NEO and VYNEX remain separate applications. VYNEX owns its existing library
+and playback engine; NEO sends commands to its loopback API and listens for
+confirmed state over WebSocket. The NEO Dynamic Bar shows music state only when
+the configured player reports it. The Music section exposes contextual
+controls alongside the assistant interface.
 
 ## Pairing
 
@@ -54,7 +53,7 @@ player; the API must not instantiate another audio player or copy media.
 
 Local deterministic command handling supports play/pause/resume/stop, next and
 previous, volume, current track, playlists, and opening VYNEX. Both the voice
-router and NEXUS chat use this path before asking a model, so basic controls
+router and desktop chat use this path before asking a model, so basic controls
 also work offline when the local API is available.
 
 ## Computer Use

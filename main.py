@@ -81,17 +81,11 @@ import numpy as np
 # thread at the top of main() (see _warm_genai) so the cost overlaps with UI
 # construction, and resolved on first use via the module __getattr__ at the
 # bottom of this file.
-# NEXUS: the old PyQt6 HUD (ui.py) is replaced by the PySide6 Nexus shell.
-# `NexusUI` keeps the exact facade main.py already talks to (on_text_command,
-# write_log, set_state, show_panel, ...), so nothing below line 66 changes.
-#
-# Imported LAZILY. `from jarvis.ui.nexus import NexusUI` pulls in the whole Qt
-# shell - window, island, panels, service - which measured 430 ms of pure import
-# before a single line of main() ran. NexusUI is only constructed inside main(),
-# so the import belongs there.
-def _nexus_ui():
-    from jarvis.ui.nexus import NexusUI
-    return NexusUI
+# Import the sole desktop interface lazily so the AI/audio runtime can start
+# its warm-up before Qt and WebEngine are loaded.
+def _dynamicbar_ui():
+    from jarvis.ui.dynamicbar import DynamicBarUI
+    return DynamicBarUI
 from memory.memory_manager import (
     load_memory, update_memory, format_memory_for_prompt,
     save_session_summary, pop_last_session,
@@ -493,10 +487,10 @@ class JarvisLive:
         )
         # Manual chat uses the same declared tools and guarded dispatcher as
         # voice; it never runs model-supplied shell commands directly.
-        nexus_api = getattr(getattr(self.ui, "_win", None), "api", None)
-        nexus_chat = getattr(nexus_api, "chat", None)
-        if nexus_chat is not None:
-            nexus_chat.configure_tools(
+        desktop_api = getattr(getattr(self.ui, "_win", None), "api", None)
+        desktop_chat = getattr(desktop_api, "chat", None)
+        if desktop_chat is not None:
+            desktop_chat.configure_tools(
                 lambda: list(TOOL_DECLARATIONS) + self._plugin_registry.get_tool_declarations(),
                 self._execute_chat_tool,
             )
@@ -1448,18 +1442,18 @@ class JarvisLive:
                 view = str(args.get("view") or "").strip().lower()
                 if view in {"floating", "float", "floating ui", "floating console", "companion", "mini jarvis", "mini window", "floating window"}:
                     if getattr(self.ui, "_floating", None) is None:
-                        return "The floating JARVIS companion is unavailable in this session."
+                        return "The NEO Dynamic Bar is unavailable in this session."
                     self.ui.open_floating()
                     floating = getattr(self.ui, "_floating", None)
                     shown = bool(getattr(floating, "visible", False))
-                    return ("Dynamic Island shown — drag it anywhere, click it to chat, Win+J hides it."
-                            if shown else "Dynamic Island hidden — press Win+J to summon it.")
+                    return ("NEO Dynamic Bar is visible. Drag it to move, click to expand, or use Hide to tray."
+                            if shown else "NEO Dynamic Bar is hidden. Restore it from the tray icon.")
                 if view in {"gesture", "gestures", "hand gesture", "hand gestures", "gesture mode"}:
                     island = getattr(self.ui, "_floating", None)
                     if island is None:
                         return "The hand-gesture panel is unavailable in this session."
                     island.open_panel("gestures")
-                    return "Opened hand gestures. Use its button to enable the camera; Neo asks before turning it on."
+                    return "Opened hand gestures. Turn on the camera from the Gestures tab when you are ready."
                 ALIASES = {
                     "system status": "monitor", "status": "monitor", "monitor": "monitor",
                     "earthquake": "quakes", "earthquakes": "quakes",
@@ -2435,11 +2429,11 @@ def main():
     install_error_monitor()
     app_logging.event("app_start", pid=_os.getpid())
     # Kick the google-genai import off on a worker thread BEFORE the window is
-    # built. The ~1.25 s SDK load then overlaps JarvisUI's own construction
+    # built. The ~1.25 s SDK load then overlaps the UI's own construction
     # instead of delaying the first frame, and by the time the Live session
     # asks for genai.Client it is already resident.
     _warm_genai()
-    ui = _nexus_ui()("face.png")       # NexusUI; the arg is accepted and ignored
+    ui = _dynamicbar_ui()("face.png")  # argument retained for facade compatibility
 
     def runner():
         try:

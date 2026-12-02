@@ -56,7 +56,7 @@ script  = workdir & "\main.py"
 marker  = workdir & "\jarvis.running"
 pidPath = workdir & "\jarvis.running.pid"
 
-' main.py resolves web_ui/, plugins/ and logs/ relative to the process CWD, and
+' main.py resolves local assets, plugins/ and logs/ relative to the process CWD, and
 ' the Startup folder's own CWD is the Startup folder, not the project.
 shell.CurrentDirectory = workdir
 

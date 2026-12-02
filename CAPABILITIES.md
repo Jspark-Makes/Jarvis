@@ -1,4 +1,4 @@
-# JARVIS NEXUS — Capability Ledger
+# NEO — Capability Ledger
 
 Every capability in the product spec, with a status and the evidence for it.
 
@@ -13,8 +13,9 @@ Every capability in the product spec, with a status and the evidence for it.
 Rule: a capability **never** moves to Tested on intent. The test named in the
 *Evidence* column must exist and pass (`python -m unittest discover -s tests`).
 
-Last updated: Phase 3 follow-up — the island is now the QML Dynamic Island
-(`jarvis/ui/nexus/island.py`); updated after the island+panels build, 510 tests.
+Last updated: Dynamic Bar replacement in progress. Historical phase notes below
+describe prior UI versions and must not be read as proof that the new interface
+has been tested end to end.
 
 ---
 
@@ -30,13 +31,13 @@ Last updated: Phase 3 follow-up — the island is now the QML Dynamic Island
 | C6 | Ignore background conversations | Tested | proactive audio + `core/noise_gate.py` | `tests/test_voice_pipeline.py` — calibration permissive, noise rejected, hangover, close |
 | C7 | Session resumption after drop | Tested | `core/reconnect.py`, resume handle | `tests/test_reconnect.py`, `tests/test_voice_pipeline.py` — transient vs permanent, grouped unwrap |
 | C8 | Voice/text interchangeable | Tested | `main._on_text_command` | `tests/test_dispatch.py`, `scripts/verify_voice.py` — one dispatch path, no second model |
-| C9 | Always-on-top Dynamic Island | Implemented | `jarvis/ui/nexus/island.py`, `panels.py` | `tests/test_island_shell.py` (bridge/shell/panels, offscreen); visual smoke `scripts/smoke_island.py` — compact/expanded/notification + 4 panels captured |
-| C10 | Black/cyan holographic HUD | Implemented | `web_ui/index.html`, `jarvis/ui/theme.py` | NEXUS cyan default; every token derived from one accent |
-| C11 | Hue wheel + hex theme | Implemented | `web_ui/index.html` (canvas wheel), `jarvis/ui/theme.py` | `tests/test_island.py` ThemeTests; accent persists via `ui_color` |
-| C12 | Audio-reactive waveform + reactor | Implemented | `set_audio_level` → HUD | Drives off real mic/speaker RMS |
-| C13 | Cinematic code-generated boot | Implemented | boot synth + HUD swell | No asset files |
+| C9 | Always-on-top Dynamic Bar | Partial | `jarvis/ui/dynamicbar/window.py` | New shell is implemented; Windows visual and tray tests remain |
+| C10 | NEO dashboard + floating companion | Partial | `jarvis/ui/dynamicbar/dashboard.html`, `companion.html`, `neo-bridge.js` | User HTML designs now load in separate windows and use the desktop API; Windows visual verification remains |
+| C11 | Accent theme | Partial | `jarvis/ui/theme.py`, Dynamic Bar settings | Accent save is wired; palette preview and full settings coverage remain |
+| C12 | Audio-reactive waveform + orb | Partial | `DynamicBarUI.set_audio_level` → WebChannel events | Real RMS input is routed; visual behavior requires live session test |
+| C13 | Cinematic code-generated boot | Not implemented | — | Not included in the replacement Dynamic Bar |
 | C14 | Mic/speaker pick by device name | Implemented | `core/audio_devices.py` | Names, not indices; no headless test yet (needs physical devices) |
-| C15 | Searchable chat history | Tested | chat panel | `tests/test_chat_panel.py` |
+| C15 | Chat history in the Dynamic Bar | Partial | `chat.history` API | Existing history is shown; searchable UI and live provider test remain |
 | C16 | Clipboard intelligence (translate/summarise/explain/fix) | Partial | `plugins/clipboard_history.py` + `ui/floating.py` | Phase 6: confirm all four actions are wired to the floating panel |
 | C17 | Read `SOUL.md` at launch | Tested | `_load_system_prompt` | `tests/test_dispatch.py` — order: identity → soul → memory → skills |
 | C18 | Volume / brightness / dark mode / power | Implemented | `actions/computer_settings.py` | Volume + brightness + dark mode on the undo stack |
@@ -123,6 +124,10 @@ actions**, not plugins: `actions/battery_report.py`, `actions/reminder.py`,
 ---
 
 ## Phase log
+
+The entries below are historical snapshots. The former NEXUS dashboard and
+Dynamic Island UI have since been removed; the current desktop interface is
+the NEO Dynamic Bar documented in `docs/DYNAMICBAR_PARITY.md`.
 
 | Phase | State | Notes |
 |---|---|---|

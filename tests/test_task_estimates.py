@@ -126,15 +126,5 @@ class PersistentTaskEstimateTests(unittest.TestCase):
             host.ui.current_file,
         )
 
-    def test_task_board_has_background_eta_and_persistent_estimates(self):
-        source = (Path(__file__).resolve().parent.parent / "web_ui" / "index.html").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("window.pySetBackgroundTasks = function(tasks)", source)
-        self.assertIn("remaining_seconds", source)
-        self.assertIn("task.estimated_minutes || 30", source)
-        self.assertIn("requestBackgroundTasks", source)
-
-
 if __name__ == "__main__":
     unittest.main()

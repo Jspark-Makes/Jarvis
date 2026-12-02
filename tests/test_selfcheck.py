@@ -58,7 +58,7 @@ class SelfcheckTests(unittest.TestCase):
                 fixer.validate_source_path(outside.name)
 
         with self.assertRaisesRegex(ValueError, "Python source files"):
-            fixer.validate_source_path(ROOT / "web_ui" / "index.html")
+            fixer.validate_source_path(ROOT / "README.md")
 
     def test_invalid_proposal_ids_cannot_escape_staging_directory(self):
         self.assertIsNone(fixer.read_proposal("../../outside"))

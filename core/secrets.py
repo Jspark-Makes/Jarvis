@@ -9,7 +9,7 @@ WHY THIS EXISTS
     when they post a screenshot of the project tree, and the first file a backup
     tool copies to a cloud drive.
 
-    NEXUS moves every SECRET to `.env` (git-ignored, read by `python-dotenv`) and
+    NEO keeps every SECRET in `.env` (git-ignored, read by `python-dotenv`) and
     keeps `config/api_keys.json` for preferences only. There is exactly one
     precedence rule, written here and nowhere else:
 

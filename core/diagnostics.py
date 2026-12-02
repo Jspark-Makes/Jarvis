@@ -48,7 +48,7 @@ def check_python() -> Finding:
 def check_paths() -> list[Finding]:
     findings = []
     if getattr(sys, "frozen", False):
-        for relative in ("config", "plugins", "jarvis/ui/nexus"):
+        for relative in ("config", "plugins", "jarvis/ui/dynamicbar"):
             path = BASE_DIR / relative
             findings.append(_finding(
                 f"path:{relative}", "ok" if path.is_dir() else "error",
@@ -58,7 +58,7 @@ def check_paths() -> list[Finding]:
             "Writable user-data folder is available" if USER_DATA_DIR.is_dir()
             else "User-data folder will be created on first save"))
         return findings
-    for relative in ("config", "logs", "memory", "web_ui", "plugins"):
+    for relative in ("config", "logs", "memory", "jarvis/ui/dynamicbar", "plugins"):
         path = BASE_DIR / relative
         if path.is_dir():
             findings.append(_finding(f"path:{relative}", "ok", "Directory exists"))
@@ -69,15 +69,14 @@ def check_paths() -> list[Finding]:
                                      "Created automatically when first needed"))
         else:
             findings.append(_finding(f"path:{relative}", "error", "Directory is missing", f"Create {path}"))
-    # ui.py was the old PyQt6 HUD. The NEXUS shell (jarvis/ui/nexus) replaced it
-    # and main.py no longer imports it, so requiring it here reported a permanent
-    # "File is missing" error on a perfectly healthy install.
-    for relative in ("main.py", "jarvis/ui/nexus/window.py",
-                     "jarvis/ui/nexus/index.html", "launch_jarvis.cmd"):
+    for relative in ("main.py", "jarvis/ui/dynamicbar/window.py",
+                     "jarvis/ui/dynamicbar/dashboard.html",
+                     "jarvis/ui/dynamicbar/companion.html",
+                     "jarvis/ui/dynamicbar/neo-bridge.js", "launch_jarvis.cmd"):
         path = BASE_DIR / relative
         status = "ok" if path.is_file() else "error"
         findings.append(_finding(f"file:{relative}", status, "File exists" if path.is_file() else "File is missing"))
-    for relative in ("config", "logs", "memory", "web_ui", "plugins"):
+    for relative in ("config", "logs", "memory", "plugins"):
         path = USER_DATA_DIR / relative
         findings.append(_finding(
             f"path:user:{relative}", "ok" if path.is_dir() else "warning",
@@ -96,7 +95,7 @@ def check_config() -> Finding:
             return _finding("config", "error", f"Configuration is invalid JSON: {error}", "Back up and recreate config/api_keys.json.")
         if not isinstance(data, dict):
             return _finding("config", "error", "Configuration root must be a JSON object")
-    # Ask core.secrets, not this file. Keys moved to .env in the NEXUS migration,
+    # Ask core.secrets, not this file. Keys moved to .env in the secrets migration,
     # and reading only the JSON reported "Gemini API key is missing" on a machine
     # whose .env held a working key - a false alarm on every launch, which is the
     # quickest way to teach someone to ignore diagnostics.
@@ -120,8 +119,7 @@ def check_config() -> Finding:
 # that reports eleven false failures on every launch is a check nobody reads.
 # Only list a pair when the import name genuinely differs and the module is real.
 #
-# PyQt6 is gone: the old HUD that needed it was deleted, and the NEXUS shell is
-# PySide6. Listing it here would report a missing dependency on a healthy
+# PyQt6 is gone. The desktop shell uses PySide6. Listing it here would report a missing dependency on a healthy
 # install.
 _IMPORT_ALIASES = {
     "google-genai": "google.genai",

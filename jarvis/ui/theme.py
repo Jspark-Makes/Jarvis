@@ -14,7 +14,7 @@ WHY THIS IS A MODULE
     island, so they cannot drift apart.
 
 WHAT "CYAN-FIRST" MEANS HERE
-    The default is the NEXUS cyan. The HUD's identity colour (amber) is kept as
+    The default is the NEO cyan. The assistant's identity colour is kept as
     a separate "frame" role rather than being replaced: amber marks the
     assistant's own frame and live state, cyan marks data. Recolouring the
     accent changes the data/glow family; it does not make the two roles
@@ -26,7 +26,7 @@ import colorsys
 import re
 from dataclasses import dataclass
 
-# The factory accent: NEXUS cyan.
+# The factory accent: NEO cyan.
 DEFAULT_ACCENT = "#26E0D6"
 
 HEX_RE = re.compile(r"^#?(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
@@ -34,7 +34,7 @@ HEX_RE = re.compile(r"^#?(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 # Named presets shown in the HUD's theme menu. Values are the accent; every
 # other token is derived, so adding a preset is a one-line change.
 PRESETS: dict[str, tuple[str, str]] = {
-    "nexus":   ("#26E0D6", "NEXUS Cyan (default)"),
+    "nexus":   ("#26E0D6", "NEO Cyan (default)"),
     "gold":    ("#FFB347", "Iron Man Gold"),
     "crimson": ("#FF4A5A", "Crimson Alert"),
     "matrix":  ("#3DFF88", "Matrix Green"),

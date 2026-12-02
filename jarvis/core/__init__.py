@@ -1,1 +1,1 @@
-"""Core services that exist only in NEXUS. See jarvis/__init__.py for the rule."""
+"""Core application services. See jarvis/__init__.py for package boundaries."""

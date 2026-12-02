@@ -1,4 +1,4 @@
-# Flights in JARVIS NEXUS
+# Flights in NEO
 
 Three flight features, three different data sources. They are deliberately
 separate, because they can answer different questions and it matters which one

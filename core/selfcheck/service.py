@@ -1,4 +1,4 @@
-"""Asynchronous self-repair coordinator used by the NEXUS dashboard."""
+"""Asynchronous self-repair coordinator used by the desktop interface."""
 from __future__ import annotations
 
 import ast

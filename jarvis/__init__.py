@@ -1,5 +1,5 @@
 """
-jarvis/ — the JARVIS NEXUS package.
+jarvis/ — NEO application services and user interface.
 
 WHY A NEW PACKAGE WHEN core/ AND actions/ ALREADY EXIST
     The existing tree (`core/`, `actions/`, `plugins/`, `ui.py`) is ~60k lines of
@@ -14,7 +14,7 @@ WHY A NEW PACKAGE WHEN core/ AND actions/ ALREADY EXIST
         jarvis/core/registry.py     the capability ledger (74 capabilities)
         jarvis/ui/settings.py       the Settings panel backend
         jarvis/security/            (Phase 2) approval tokens
-        jarvis/ui/island.py         (Phase 3) the always-on-top island
+        jarvis/ui/dynamicbar/       the always-on-top desktop interface
 
     Nothing in `jarvis/` may be imported by `main.py` at module scope unless it
     is cheap: startup time on this machine is already ~2 s and the UI must paint
@@ -27,4 +27,4 @@ VERSION
 from __future__ import annotations
 
 __all__ = ["__version__"]
-__version__ = "NEXUS-0.1"
+__version__ = "NEO-0.1"

@@ -1,7 +1,6 @@
 # Neo — Architecture
 
-This document describes the independent Neo core and how it sits next to the
-existing NEXUS runtime. It is written to be read before changing code, not after.
+This document describes NEO's assistant runtime and the Dynamic Bar interface.
 
 ---
 
@@ -18,7 +17,7 @@ The repository already contained a working assistant. Nothing here replaces it;
 | Per-tool permission profiles | `core/permissions.py` | auto / confirm / deny per tool, with a built-in floor | **Yes** — consulted by the Permission manager |
 | Long-term memory (JSON) | `memory/memory_manager.py` | Facts, sessions, identity | Kept as-is (voice lane) |
 | Self-check / repair | `core/selfcheck/` | Syntax + import scan, staged proposals, snapshots | Kept as-is (codebase lane) |
-| Qt shell, island, panels | `jarvis/ui/nexus/` | Main window + Dynamic Island, `Win+J` hotkey | Independent core is available through separate service/API adapters |
+| Qt Dynamic Bar shell | `jarvis/ui/dynamicbar/` | One compact frameless bar, expandable feature tabs, local Qt WebChannel bridge and tray restore | Uses the same desktop API and realtime voice facade |
 | Live voice | `main.py` (Gemini Live) | Real-time audio loop | Kept as-is |
 | Background task runner | `core/tasks.py` | Threaded tasks with progress + cancel | **Yes** — long scans |
 
@@ -49,8 +48,8 @@ those are not yet adapters owned by the independent core. See
 - The live voice lane streams audio whenever the microphone is unmuted. The
   optional local noise filter can suppress background frames.
 - Enabled plugins and live tool declarations are supplied to the assistant
-  when a voice session connects. Hand gestures open through the Dynamic Island
-  gesture panel and still require camera consent.
+  when a voice session connects. Gesture tracking requires an explicit toggle
+  in the Dynamic Bar and keeps camera frames in memory.
 - Runtime errors remain in the local Self Repair history. Redacted email
   summaries use the existing local SMTP account and the recipient stored in the
   ignored local `config/error_reporting.json`; failed deliveries are retried on
@@ -110,7 +109,7 @@ The model can *request*; only the interface can *mint*.
 core/selfcheck/monitor.py records sanitized Python, logging, asyncio and
 background-thread failures in the existing JARVIS SQLite store.
 core/selfcheck/service.py provides asynchronous scan, opt-in AI diagnosis,
-bounded safe recovery and tests through the existing Nexus bridge. AI output is
+bounded safe recovery and tests through the Dynamic Bar bridge. AI output is
 explicitly unverified; code proposals are still staged, snapshotted and gated by
 the existing confirmation service. Installed builds do not modify bundled
 source files.
@@ -127,8 +126,8 @@ release checks and requires HTTPS plus a matching SHA-256 before opening a
 downloaded installer. Update installation is user initiated.
 
 core/personality.py stores a bounded set of response-style preferences
-locally. NEXUS chat and the independent Brain use the same style instructions.
-NEXUS emits measured streamed response, provider and total response timings;
+locally. Dynamic Bar chat and the independent Brain use the same style instructions.
+The interface emits measured streamed response, provider and total response timings;
 these are measurements from actual requests, not estimates.
 
 ## 6. Existing screen analysis

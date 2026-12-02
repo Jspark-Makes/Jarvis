@@ -1,1 +1,1 @@
-"""Live flight tracking for JARVIS NEXUS (Cesium globe + aircraft feed)."""
+"""Live flight tracking services and aircraft data feed."""

@@ -1,6 +1,6 @@
 # Windows build
 
-Neo targets Windows 11 x64 and uses the existing PySide6/NEXUS interface.
+NEO targets Windows 11 x64 and uses the PySide6 Dynamic Bar interface.
 The release is a PyInstaller onedir app wrapped by an Inno Setup installer.
 The icon and Windows product version are in config/neo.ico and
 packaging/version_info.txt.

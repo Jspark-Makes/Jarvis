@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from intelligence.types import RoutingError
-from jarvis.ui.nexus.service import NexusAPI
+from jarvis.backend.api import DesktopAPI
 from jarvis_core.education.scene_spec import (
     answer_component,
     demo_scene,
@@ -122,22 +122,22 @@ class SceneSpecTests(unittest.TestCase):
         self.assertEqual(router.request.privacy, "any")
         self.assertIn("Memory interface", router.request.messages[0].content)
 
-    def test_nexus_route_serves_reviewed_demo(self) -> None:
-        result = NexusAPI(push=None).route("3d.demo", {"name": "gear-train"})
+    def test_backend_route_serves_reviewed_demo(self) -> None:
+        result = DesktopAPI(push=None).route("3d.demo", {"name": "gear-train"})
 
         self.assertTrue(result["ok"])
         self.assertEqual(result["scene"]["topic"], "Gear train")
 
-    def test_nexus_route_returns_model_failures_as_normal_ui_errors(self):
-        api = NexusAPI(push=None)
+    def test_backend_route_returns_model_failures_as_normal_errors(self):
+        api = DesktopAPI(push=None)
         with patch("jarvis_core.education.scene_spec.generate_scene",
                    side_effect=RoutingError("all models unavailable")):
             result = api.route("3d.generate", {"topic": "CPU"})
         self.assertFalse(result["ok"])
         self.assertIn("all models unavailable", result["error"])
 
-    def test_nexus_scene_generation_uses_the_configured_shared_router(self):
-        api = NexusAPI(push=None)
+    def test_scene_generation_uses_the_configured_shared_router(self):
+        api = DesktopAPI(push=None)
         router = object()
         with patch.object(api.chat, "_settings_and_preferences",
                           return_value=(None, {"mode": "automatic"})), \

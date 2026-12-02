@@ -31,9 +31,10 @@ macOS/Linux.
 - **Footer/status:** scan timestamp, totals, and whether the displayed tree is
   partial or refreshing.
 
-The panel uses the existing WebEngine HUD (`web_ui/index.html`) and its
-JavaScript/Python bridge. It does not create a separate Qt window or block the
-HUD thread while scanning.
+The panel is exposed through the NEO dashboard and floating companion
+(`jarvis/ui/dynamicbar/dashboard.html`, `companion.html`) and their local
+Qt/Python bridge. Disk indexing runs in the existing backend and
+does not block the interface thread while scanning.
 
 ## How data is produced
 

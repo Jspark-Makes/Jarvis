@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from intelligence.types import ChatResult
-from jarvis.ui.nexus import service
+from jarvis.backend import api as service
 
 
 class _RouterStub:
@@ -20,7 +20,7 @@ class _RouterStub:
         return ChatResult("local answer", self.provider, self.model)
 
 
-class NexusAIRoutingTests(unittest.TestCase):
+class DesktopAIRoutingTests(unittest.TestCase):
     def test_gemini_uses_valid_deadline_without_slowing_other_providers(self):
         gemini = type("Provider", (), {"id": "gemini", "timeout": 5.0})()
         openai = type("Provider", (), {"id": "openai", "timeout": 60.0})()
@@ -39,12 +39,12 @@ class NexusAIRoutingTests(unittest.TestCase):
             if address[0] == "api.openai.com":
                 return Success()
             raise OSError("provider host unavailable")
-        with patch("jarvis.ui.nexus.service.socket.create_connection", side_effect=connect):
+        with patch("jarvis.backend.api.socket.create_connection", side_effect=connect):
             self.assertTrue(service._ConnectivityMonitor.probe(timeout=5))
         self.assertEqual(attempts[-1], "api.openai.com")
 
     def test_connectivity_probe_reports_offline_when_all_cloud_hosts_fail(self):
-        with patch("jarvis.ui.nexus.service.socket.create_connection", side_effect=OSError("blocked")):
+        with patch("jarvis.backend.api.socket.create_connection", side_effect=OSError("blocked")):
             self.assertFalse(service._ConnectivityMonitor.probe(timeout=5))
 
     def _chat(self, events):

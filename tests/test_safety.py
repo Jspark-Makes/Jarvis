@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from core import diagnostics
@@ -17,10 +18,12 @@ class SafetyTests(unittest.TestCase):
     def test_clean_checkout_runtime_folders_are_not_fatal(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for relative in ("config", "web_ui", "plugins"):
-                (root / relative).mkdir()
-            for relative in ("main.py", "jarvis/ui/nexus/window.py",
-                             "jarvis/ui/nexus/index.html", "launch_jarvis.cmd"):
+            for relative in ("config", "plugins", "jarvis/ui/dynamicbar"):
+                (root / relative).mkdir(parents=True)
+            for relative in ("main.py", "jarvis/ui/dynamicbar/window.py",
+                             "jarvis/ui/dynamicbar/dashboard.html",
+                             "jarvis/ui/dynamicbar/companion.html",
+                             "jarvis/ui/dynamicbar/neo-bridge.js", "launch_jarvis.cmd"):
                 path = root / relative
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.touch()

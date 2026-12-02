@@ -1,1 +1,1 @@
-"""Security subsystems added by NEXUS: approval tokens, vault helpers."""
+"""Security subsystems: approval tokens, vault helpers."""

@@ -369,7 +369,7 @@ class GateTests(SandboxCase):
         def show(title, detail, *rest):
             self.shown.append((title, detail, rest))
 
-        # NEXUS Phase 2: the banner now carries an approval token, and
+        # The confirmation banner carries an approval token, and
         # resolve() refuses an answer that does not present it. Capture it here
         # the way ui.py does, so _answer() can press the button for real.
         self.approval_tokens = []

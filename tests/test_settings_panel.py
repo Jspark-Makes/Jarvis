@@ -1,4 +1,4 @@
-"""Tests for jarvis/ui/settings.py — the NEXUS Control backend.
+"""Tests for jarvis/ui/settings.py — the desktop settings backend.
 
 Security properties these lock down:
   * a stored secret is NEVER returned to the page (`getSecrets` is status-only);

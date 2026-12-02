@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""JARVIS NEXUS — backend service layer.
+"""NEO desktop backend API, independent from any presentation layer.
 
 The HTML page never imports Python: it asks the bridge with a small request
 like ``{"method": "telemetry", "payload": {}}`` and this module answers with a
@@ -23,7 +23,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parents[3]          # ...\Jarvis
+BASE_DIR = Path(__file__).resolve().parents[2]          # ...\Jarvis
 
 
 def _env(name: str) -> str | None:
@@ -193,7 +193,7 @@ _AGENT_DEFS = [
     {"id": "claude",  "name": "Claude Code", "needles": ("claude",)},
     {"id": "codex",   "name": "Codex",       "needles": ("codex",)},
     {"id": "gemini",  "name": "Gemini CLI",  "needles": ("gemini",)},
-    {"id": "jarvis",  "name": "JARVIS",      "needles": ()},
+    {"id": "neo",     "name": "NEO",         "needles": ()},
 ]
 
 
@@ -226,7 +226,7 @@ def _scan_agents() -> dict:
 
     agents = []
     for a in _AGENT_DEFS:
-        if a["id"] == "jarvis":
+        if a["id"] == "neo":
             agents.append({"id": a["id"], "name": a["name"], "state": "active",
                            "detail": "Core runtime · this process"})
         elif found[a["id"]]:
@@ -876,7 +876,7 @@ class _Flights:
     def running(self) -> bool:
         # FlightFeed.running is a @property returning a bool, so it is READ, not
         # called. `self._feed.running()` raised "TypeError: 'bool' object is not
-        # callable" - and because NexusWindow.closeEvent() consults this, the
+        # callable" - the previous desktop shell consulted this, and the
         # window could not be closed: the exception fired on every attempt.
         try:
             return bool(self._feed and self._feed.running)
@@ -1222,7 +1222,7 @@ def _logs(_: dict) -> dict:
 
 
 # ---------------------------------------------------------------- routing
-class NexusAPI:
+class DesktopAPI:
     """Dispatches bridge requests. Runs on worker threads, not the GUI thread."""
 
     def __init__(self, push) -> None:
@@ -1230,7 +1230,7 @@ class NexusAPI:
         self.flights = _Flights(push)
         self.chat = _Chat(push=push)
         self.telemetry = _Telemetry()
-        self._pool = ThreadPoolExecutor(max_workers=3, thread_name_prefix="nexus-api")
+        self._pool = ThreadPoolExecutor(max_workers=3, thread_name_prefix="neo-api")
         self._local_voice_lock = threading.Lock()
         self._local_voice_stop = None
         from core.selfcheck import monitor
@@ -1275,7 +1275,7 @@ class NexusAPI:
         except Exception as exc:                        # noqa: BLE001
             try:
                 from core.selfcheck.monitor import capture_exception
-                capture_exception(exc, component=f"nexus.{method}",
+                capture_exception(exc, component=f"desktop_api.{method}",
                                   message="UI request failed")
             except Exception:
                 pass
@@ -1647,6 +1647,46 @@ class NexusAPI:
             return st
         if method == "telemetry":
             return self.telemetry.sample()
+        if method == "system.audio.get":
+            try:
+                from actions.computer_settings import volume_get
+                value = volume_get()
+                return {"ok": value is not None, "volume": value,
+                        "error": "Windows did not return the master volume." if value is None else ""}
+            except Exception as exc:
+                return {"ok": False, "error": f"Volume status unavailable: {exc}"}
+        if method == "system.audio.set":
+            value = (payload or {}).get("volume")
+            if not isinstance(value, (int, float)) or not 0 <= value <= 100:
+                return {"ok": False, "error": "Volume must be between 0 and 100."}
+            try:
+                from actions.computer_settings import volume_set, volume_get
+                volume_set(round(value))
+                actual = volume_get()
+                return {"ok": actual is not None, "volume": actual,
+                        "error": "Windows did not confirm the new volume." if actual is None else ""}
+            except Exception as exc:
+                return {"ok": False, "error": f"Could not set system volume: {exc}"}
+        if method == "system.brightness.get":
+            try:
+                from actions.computer_settings import brightness_get
+                value = brightness_get()
+                return {"ok": value is not None, "brightness": value,
+                        "error": "This display does not expose brightness control." if value is None else ""}
+            except Exception as exc:
+                return {"ok": False, "error": f"Brightness status unavailable: {exc}"}
+        if method == "system.brightness.set":
+            value = (payload or {}).get("brightness")
+            if not isinstance(value, (int, float)) or not 0 <= value <= 100:
+                return {"ok": False, "error": "Brightness must be between 0 and 100."}
+            try:
+                from actions.computer_settings import brightness_set, brightness_get
+                brightness_set(round(value))
+                actual = brightness_get()
+                return {"ok": actual is not None, "brightness": actual,
+                        "error": "The display did not confirm its new brightness." if actual is None else ""}
+            except Exception as exc:
+                return {"ok": False, "error": f"Could not set display brightness: {exc}"}
         if method == "agents":
             return _scan_agents()
         if method == "status":

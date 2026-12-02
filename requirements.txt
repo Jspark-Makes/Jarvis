@@ -1,5 +1,5 @@
-# JARVIS NEXUS shell (the only UI) — PySide6 ships QtWebEngine + QWebChannel.
-# PyQt6 was removed with the old HUD (ui.py); the two bindings cannot coexist in
+# NEO Dynamic Bar shell — PySide6 ships QtWebEngine + QWebChannel.
+# PyQt6 was removed with the earlier HUD; the two bindings cannot coexist in
 # one process, so keeping both installed only invited the DLL clash.
 # PyInstaller 6.22 cannot freeze the PySide6 6.12 QtCore extension on Windows;
 # 6.9.3 was verified in an isolated frozen executable.

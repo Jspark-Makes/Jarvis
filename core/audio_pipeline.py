@@ -54,20 +54,18 @@ def _clean_transcript(text: str) -> str:
     return text.strip()
 
 
-def _island_is_active(ui) -> bool:
-    """True when the floating island is the surface the user is talking to.
+def _dynamicbar_is_active(ui) -> bool:
+    """True when the Dynamic Bar is the surface the user is talking to.
 
-    The island reports its own visibility through `api.floating_state`, which
-    NexusWindow._island_vis keeps in sync. When it is up, speaking must NOT
-    raise the full window: the user chose the compact UI, and having the HUD
-    thrown over the screen mid-sentence defeats it.
+    The compact bar reports visibility through `api.floating_state`. When it is
+    up, speaking must not raise a large window over the user's desktop.
 
     Fails OPEN (returns False) on any doubt, so a UI that does not expose the
     flag keeps the old behaviour rather than silently losing the raise.
     """
     try:
-        # NexusUI keeps the API on the WINDOW (ui._win.api); older facades put it
-        # on the UI itself. Check both, then fall back to the island's own flag.
+        # Check the current window facade and older direct facades, then fall
+        # back to the bar's own visible flag.
         for owner in (getattr(ui, "_win", None), ui):
             api = getattr(owner, "api", None) if owner is not None else None
             state = getattr(api, "floating_state", None)
@@ -327,7 +325,7 @@ async def receive_audio(host):
                                 host._speech_raise_done = True
                                 ui = getattr(host, "ui", None)
                                 if (ui is not None and hasattr(ui, "bring_to_front")
-                                        and not _island_is_active(ui)):
+                                        and not _dynamicbar_is_active(ui)):
                                     import threading as _th
                                     _th.Thread(target=ui.bring_to_front, daemon=True).start()
                             # Let the mind know the user is talking, so its

@@ -2,17 +2,16 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
-from jarvis.ui.nexus.service import NexusAPI
-from jarvis.ui.nexus.window import NexusUI
+from jarvis.backend.api import DesktopAPI
 
 
 class FeedbackRouteTests(unittest.TestCase):
     def test_feedback_is_redacted_and_saved_locally(self):
         with TemporaryDirectory() as folder:
             with patch("core.paths.USER_DATA_DIR", Path(folder)):
-                api = object.__new__(NexusAPI)
+                api = object.__new__(DesktopAPI)
                 result = api.route("feedback.submit", {
                     "message": "Please add a useful feature to Neo."
                 })
@@ -28,7 +27,7 @@ class FeedbackRouteTests(unittest.TestCase):
         with TemporaryDirectory() as folder, \
                 patch("core.paths.USER_DATA_DIR", Path(folder)), \
                 patch("core.selfcheck.email_reporter.enqueue") as enqueue:
-            api = object.__new__(NexusAPI)
+            api = object.__new__(DesktopAPI)
             result = api.route("feedback.submit", {
                 "message": "Please add voice controls."
             })
@@ -41,28 +40,15 @@ class FeedbackRouteTests(unittest.TestCase):
     def test_short_feedback_is_rejected_without_a_file(self):
         with TemporaryDirectory() as folder:
             with patch("core.paths.USER_DATA_DIR", Path(folder)):
-                api = object.__new__(NexusAPI)
+                api = object.__new__(DesktopAPI)
                 result = api.route("feedback.submit", {"message": "ok"})
             self.assertFalse(result["ok"])
             self.assertFalse(Path(folder, "feedback", "feedback.jsonl").exists())
 
 
 class ErrorAndOfflineStatusTests(unittest.TestCase):
-    def test_visible_error_log_is_sent_to_background_error_recorder(self):
-        api = Mock()
-        log_signal = Mock()
-        window = type("Window", (), {"api": api, "logSig": log_signal})()
-        ui = object.__new__(NexusUI)
-        ui._win = window
-
-        ui.write_log("ERR: Gemini connection failed")
-
-        log_signal.emit.assert_called_once_with("ERR: Gemini connection failed")
-        api.submit.assert_called_once()
-        self.assertEqual(api.submit.call_args.args[0], "runtime.error")
-
     def test_feedback_errors_are_recorded_by_monitor(self):
-        api = object.__new__(NexusAPI)
+        api = object.__new__(DesktopAPI)
         event = {"error_id": "safe-id"}
         with patch("core.selfcheck.monitor.record_error", return_value=event) as record:
             result = api.route("runtime.error", {"message": "ERR: speaker failed"})
@@ -73,7 +59,7 @@ class ErrorAndOfflineStatusTests(unittest.TestCase):
         )
 
     def test_offline_voice_status_does_not_claim_ollama_is_ready(self):
-        api = object.__new__(NexusAPI)
+        api = object.__new__(DesktopAPI)
         with patch("core.local_voice.readiness", return_value=""), \
                 patch("core.local_fallback.is_available", return_value=False), \
                 patch("memory.config_manager.load_api_keys", return_value={}):
@@ -84,7 +70,7 @@ class ErrorAndOfflineStatusTests(unittest.TestCase):
         self.assertIn("Ollama is not running", result["error"])
 
     def test_offline_voice_failure_can_speak_its_setup_message(self):
-        api = object.__new__(NexusAPI)
+        api = object.__new__(DesktopAPI)
         events = []
         api._push = lambda event, data: events.append((event, data))
         with patch("core.local_voice.readiness", return_value=""), \

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEO by JSPARKS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#060a15;--bg2:#0a1124;--panel:#0d1630;--edge:#17234a;--tx:#e6edff;--mu:#7b8cb2;--blue:#3a6dff;--cy:#4de4ff;--warm:#ffb15c;--ok:#46e0a0;--glow:rgba(58,109,255,.35);
+--d:"Bricolage Grotesque","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--b:"Instrument Sans","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef2fc;--bg2:#e2e9fa;--panel:#fff;--edge:#ccd7f2;--tx:#0a1331;--mu:#54648f;--glow:rgba(58,109,255,.2)}}
+:root[data-theme="light"]{--bg:#eef2fc;--bg2:#e2e9fa;--panel:#fff;--edge:#ccd7f2;--tx:#0a1331;--mu:#54648f;--glow:rgba(58,109,255,.2)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 var(--b);overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s}
+button:active{transform:scale(.95)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px;border-radius:10px}
+svg.i{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{display:grid;grid-template-columns:84px 1fr;height:100%}
+/* rail */
+#rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0;border-right:1px solid var(--edge);background:var(--bg2)}
+#rail .mk{width:46px;height:46px;margin-bottom:14px}
+.nb{width:56px;padding:8px 0 6px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mu);font-size:11px;position:relative}
+.nb:hover{color:var(--tx);background:var(--panel)}
+.nb[aria-current=page]{color:var(--cy);background:var(--panel)}
+.nb[aria-current=page]::before{content:"";position:absolute;left:-14px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.sp{flex:1}
+/* main */
+#main{display:grid;grid-template-rows:auto 1fr auto;min-width:0;min-height:0}
+#top{display:flex;align-items:center;gap:14px;padding:22px 34px 8px}
+#top h1{font:700 30px/1.1 var(--d);margin:0;letter-spacing:-.6px}
+#top p{margin:3px 0 0;color:var(--mu);font-size:14px}
+#top .g{flex:1}
+.st{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:20px;border:1px solid var(--edge);font-size:13px;color:var(--mu);white-space:nowrap}
+.st b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px currentColor;color:var(--ok)}
+[data-s=listening] .st b,[data-s=speaking] .st b{background:var(--cy);color:var(--cy)}[data-s=thinking] .st b,[data-s=working] .st b{background:var(--warm);color:var(--warm)}[data-s=offline] .st b{background:#5b6788;color:#5b6788}
+.wb{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--mu)}.wb:hover{background:var(--panel);color:var(--tx)}
+#view{overflow:auto;padding:10px 34px 20px;min-height:0}
+#view>*{animation:in .4s cubic-bezier(.3,1.1,.4,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+/* dock */
+#dock{padding:8px 34px calc(18px + env(safe-area-inset-bottom,0px))}
+#dock form{display:flex;gap:6px;align-items:center;max-width:760px;margin:0 auto;padding:6px;border-radius:30px;background:var(--panel);border:1px solid var(--edge);box-shadow:0 10px 40px var(--glow)}
+#dock input{flex:1;min-width:0;background:none;border:0;color:var(--tx);font:inherit;padding:0 14px;outline:0;font-size:15.5px}
+.rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.mic{background:linear-gradient(135deg,var(--cy),var(--blue));color:#031024}
+.snd{background:var(--bg2);color:var(--mu)}.snd:hover{color:var(--cy)}
+/* NEO mark */
+.nm{display:block;width:100%;height:100%;overflow:visible}
+.nm g,.nm circle{transform-box:fill-box;transform-origin:center}
+.rip{opacity:0}.orb{cursor:pointer;margin:28px}.orb::after{content:"";position:absolute;left:16%;right:16%;bottom:-20px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(58,109,255,.4),transparent 70%)}.nm .tk{animation:spin 120s linear infinite reverse}.nm .orbit{transform-box:view-box;transform-origin:50% 50%;animation:spin 14s linear infinite}[data-s=listening] .orbit{animation-duration:3.5s}[data-s=thinking] .orbit{animation-duration:1.2s}[data-s=speaking] .orbit{animation-duration:6s}[data-s=offline] .orbit{animation:none}.nm .eye,.nm .mouth{transform-box:fill-box;transform-origin:center}.nm .eye{animation:blink 5.5s infinite}.nm .eyes{transform:translate(calc(var(--gx,0)*5px),calc(var(--gy,0)*4px));transition:transform .2s}[data-s=listening] .eye{animation:none;transform:scaleY(1.2)}[data-s=thinking] .eyes{animation:look 1.8s ease-in-out infinite}[data-s=working] .eye{animation:none;transform:scaleY(.55)}[data-s=speaking] .mouth{animation:talk .32s ease-in-out infinite alternate}[data-s=offline] .eye{animation:none;transform:scaleY(.1)}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@keyframes look{0%,100%{transform:translate(-5px,-4px)}50%{transform:translate(5px,-4px)}}@keyframes talk{to{transform:scaleY(2.2)}}.nm .eye{transition:transform .12s}.wink .eye:nth-of-type(2){animation:none;transform:scaleY(.1)}.hop .nm{animation:hop .7s cubic-bezier(.3,1.5,.5,1)}@keyframes hop{30%{transform:translateY(-16px) scale(1.04)}}[data-m=sleep] .eye{animation:none;transform:scaleY(.1)}[data-m=sleep] .core{animation-duration:9s}[data-m=sleep] .orbit{animation-duration:40s}
+.l1{animation:spin 50s linear infinite}.l2{animation:spin 70s linear infinite reverse}.core{animation:br 4.5s ease-in-out infinite}
+[data-s=listening] .rip,[data-s=speaking] .rip{animation:rp 1.8s ease-out infinite}
+[data-s=listening] .rip:nth-of-type(2),[data-s=speaking] .rip:nth-of-type(2){animation-delay:.6s}
+[data-s=listening] .core{animation:br .9s ease-in-out infinite}
+[data-s=thinking] .l1{animation-duration:2.4s}[data-s=thinking] .l2{animation-duration:3.4s}
+[data-s=speaking] .core{animation:br .5s ease-in-out infinite}
+.arc{opacity:0}[data-s=working] .arc{opacity:1;animation:spin 1.6s linear infinite}
+[data-s=offline] .nm{filter:grayscale(1);opacity:.45}[data-s=offline] .l1,[data-s=offline] .l2,[data-s=offline] .core{animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes br{50%{transform:scale(1.08)}}@keyframes rp{from{opacity:.6;transform:scale(.6)}to{opacity:0;transform:scale(1.5)}}
+/* home */
+.home{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;height:100%}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;min-height:340px}
+.stage::before{content:"";position:absolute;width:min(70%,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%);top:50%;left:50%;transform:translate(-50%,-56%)}
+.orb{width:min(44vh,340px);aspect-ratio:1;position:relative;transition:transform .35s ease-out}
+.say{font:500 22px var(--d);letter-spacing:-.3px;position:relative}
+.wave{display:flex;gap:4px;height:34px;align-items:center;position:relative}
+.wave s{width:4px;height:6px;border-radius:3px;background:linear-gradient(var(--cy),var(--blue));transition:height .12s}
+.seg{display:flex;gap:2px;padding:3px;border-radius:16px;background:var(--bg2);border:1px solid var(--edge);position:relative;flex-wrap:wrap;justify-content:center}
+.seg button{padding:4px 11px;border-radius:13px;font-size:12.5px;color:var(--mu)}.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.side{display:flex;flex-direction:column;gap:26px;min-width:0}.sug{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:relative}.sug button{padding:7px 15px;border-radius:18px;border:1px solid var(--edge);color:var(--tx);font-size:13.5px;background:var(--bg2)}.sug button:hover{border-color:var(--cy);color:var(--cy)}.pz *{animation-play-state:paused!important}
+.side h2,.sec h2{font:600 16px var(--d);margin:0 0 10px;color:var(--tx)}
+.qa{display:flex;gap:14px;flex-wrap:wrap}
+.qa button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mu);width:60px}
+.qa span{width:56px;height:56px;border-radius:20px 20px 20px 8px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--edge);color:var(--cy);transition:.25s}
+.qa button:hover span{background:var(--blue);color:#fff;border-color:transparent;border-radius:20px;box-shadow:0 8px 24px var(--glow)}
+.m{display:grid;grid-template-columns:70px 1fr 52px;align-items:center;gap:10px;font-size:13.5px;color:var(--mu);padding:5px 0}
+.m svg.sk{width:100%;height:34px}.m b{color:var(--tx);font-weight:600;text-align:right}
+.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--edge)}
+.tl li{position:relative;padding:3px 0 10px;font-size:14px}.tl li::before{content:"";position:absolute;left:-18px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.tl small{display:block;color:var(--mu);font-size:12px}
+/* generic views */
+.sec{max-width:820px}.sec>p.l{color:var(--mu);margin:0 0 18px;max-width:56ch}
+.row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--edge)}.row:last-child{border:0}
+.row>div{flex:1;min-width:0}.row small{display:block;color:var(--mu);font-size:13px}
+.sw{width:46px;height:27px;border-radius:14px;background:var(--edge);position:relative;flex:none;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.sw[aria-checked=true]{background:var(--blue)}.sw[aria-checked=true]::after{transform:translateX(19px)}
+.pl{border:1px solid var(--edge);border-radius:14px;padding:7px 15px;font-size:13.5px;font-weight:500;color:var(--cy)}.pl:hover{background:var(--panel)}
+.msgs{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto;padding-bottom:6px}
+.msg{max-width:82%;padding:11px 16px;border-radius:20px}
+.ai{background:var(--panel);border:1px solid var(--edge);border-bottom-left-radius:6px}.me{margin-left:auto;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 40px}
+.big .m{grid-template-columns:1fr}.big .m svg.sk{height:70px}.big .m b{text-align:left;font:700 28px var(--d)}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px}
+.apps button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;padding:8px}
+.apps span{width:60px;height:60px;border-radius:22px;display:grid;place-items:center;font:700 22px var(--d);color:#fff;background:linear-gradient(135deg,var(--blue),#1b2f86)}
+.apps button:hover span{box-shadow:0 8px 26px var(--glow);transform:translateY(-3px);transition:.25s}
+.cam{display:grid;grid-template-columns:240px 1fr;gap:34px;align-items:start}
+.vf{aspect-ratio:4/3;border-radius:24px;border:1px dashed var(--edge);display:grid;place-items:center;color:var(--mu);font-size:13px;text-align:center;position:relative;padding:12px}
+.vf.on{border:1px solid var(--ok);box-shadow:0 0 30px rgba(70,224,160,.25)}
+.vf i{position:absolute;top:12px;right:12px;width:9px;height:9px;border-radius:50%;background:#5b6788}.vf.on i{background:var(--ok);animation:br 1.4s infinite}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:8px 8px 8px 16px;border-radius:20px;background:var(--panel);border:1px solid var(--edge);margin:0 8px 10px 0;font-size:14px}
+.chip button{color:var(--mu);width:22px;height:22px;border-radius:50%}.chip button:hover{background:var(--edge);color:var(--tx)}
+.na{color:var(--mu);font-size:13.5px;border:1px dashed var(--edge);border-radius:16px;padding:14px 16px;margin-top:14px}
+input[type=range]{accent-color:var(--blue);width:130px}
+#toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,16px);background:var(--panel);border:1px solid var(--edge);padding:9px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;font-size:14px;z-index:30}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:820px){#app{grid-template-columns:1fr;grid-template-rows:1fr auto}#rail{order:2;flex-direction:row;overflow-x:auto;padding:8px;border:0;border-top:1px solid var(--edge);gap:2px}#rail .mk,.sp{display:none}.nb{flex:none}.nb[aria-current=page]::before{display:none}#top,#view,#dock{padding-left:16px;padding-right:16px}#top h1{font-size:23px}.st{display:none}.home{grid-template-columns:1fr;gap:24px;height:auto}.cam{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body data-s="idle">
+<div id="app">
+  <nav id="rail" aria-label="Sections"><div class="mk" id="mk"></div></nav>
+  <div id="main">
+    <header id="top">
+      <div><h1 id="hi">Good evening</h1><p id="sub">Everything is running on this computer.</p></div><div class="g"></div>
+      <div class="st"><b></b><span id="stx">Online · ready</span></div>
+      <button class="wb" id="tray" aria-label="Hide to tray" title="Hide to tray"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button class="wb" id="quit" aria-label="Exit NEO" title="Exit NEO"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <main id="view"></main>
+    <div id="dock"><form id="f" autocomplete="off"><input id="q" placeholder="Ask NEO to do something… (press / to type)" aria-label="Ask NEO"><button type="button" class="rb snd" id="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="rb mic" id="mic" aria-label="Talk to NEO"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></form></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+var $=function(i){return document.getElementById(i)},B=document.body;
+var IC={home:'<path d="M4 11l8-7 8 7v9H4z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',voice:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/>',sys:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',apps:'<rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/>',files:'<path d="M3 6h7l2 2h9v11H3z"/>',hand:'<path d="M8 13V6a1.5 1.5 0 013 0v5m0-6a1.5 1.5 0 013 0v6m0-4a1.5 1.5 0 013 0v7a6 6 0 01-6 6c-3 0-4-2-6-5l-1-3a1.5 1.5 0 012-1l2 2"/>',mem:'<path d="M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10zM9 20h6"/>',plug:'<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 01-12 0zM12 18v3"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/>',hist:'<path d="M4 12a8 8 0 108-8M4 4v5h5M12 8v5l3 2"/>'};
+function ic(k){return '<svg class="i" viewBox="0 0 24 24">'+IC[k]+'</svg>'}
+var NAV=[['home','Home'],['chat','Chat'],['voice','Voice'],['sys','System'],['apps','Apps'],['files','Files'],['hand','Gestures'],['mem','Memory'],['plug','Skills'],['hist','Activity']];
+function orb(){return '<svg class="nm" viewBox="0 0 200 200"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4de4ff"/><stop offset="1" stop-color="#3a6dff"/></linearGradient><radialGradient id="gc" cx=".35" cy=".3"><stop offset="0" stop-color="#9af3ff"/><stop offset=".55" stop-color="#3a6dff"/><stop offset="1" stop-color="#0d2a9a"/></radialGradient></defs><circle class="tk" cx="100" cy="100" r="95" fill="none" stroke="#4de4ff" stroke-opacity=".35" stroke-width="5" stroke-dasharray="1.4 8.55"/><circle class="rip" cx="100" cy="100" r="46" fill="none" stroke="#4de4ff" stroke-width="1.5"/><circle class="rip" cx="100" cy="100" r="46" fill="none" stroke="#4de4ff" stroke-width="1.5"/><g class="l2"><rect x="36" y="36" width="128" height="128" rx="32" fill="none" stroke="url(#gg)" stroke-width="1.2" opacity=".5" transform="rotate(45 100 100)"/></g><g class="l1"><rect x="46" y="46" width="108" height="108" rx="28" fill="none" stroke="url(#gg)" stroke-width="2"/></g><circle class="arc" cx="100" cy="100" r="76" fill="none" stroke="#4de4ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="90 390"/><g class="orbit"><circle cx="100" cy="14" r="9" fill="#4de4ff" opacity=".18"/><circle cx="100" cy="14" r="4" fill="#4de4ff"/></g><g class="core"><circle cx="100" cy="100" r="38" fill="url(#gc)"/><ellipse cx="87" cy="79" rx="16" ry="8" fill="#fff" opacity=".22" transform="rotate(-25 87 79)"/><g class="eyes"><rect class="eye" x="82" y="90" width="9" height="17" rx="4.5" fill="#fff"/><rect class="eye" x="109" y="90" width="9" height="17" rx="4.5" fill="#fff"/></g><path class="mouth" d="M89 118 Q100 126 111 118" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></svg>'}
+function orbOld(){return '<svg class="nm" viewBox="0 0 200 200"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4de4ff"/><stop offset="1" stop-color="#3a6dff"/></linearGradient><radialGradient id="gc" cx=".35" cy=".3"><stop offset="0" stop-color="#9af3ff"/><stop offset=".55" stop-color="#3a6dff"/><stop offset="1" stop-color="#0d2a9a"/></radialGradient></defs><circle class="rip" cx="100" cy="100" r="62" fill="none" stroke="#4de4ff" stroke-width="1.5"/><circle class="rip" cx="100" cy="100" r="62" fill="none" stroke="#4de4ff" stroke-width="1.5"/><g class="l2"><rect x="30" y="30" width="140" height="140" rx="34" fill="none" stroke="url(#gg)" stroke-width="1.2" opacity=".5" transform="rotate(45 100 100)"/></g><g class="l1"><rect x="40" y="40" width="120" height="120" rx="30" fill="none" stroke="url(#gg)" stroke-width="2"/></g><circle class="arc" cx="100" cy="100" r="76" fill="none" stroke="#4de4ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="90 390"/><circle class="core" cx="100" cy="100" r="34" fill="url(#gc)"/><rect x="90" y="90" width="20" height="20" rx="5" fill="none" stroke="#fff" stroke-width="3" transform="rotate(45 100 100)"/></svg>'}
+$('mk').innerHTML=orb();
+$('rail').insertAdjacentHTML('beforeend',NAV.map(function(n){return '<button class="nb" data-v="'+n[0]+'">'+ic(n[0])+n[1]+'</button>'}).join('')+'<div class="sp"></div><button class="nb" data-v="set">'+ic('set')+'Settings</button>');
+var LB={idle:'NEO · ready',listening:'Listening…',thinking:'Thinking…',speaking:'Speaking…',working:'Working…',offline:'NEO · offline'},SAY={idle:'I’m here.',listening:'I’m listening.',thinking:'Let me think.',speaking:'Here’s what I found.',working:'Working on it.',offline:'No connection.'};
+var ST=['idle','listening','thinking','speaking','working','offline'],tm=[];
+function setS(s){if(s==='idle'&&B.dataset.s==='speaking')hop();B.dataset.s=s;$('stx').textContent=LB[s];var y=$('say');if(y)y.textContent=SAY[s];document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s)});waveRun(s==='listening'||s==='speaking')}
+function toast(t){var e=$('toast');e.textContent=t;e.className='on';clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=''},1800)}
+var H=[];
+function log(t){H.unshift([t,'just now']);}
+var MEM=[];
+var MS=[];
+var D={cpu:Array(30).fill(0),ram:Array(30).fill(0),gpu:Array(30).fill(0)}
+function spark(a){var p=a.map(function(v,i){return (i*100/29).toFixed(1)+','+(36-v*.34).toFixed(1)}).join(' ');return '<svg class="sk" viewBox="0 0 100 36" preserveAspectRatio="none"><polyline points="'+p+'" fill="none" stroke="#4de4ff" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>'}
+function meters(big){return [['cpu','Processor'],['ram','Memory'],['gpu','Graphics']].map(function(k){var v=D[k[0]][29]|0;return '<div class="m"><span>'+k[1]+'</span><span data-sp="'+k[0]+'">'+spark(D[k[0]])+'</span><b data-val="'+k[0]+'">'+v+'%</b></div>'}).join('')}
+function sw(l,s,on,id){return '<div class="row"><div>'+l+'<small>'+s+'</small></div><button class="sw" role="switch" aria-checked="'+on+'" aria-label="'+l+'" data-t="'+(id||'')+'"></button></div>'}
+function sec(h,p,b){return '<div class="sec"><h2 style="font:700 26px var(--d);letter-spacing:-.4px;margin:0 0 4px">'+h+'</h2><p class="l">'+p+'</p>'+b+'</div>'}
+var V={
+home:function(){return '<div class="home"><div class="stage"><div class="orb" id="orb">'+orb()+'</div><div class="say" id="say">'+SAY[B.dataset.s]+'</div><div class="sug">'+['Open VS Code','Find my invoices','What’s on today?'].map(function(s){return '<button data-ask="'+s+'">'+s+'</button>'}).join('')+'</div></div><div class="side"><div><h2>Quick actions</h2><div class="qa">'+[['voice','Voice'],['apps','Apps'],['files','Files'],['hand','Gestures'],['mem','Memory'],['set','Settings']].map(function(q){return '<button data-v="'+q[0]+'"><span>'+ic(q[0])+'</span>'+q[1]+'</button>'}).join('')+'</div></div><div><h2>This computer</h2>'+meters()+'</div><div><h2>Recently</h2><ul class="tl">'+H.slice(0,4).map(function(h){return '<li>'+h[0]+'<small>'+h[1]+'</small></li>'}).join('')+'</ul></div></div></div>'},
+chat:function(){return '<div class="msgs">'+MS.map(function(m){return '<div class="msg '+m[1]+'">'+escapeHTML(m[0])+'</div>'}).join('')+'</div>'},
+voice:function(){return sec('Voice','Talk to NEO hands-free.',sw('Wake word','Say “Hey NEO” to start',true)+sw('Speak replies','NEO reads answers aloud',true)+'<div class="row"><div>Microphone<small>Default input device</small></div><button class="pl" data-t="mic">Test mic</button></div>')},
+sys:function(){return sec('This computer','Live usage. Updates every 2 seconds while this page is open.','<div class="big">'+meters()+'</div>')},
+apps:function(){return sec('Apps','Open anything with one tap, or just ask.','<div class="apps">'+['Chrome','VS Code','Spotify','Files','Notes','Calculator','Terminal','Settings'].map(function(a){return '<button data-app="'+a+'"><span>'+a[0]+'</span>'+a+'</button>'}).join('')+'</div>')},
+files:function(){return sec('Files','Find, sort and tidy your files.','<div class="row"><div>Find a file<small>By name or content</small></div><button class="pl" data-t="Search">Search</button></div><div class="row"><div>Tidy Downloads<small>Preview before anything moves</small></div><button class="pl" data-t="Preview">Preview</button></div><div class="row"><div>Recent files<small>Last 10 you opened</small></div><button class="pl" data-t="Recent">Show</button></div>')},
+hand:function(){return sec('Gestures','Control the screen with your hand. The camera stays off until you turn this on.','<div class="cam"><div class="vf" id="vf"><i></i><span id="vt">Camera is off.<br>No video is processed.</span></div><div>'+sw('Gesture mode','Starts the camera',false,'cam')+'<div class="row"><div>Sensitivity<small>How far your hand must move</small></div><input type="range" aria-label="Sensitivity" min="1" max="10" value="5"></div><div class="row"><div>Smoothing<small>Steadier cursor</small></div><input type="range" aria-label="Smoothing" min="1" max="10" value="6"></div><div class="row"><div>Open palm · Point · Pinch<small>Show or hide · move · select</small></div><button class="pl" data-t="Calibrate">Calibrate</button></div></div></div>')},
+mem:function(){return sec('Memory','What NEO remembers about you. Remove anything you want.',MEM.map(function(m,i){return '<span class="chip">'+m+'<button data-del="'+i+'" aria-label="Forget '+m+'">×</button></span>'}).join('')+(MEM.length?'':'<div class="na">Nothing saved yet. Tell NEO “remember that…” to add something.</div>'))},
+plug:function(){return sec('Skills','Add abilities to NEO.',sw('Weather','Installed',true)+sw('Calendar','Installed',false)+'<div class="na">Browsing and installing new skills isn’t available yet.</div>')},
+hist:function(){return sec('Activity','Everything NEO has done today.','<ul class="tl">'+H.map(function(h){return '<li>'+h[0]+'<small>'+h[1]+'</small></li>'}).join('')+'</ul>')},
+set:function(){return sec('Settings','Make NEO feel right on your computer.',sw('Always on top','Keep NEO above other windows',false)+sw('Start with Windows','Open NEO when you sign in',false)+sw('Reduce motion','Calmer animations',false)+'<div class="row"><div>Theme<small>Dark or light</small></div><button class="pl" data-t="theme">Switch</button></div><div class="row"><div>Window position<small>Return NEO to the default spot</small></div><button class="pl" data-t="Reset">Reset</button></div>')}};
+var cur='home',iv;
+function go(v){cur=v;clearInterval(iv);$('view').innerHTML=V[v]();if(v==='home')addEq();document.querySelectorAll('.nb').forEach(function(b){if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('view').scrollTop=1e5*(v==='chat');if(v==='home'||v==='sys')iv=setInterval(tick,2000);if(v==='home')waveRun(B.dataset.s==='listening'||B.dataset.s==='speaking')}
+function tick(){window.neoRefreshTelemetry()}
+function addEq(){var s=document.querySelector('#orb svg'),h='<g class="eq">';if(!s)return;for(var i=0;i<48;i++)h+='<line x1="100" y1="-4" x2="100" y2="-8" transform="rotate('+i*7.5+' 100 100)" stroke="#4de4ff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>';s.insertAdjacentHTML('afterbegin',h+'</g>')}
+var wt;function waveRun(on){clearInterval(wt);var s=document.querySelectorAll('#orb .eq line');if(!s.length)return;if(!on){s.forEach(function(l){l.setAttribute('y2',-8)});return}var p=0;wt=setInterval(function(){p+=.5;s.forEach(function(l,i){l.setAttribute('y2',-8-Math.abs(Math.sin(i*.45+p))*16*(.4+Math.random()*.6))})},110)}
+document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var d=t.dataset;
+if(d.v)return go(d.v);
+if(d.ask)return say(d.ask);
+if(d.s&&t.closest('.seg')){tm.forEach(clearTimeout);return setS(d.s)}
+if(d.app){log('Opened '+d.app);return toast('Opening '+d.app+'…')}
+if(d.del!==undefined){log('Forgot a memory');MEM.splice(+d.del,1);return go('mem')}
+if(t.classList.contains('sw')){var on=t.getAttribute('aria-checked')!=='true';t.setAttribute('aria-checked',on);if(d.t==='cam'){$('vf').className='vf'+(on?' on':'');$('vt').innerHTML=on?'<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#46e0a0" stroke-width="2" stroke-linecap="round"><circle cx="32" cy="42" r="12"/><path d="M22 34L16 18M28 31L26 12M36 31L38 12M42 34L48 18M20 44L9 40"/></svg><br>Camera on · tracking hand':'Camera is off.<br>No video is processed.';log('Gestures '+(on?'on':'off'))}return toast(on?'Turned on':'Turned off')}
+if(d.t==='theme'){var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='light'?'dark':'light');return}
+if(d.t==='Reset')return toast('Window position reset');
+if(d.t==='mic')return talk();
+if(d.t)toast(d.t+' isn’t connected in this preview')});
+function say(q){window.neoAsk(q)}function escapeHTML(x){return String(x).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]})}
+function talk(){window.neoVoiceToggle()}
+$('mic').onclick=talk;
+$('f').onsubmit=function(e){e.preventDefault();var q=$('q').value.trim().replace(/</g,'&lt;');if(!q)return;$('q').value='';say(q)};
+$('send').onclick=function(){$('f').onsubmit({preventDefault:function(){}})};
+$('tray').onclick=function(){toast('NEO would hide to the tray')};
+$('quit').onclick=function(){setS('offline');toast('NEO would exit here')};
+var h=new Date().getHours();$('hi').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', JSPARKS';
+document.addEventListener('visibilitychange',function(){B.classList.toggle('pz',document.hidden)});
+document.addEventListener('keydown',function(e){if((e.key==='/'||(e.key==='k'&&(e.ctrlKey||e.metaKey)))&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.addEventListener('pointermove',function(e){var o=$('orb');if(o)o.style.transform='translate('+((e.clientX/innerWidth-.5)*16)+'px,'+((e.clientY/innerHeight-.5)*16)+'px)'});
+$('sub').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+' · everything is running on this computer';
+document.addEventListener('pointermove',function(e){var o=$('orb');if(!o)return;var r=o.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/innerWidth*2.4,y=(e.clientY-r.top-r.height/2)/innerHeight*2.4;o.style.setProperty('--gx',Math.max(-1,Math.min(1,x)));o.style.setProperty('--gy',Math.max(-1,Math.min(1,y)))});
+$('view').addEventListener('click',function(e){if(e.target.closest('#orb'))talk()});
+var last=Date.now();
+function hop(){var o=$('orb');if(!o)return;o.classList.remove('hop');void o.offsetWidth;o.classList.add('hop')}
+function sleepUI(on){var y=$('say');if(y)y.textContent=on?'Zzz… move the mouse to wake me.':SAY[B.dataset.s]}
+if(h>=23||h<5)SAY.idle='Still up? I’m here.';
+document.addEventListener('pointermove',function(){last=Date.now();if(B.dataset.m==='sleep'){delete B.dataset.m;sleepUI(false);hop()}},{passive:true});
+document.addEventListener('keydown',function(){last=Date.now();if(B.dataset.m==='sleep'){delete B.dataset.m;sleepUI(false);hop()}});
+function beat(){setTimeout(function(){var o=$('orb');if(!document.hidden&&o&&B.dataset.s==='idle'&&!B.dataset.m){if(Date.now()-last>45000){B.dataset.m='sleep';sleepUI(true)}else if(Math.random()<.7){if(Math.random()<.5){o.classList.add('wink');setTimeout(function(){o.classList.remove('wink')},420)}else hop()}}beat()},6000+Math.random()*6000)}
+beat();
+go('home');
+</script>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script><script src="neo-bridge.js"></script></body>
+</html>

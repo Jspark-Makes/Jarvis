@@ -100,7 +100,7 @@ def write_env(values: dict[str, str], *, force: bool) -> list[str]:
     elif ENV_EXAMPLE.exists():
         lines = ENV_EXAMPLE.read_text(encoding="utf-8").splitlines()
     else:
-        lines = ["# JARVIS NEXUS secrets. Never commit this file."]
+        lines = ["# NEO secrets. Never commit this file."]
 
     pending = dict(to_write)
     out: list[str] = []
