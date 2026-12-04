@@ -1,5 +1,22 @@
 # JARVIS Changelog
 
+## 2026-12-01 — 0.1.22-beta
+
+- Restore the Gemini microphone after offline push-to-talk finishes or fails.
+
+## 2026-11-29 — 0.1.21-beta
+
+- Enable Windows sign-in startup automatically from the installer.
+- Register the installed app directly so startup settings can still enable or
+  disable it after installation.
+
+## 2026-11-29 — 0.1.20-beta
+
+- Introduce the new NEO dashboard and floating companion styling with the
+  supplied NEO brand mark and live controls connected to existing features.
+- Keep the command dock wired to real chat, voice, and gesture actions.
+- Package this preview under the visible name Neo (Beta).
+
 ## 2026-11-29 — 0.1.19
 
 - Keep the first streamed answer visible immediately while limiting repeated full-message redraws to 25 per second and flushing the complete answer at the end.

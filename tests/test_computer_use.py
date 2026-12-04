@@ -18,6 +18,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from core import confirm
@@ -51,6 +52,30 @@ class SandboxCase(unittest.TestCase):
         for p in self.patches:
             p.stop()
         self.tmp.cleanup()
+
+
+class SharedComputerRouterTests(unittest.TestCase):
+    def test_router_prompt_is_text_only_and_obeys_local_only(self):
+        from core.features.computer_use import desktop
+
+        class StubRouter:
+            request = None
+
+            def complete(self, request):
+                self.request = request
+                return SimpleNamespace(
+                    text='{"observation":"Buttons visible","plan":"Open the requested panel.",'
+                         '"action":{"type":"click","target":2,"reason":"Open panel"}}',
+                    provider="gemini", model="fast", latency_s=0.2,
+                )
+
+        router = StubRouter()
+        decision = desktop._ask_router(router, "USER TASK: open panel", local_only=True)
+
+        self.assertEqual(decision["action"]["target"], 2)
+        self.assertEqual(router.request.privacy, "local_only")
+        self.assertFalse(router.request.images)
+        self.assertNotIn("Screenshot", router.request.prompt_text())
 
 
 class PathContainmentTests(SandboxCase):

@@ -61,7 +61,7 @@ class SceneSpecTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_scene(scene)
 
-    def test_generated_json_is_validated_and_router_prefers_local(self) -> None:
+    def test_generated_json_is_validated_and_router_allows_cloud(self) -> None:
         scene = demo_scene("plant-cell")
         router = RouterStub("```json\n" + json.dumps(scene) + "\n```")
 
@@ -70,7 +70,7 @@ class SceneSpecTests(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertEqual(result["scene"], scene)
         self.assertEqual(result["provider"], "ollama")
-        self.assertEqual(router.request.privacy, "prefer_local")
+        self.assertEqual(router.request.privacy, "any")
 
     def test_model_output_with_unbounded_geometry_is_rejected(self) -> None:
         scene = demo_scene("cpu-architecture")
@@ -114,12 +114,12 @@ class SceneSpecTests(unittest.TestCase):
         self.assertIn("Simplified educational model", scene["notes"])
         self.assertNotIn("script", scene)
 
-    def test_follow_up_is_contextual_and_prefers_local(self) -> None:
+    def test_follow_up_is_contextual_and_allows_cloud_routing(self) -> None:
         router = RouterStub("It moves instructions between the CPU and memory.")
         result = answer_component("CPU", "Memory interface", "Moves data.", "What does it do?", router)
 
         self.assertEqual(result["answer"], router.text)
-        self.assertEqual(router.request.privacy, "prefer_local")
+        self.assertEqual(router.request.privacy, "any")
         self.assertIn("Memory interface", router.request.messages[0].content)
 
     def test_nexus_route_serves_reviewed_demo(self) -> None:
@@ -135,6 +135,21 @@ class SceneSpecTests(unittest.TestCase):
             result = api.route("3d.generate", {"topic": "CPU"})
         self.assertFalse(result["ok"])
         self.assertIn("all models unavailable", result["error"])
+
+    def test_nexus_scene_generation_uses_the_configured_shared_router(self):
+        api = NexusAPI(push=None)
+        router = object()
+        with patch.object(api.chat, "_settings_and_preferences",
+                          return_value=(None, {"mode": "automatic"})), \
+                patch.object(api.chat._monitor, "online", return_value=True), \
+                patch.object(api.chat, "_router", return_value=router) as make_router, \
+                patch("jarvis_core.education.scene_spec.generate_scene",
+                      return_value={"ok": True, "provider": "gemini"}) as generate:
+            result = api.route("3d.generate", {"topic": "CPU"})
+
+        self.assertEqual(result["provider"], "gemini")
+        make_router.assert_called_once_with(True, "automatic", {"mode": "automatic"})
+        generate.assert_called_once_with("CPU", router=router)
 
 
 if __name__ == "__main__":

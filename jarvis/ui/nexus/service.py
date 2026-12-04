@@ -541,6 +541,24 @@ class _Chat:
         self._router_cache_at = time.monotonic()
         return self._router_cache
 
+    def _task_router(self, local_only: bool = False):
+        """Use the chat provider order for non-streaming feature requests too."""
+        from intelligence.types import RoutingError
+
+        _settings, prefs = self._settings_and_preferences()
+        mode = str(prefs.get("mode") or "automatic")
+        if mode not in ("automatic", "ollama", "gemini", "nvidia"):
+            mode = "automatic"
+        if local_only:
+            mode = "ollama"
+        online = False if local_only else self._monitor.online()
+        if mode in ("gemini", "nvidia") and not online:
+            raise RoutingError(f"{mode.title()} mode requires an internet connection.")
+        route_online = online
+        if mode == "automatic" and online and time.monotonic() < self._gemini_blocked_until:
+            route_online = False
+        return self._router(route_online, mode, prefs)
+
     def invalidate_router(self) -> None:
         self._router_cache_key = None
         self._router_cache = None
@@ -582,9 +600,15 @@ class _Chat:
                 self._emit("jarvis.state", {"state": "SPEAKING"})
                 return {"ok": True, "reply": music_reply, "provider": "local-command"}
             try:
-                from core.features.computer_use.desktop import route_command
-                computer_reply = route_command(
-                    text, on_update=lambda event: self._emit("computer.progress", event))
+                from core.features.computer_use import desktop
+                if desktop.is_computer_use_request(text):
+                    local_only = bool(payload.get("local_only"))
+                    router = self._task_router(local_only=local_only)
+                    computer_reply = desktop.route_command(
+                        text, router=router, local_only=local_only,
+                        on_update=lambda event: self._emit("computer.progress", event))
+                else:
+                    computer_reply = None
             except Exception as exc:
                 computer_reply = f"Computer Use stopped safely: {exc}"
             if computer_reply:
@@ -592,7 +616,7 @@ class _Chat:
                                      {"role": "assistant", "text": computer_reply}))
                 self._emit("chat.delta", {"text": computer_reply, "replace": True})
                 self._emit("jarvis.state", {"state": "SPEAKING"})
-                return {"ok": True, "reply": computer_reply, "provider": "local-computer-use"}
+                return {"ok": True, "reply": computer_reply, "provider": "computer-use"}
         with self._send_lock:
             local_only = bool(payload.get("local_only"))
             if local_only:
@@ -1360,13 +1384,19 @@ class NexusAPI:
                 def progress(event: dict) -> None:
                     if self._push:
                         self._push("computer.progress", event)
-                result = desktop.run(task, window_title=str(data.get("window") or ""), on_update=progress)
+                try:
+                    router = self.chat._task_router(local_only=bool(data.get("local_only")))
+                except Exception as exc:
+                    return {"ok": False, "error": str(exc)}
+                result = desktop.run(task, window_title=str(data.get("window") or ""),
+                                     on_update=progress, router=router,
+                                     local_only=bool(data.get("local_only")))
                 if self._push:
                     self._push("computer.finished", result)
                 return result
             if sub == "cancel":
                 desktop.cancel()
-                return {"ok": True, "message": "Computer Use will stop after its current local model step."}
+                return {"ok": True, "message": "Computer Use will stop after its current planning step."}
             return {"ok": False, "error": f"Unknown Computer Use command: {sub}"}
         if method.startswith("sandbox."):
             from core import sandbox_manager
@@ -1556,17 +1586,22 @@ class NexusAPI:
             from jarvis_core.education.scene_spec import generate_scene
             from intelligence.types import RoutingError
             try:
-                return generate_scene(payload.get("topic"))
+                return generate_scene(payload.get("topic"), router=self.chat._task_router())
             except (RoutingError, ValueError) as exc:
                 # Invalid/truncated model output and provider outages are
                 # ordinary generation failures, not high-severity UI crashes.
                 return {"ok": False, "error": str(exc)}
         if method == "3d.ask":
             from jarvis_core.education.scene_spec import answer_component
-            return answer_component(
-                payload.get("topic"), payload.get("component"),
-                payload.get("description"), payload.get("question"),
-            )
+            from intelligence.types import RoutingError
+            try:
+                return answer_component(
+                    payload.get("topic"), payload.get("component"),
+                    payload.get("description"), payload.get("question"),
+                    router=self.chat._task_router(),
+                )
+            except (RoutingError, ValueError) as exc:
+                return {"ok": False, "error": str(exc)}
         if method == "memory.list":
             return self._memory_list(payload)
         if method == "memory.add":

@@ -10,8 +10,9 @@ Item {
     readonly property color ink: "#F3F7FF"
     readonly property color mutedInk: "#99A6BA"
     readonly property color accent: py ? py.accent : "#52D8F5"
-    readonly property color panel: "#10141D"
-    readonly property color panelRaised: "#171D29"
+    readonly property color violet: "#7954D8"
+    readonly property color panel: "#10152A"
+    readonly property color panelRaised: "#171D38"
     readonly property int mode: py ? py.companionState : 0
     readonly property bool expanded: mode === 2
     readonly property bool musicOpen: py ? py.musicOpen : false
@@ -30,6 +31,12 @@ Item {
         const message = (field.text || "").trim()
         if (!message) return
         field.text = ""
+        py.sendChat(message)
+    }
+    function submitGlance() {
+        const message = (glanceField.text || "").trim()
+        if (!message) return
+        glanceField.text = ""
         py.sendChat(message)
     }
 
@@ -56,9 +63,9 @@ Item {
         radius: root.expanded ? 24 : (root.mode === 0 ? 30 : 38)
         antialiasing: true
         gradient: Gradient {
-            GradientStop { position: 0.0; color: root.expanded ? "#171B27" : "#161A24" }
-            GradientStop { position: 0.52; color: "#0C1018" }
-            GradientStop { position: 1.0; color: "#090C12" }
+            GradientStop { position: 0.0; color: root.expanded ? "#1B2340" : "#1B2040" }
+            GradientStop { position: 0.52; color: "#10152A" }
+            GradientStop { position: 1.0; color: "#090B18" }
         }
         border.width: 1
         border.color: root.notificationOpen ? "#EFB862"
@@ -109,15 +116,17 @@ Item {
             visible: root.mode === 0 && !root.notificationOpen
             Rectangle {
                 width: 48; height: 48; radius: 17; anchors.centerIn: parent
+                clip: true
                 gradient: Gradient {
-                    GradientStop { position: 0; color: "#283A59" }
-                    GradientStop { position: 1; color: "#111927" }
+                    GradientStop { position: 0; color: "#263B69" }
+                    GradientStop { position: 1; color: "#10152A" }
                 }
                 border.color: Qt.rgba(root.accent.r, root.accent.g, root.accent.b, .62)
-                Text {
-                    anchors.centerIn: parent; text: "N"
-                    color: root.ink; font.family: "Segoe UI Variable Display"
-                    font.pixelSize: 28; font.weight: Font.DemiBold
+                Image {
+                    anchors.fill: parent
+                    source: Qt.resolvedUrl("assets/neo-icon.png")
+                    fillMode: Image.PreserveAspectFit
+                    smooth: true
                 }
             }
             Rectangle {
@@ -126,7 +135,7 @@ Item {
                 anchors.rightMargin: 7; anchors.bottomMargin: 7
                 color: py && py.stateWord === "ERROR" ? "#F07887"
                      : py && py.muted ? "#788395" : root.accent
-                border.width: 2; border.color: "#0B0E14"
+                border.width: 2; border.color: "#090B18"
             }
         }
 
@@ -134,22 +143,44 @@ Item {
         // VYNEX track is confirmed; no synthetic player state is shown.
         Row {
             id: glance
-            anchors.fill: parent
+            anchors.top: parent.top
+            anchors.left: parent.left; anchors.right: parent.right
+            height: root.expanded ? 68 : parent.height
             anchors.leftMargin: 14; anchors.rightMargin: 14
             spacing: 10
-            visible: root.mode === 1 && !root.notificationOpen
+            visible: (root.mode === 1 || root.expanded)
+                     && !root.notificationOpen && !root.musicOpen
             opacity: visible ? 1 : 0
             Behavior on opacity { enabled: root.motion; NumberAnimation { duration: 130 } }
 
-            Rectangle {
-                width: 38; height: 38; radius: 13
-                anchors.verticalCenter: parent.verticalCenter
-                gradient: Gradient {
-                    GradientStop { position: 0; color: "#233653" }
-                    GradientStop { position: 1; color: "#111825" }
+            Item {
+                width: 42; height: 42; anchors.verticalCenter: parent.verticalCenter
+                Rectangle {
+                    width: 38; height: 38; radius: 13; anchors.centerIn: parent
+                    clip: true
+                    gradient: Gradient {
+                        GradientStop { position: 0; color: "#263B69" }
+                        GradientStop { position: 1; color: "#10152A" }
+                    }
+                    border.color: Qt.rgba(root.accent.r, root.accent.g, root.accent.b, .42)
+                    Image {
+                        anchors.fill: parent
+                        source: Qt.resolvedUrl("assets/neo-icon.png")
+                        fillMode: Image.PreserveAspectFit
+                        smooth: true
+                    }
                 }
-                border.color: Qt.rgba(root.accent.r, root.accent.g, root.accent.b, .42)
-                Text { anchors.centerIn: parent; text: "N"; color: root.ink; font.pixelSize: 21; font.weight: Font.DemiBold }
+                Item {
+                    anchors.fill: parent
+                    RotationAnimation on rotation {
+                        from: 0; to: 360; duration: 10000
+                        loops: Animation.Infinite; running: root.motion
+                    }
+                    Rectangle {
+                        x: parent.width / 2 - width / 2; y: 0
+                        width: 4; height: 4; radius: 2; color: root.accent
+                    }
+                }
             }
             Rectangle { width: 1; height: 34; anchors.verticalCenter: parent.verticalCenter; color: "#313847" }
 
@@ -167,19 +198,35 @@ Item {
             }
 
             Column {
-                width: root.musicReady ? 142 : (py && py.pending ? 112 : 132)
+                width: 220
                 anchors.verticalCenter: parent.verticalCenter; spacing: 3
                 Text {
                     width: parent.width; elide: Text.ElideRight
-                    text: root.musicReady ? (py.musicTitle || "Now playing") : "NEO"
+                    text: root.musicReady ? (py.musicTitle || "Now playing")
+                                          : "NEO · " + (py ? py.statusText : "online")
                     color: root.ink; font.family: "Segoe UI"; font.pixelSize: 12; font.weight: Font.DemiBold
                 }
                 Text {
+                    id: glanceSubtitle
                     width: parent.width; elide: Text.ElideRight
                     text: root.musicReady ? (py.musicArtist || "VYNEX")
-                         : (py ? py.statusText : "Ready")
+                         : "Ask NEO anything…"
                     color: root.musicReady ? root.accent : root.mutedInk
                     font.family: "Segoe UI"; font.pixelSize: 10
+                    visible: root.musicReady ||
+                             (glanceField.text === "" && !glanceField.activeFocus)
+                }
+                TextInput {
+                    id: glanceField
+                    width: parent.width; height: 19
+                    visible: !root.musicReady
+                    color: root.ink; selectionColor: root.accent
+                    font.family: "Segoe UI"; font.pixelSize: 11
+                    selectByMouse: true; clip: true
+                    verticalAlignment: TextInput.AlignVCenter
+                    Keys.onReturnPressed: root.submitGlance()
+                    Keys.onEnterPressed: root.submitGlance()
+                    Keys.onEscapePressed: py.collapse()
                 }
             }
 
@@ -193,8 +240,8 @@ Item {
                 width: py && py.pending ? 28 : 42
             }
 
-            Item { width: Math.max(0, parent.width - 38 - 1 - (root.musicReady ? 42 : 0) -
-                                   (root.musicReady ? 142 : (py && py.pending ? 112 : 132)) -
+            Item { width: Math.max(0, parent.width - 42 - 1 -
+                                   (root.musicReady ? 42 : 0) - 220 -
                                    (root.musicReady ? 0 : (py && py.pending ? 28 : 42)) -
                                    34 - (py && py.pending ? 30 : 0) - 30 -
                                    (py && py.pending ? 70 : 60)); height: 1 }
@@ -217,11 +264,6 @@ Item {
                 onActivated: py.toggleExpanded()
             }
 
-            MouseArea {
-                anchors.fill: parent
-                z: -1
-                onClicked: root.musicReady ? py.openMusic() : py.toggleExpanded()
-            }
         }
 
         // Notification capsule remains a real confirmation affordance.
@@ -234,7 +276,7 @@ Item {
                 Text { width: parent.width; text: py ? py.notifTitle : "Approval required"; color: "#FFD18C"; font.pixelSize: 12; font.weight: Font.DemiBold; elide: Text.ElideRight }
                 Text { width: parent.width; text: py ? py.notifDetail : "Open NEO to review"; color: root.mutedInk; font.pixelSize: 10; elide: Text.ElideRight }
             }
-            MouseArea { anchors.fill: parent; onClicked: py.menuAction("window") }
+            TapHandler { onTapped: py.menuAction("window") }
         }
     }
 
@@ -242,6 +284,7 @@ Item {
     Item {
         id: assistantDeck
         anchors.fill: parent
+        anchors.topMargin: 72
         visible: root.expanded && !root.musicOpen && !root.notificationOpen
         opacity: visible ? 1 : 0
         scale: visible ? 1 : .985
@@ -251,21 +294,25 @@ Item {
         Column {
             anchors.fill: parent; anchors.margins: 16; spacing: 10
 
-            Row {
-                width: parent.width; height: 44; spacing: 10
-                Rectangle {
-                    width: 40; height: 40; radius: 14; anchors.verticalCenter: parent.verticalCenter
-                    gradient: Gradient { GradientStop { position: 0; color: "#304264" } GradientStop { position: 1; color: "#121B2B" } }
-                    border.color: Qt.rgba(root.accent.r, root.accent.g, root.accent.b, .48)
-                    Text { anchors.centerIn: parent; text: "N"; color: root.ink; font.pixelSize: 22; font.weight: Font.DemiBold }
+            Flickable {
+                id: featureTabs
+                width: parent.width; height: 36
+                clip: true; flickableDirection: Flickable.HorizontalFlick
+                contentWidth: tabRow.implicitWidth; contentHeight: height
+                boundsBehavior: Flickable.StopAtBounds
+                Row {
+                    id: tabRow; spacing: 5
+                    ActionChip { label: "CHAT"; icon: "▤"; command: "chat"; onActivated: py.menuAction(command) }
+                    ActionChip { label: "VOICE"; icon: "〰"; command: "voice"; onActivated: py.menuAction(command) }
+                    ActionChip { label: "SYSTEM"; icon: "⌁"; command: "system"; onActivated: py.menuAction(command) }
+                    ActionChip { label: "APPS"; icon: "▦"; command: "apps"; onActivated: py.menuAction(command) }
+                    ActionChip { label: "FILES"; icon: "▰"; command: "files"; onActivated: py.menuAction(command) }
+                    ActionChip { label: "GESTURES"; icon: "✦"; command: "gestures"; onActivated: py.menuAction(command) }
+                    ActionChip { label: "MEMORY"; icon: "◉"; command: "memory"; onActivated: py.menuAction(command) }
+                    ActionChip { label: "SKILLS"; icon: "◇"; command: "skills"; onActivated: py.menuAction(command) }
+                    ActionChip { label: "SETTINGS"; icon: "⚙"; command: "settings"; onActivated: py.menuAction(command) }
+                    ActionChip { label: "ACTIVITY"; icon: "◷"; command: "activity"; onActivated: py.menuAction(command) }
                 }
-                Column {
-                    width: parent.width - 128; anchors.verticalCenter: parent.verticalCenter; spacing: 3
-                    Text { width: parent.width; text: py ? py.greeting : "NEO"; color: root.ink; font.family: "Segoe UI"; font.pixelSize: 14; font.weight: Font.DemiBold; elide: Text.ElideRight }
-                    Text { width: parent.width; text: py ? py.statusText : "READY"; color: root.accent; font.family: "Segoe UI"; font.pixelSize: 9; elide: Text.ElideRight }
-                }
-                RoundButton { width: 32; height: 32; anchors.verticalCenter: parent.verticalCenter; label: py && py.muted ? "OFF" : "MIC"; tint: py && py.muted ? "#EB7485" : root.accent; onActivated: py.toggleMic() }
-                RoundButton { width: 32; height: 32; anchors.verticalCenter: parent.verticalCenter; label: "⌄"; tint: root.mutedInk; onActivated: py.collapse() }
             }
 
             Rectangle {
@@ -283,7 +330,7 @@ Item {
             ListView {
                 id: chatList
                 width: parent.width
-                height: Math.max(90, parent.height - actions.height - 168)
+                height: Math.max(70, parent.height - actions.height - featureTabs.height - 147)
                 clip: true; spacing: 7
                 model: py ? py.chatMessages : []
                 onCountChanged: if (count > 0) positionViewAtEnd()
@@ -335,15 +382,11 @@ Item {
 
             Flow {
                 id: actions; width: parent.width; spacing: 6
-                ActionChip { label: "GESTURES"; icon: "✦"; command: "gestures"; onActivated: py.menuAction(command) }
                 ActionChip { label: "AGENTS"; icon: "◈"; command: "agents"; onActivated: py.menuAction(command) }
-                ActionChip { label: "SYSTEM"; icon: "◉"; command: "system"; onActivated: py.menuAction(command) }
                 ActionChip { label: "FLIGHTS"; icon: "⌁"; command: "flights"; onActivated: py.menuAction(command) }
                 ActionChip { label: "3D EXPLAIN"; icon: "◇"; command: "3d"; onActivated: py.menuAction(command) }
-                ActionChip { label: "TOOLS"; icon: "▦"; command: "tools"; onActivated: py.menuAction(command) }
-                ActionChip { label: "OPEN NEO"; icon: "↗"; command: "window"; onActivated: py.menuAction(command) }
                 ActionChip { label: py && py.pinned ? "PINNED" : "PIN"; icon: "⌖"; command: "pin"; onActivated: py.togglePin() }
-                ActionChip { label: "MORE"; icon: "•••"; command: "window"; onActivated: py.menuAction(command) }
+                ActionChip { label: "ALL FEATURES"; icon: "•••"; command: "window"; onActivated: py.menuAction(command) }
             }
         }
     }

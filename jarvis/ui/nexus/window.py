@@ -51,8 +51,7 @@ os.environ.setdefault("QTWEBENGINE_CHROMIUM_FLAGS",
 os.environ.setdefault("QT_QUICK_BACKEND", "software")
 
 from PySide6.QtCore import QObject, QRect, QSettings, QUrl, Qt, QTimer, Signal, Slot
-from PySide6.QtGui import (QBrush, QColor, QIcon, QPainter, QPainterPath,
-                           QPen, QPixmap)
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (QApplication, QMainWindow, QMenu, QMessageBox,
                                QSystemTrayIcon)
 from PySide6.QtWebChannel import QWebChannel
@@ -80,7 +79,7 @@ class TrayManager(QObject):
         self.window = window
         self.status = "CHECKING CONNECTION"
         self._icon = QSystemTrayIcon(self)
-        self._icon.setIcon(self._draw_icon("#8495a8"))
+        self._icon.setIcon(QIcon(str(BASE / "assets" / "neo-icon.png")))
         self._icon.activated.connect(self._activated)
         self._menu = QMenu()
         self._menu.addSection("Neo")
@@ -106,42 +105,8 @@ class TrayManager(QObject):
             self._icon.show()
         self._refresh_actions()
 
-    @staticmethod
-    def _draw_icon(color: str) -> QIcon:
-        pixmap = QPixmap(32, 32)
-        pixmap.fill(Qt.GlobalColor.transparent)
-        painter = QPainter(pixmap)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(QBrush(QColor("#07121a")))
-        painter.drawEllipse(2, 2, 28, 28)
-        painter.setBrush(Qt.BrushStyle.NoBrush)
-        painter.setPen(QPen(QColor(color), 2.2))
-        painter.drawEllipse(3, 3, 26, 26)
-        path = QPainterPath()
-        path.moveTo(20, 9)
-        path.lineTo(13, 9)
-        path.cubicTo(8, 9, 8, 16, 13, 16)
-        path.lineTo(18, 16)
-        path.cubicTo(23, 16, 23, 23, 18, 23)
-        path.lineTo(11, 23)
-        painter.setPen(QPen(QColor(color), 2.5, Qt.PenStyle.SolidLine,
-                            Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
-        painter.drawPath(path)
-        painter.end()
-        return QIcon(pixmap)
-
     def set_status(self, status: str, working: bool = False) -> None:
         self.status = str(status or "NO AI PROVIDER AVAILABLE")
-        if working:
-            color = "#ffb454"
-        elif self.status.startswith("ONLINE"):
-            color = "#3fe7ff"
-        elif "ERROR" in self.status or self.status.startswith("NO AI"):
-            color = "#ff6577"
-        else:
-            color = "#8495a8"
-        self._icon.setIcon(self._draw_icon(color))
         self._icon.setToolTip(f"Neo · {self.status}")
         self.status_action.setText(f"AI Provider Status · {self.status}")
 
@@ -304,6 +269,17 @@ class NexusBridge(QObject):
             if method == "ui.mute":
                 host.muted = not host.muted
                 return {"ok": True, "muted": host.muted}
+            if method == "ui.tray":
+                host._win.hide()
+                host._win._floating.show()
+                return {"ok": True}
+            if method == "ui.exit":
+                host._win.request_exit()
+                return {"ok": True}
+            if method == "ui.gestures":
+                host._win._floating.show()
+                host._win._floating.open_panel("gestures")
+                return {"ok": True}
             return {"ok": False, "error": f"Unknown UI call: {method}"}
         except Exception as exc:                          # noqa: BLE001
             return {"ok": False, "error": str(exc)}
@@ -392,7 +368,7 @@ class NexusWindow(QMainWindow):
         self._cam: Optional[CameraThread] = None
         self._push_events: list = []            # queued until the page is ready
 
-        self.setWindowTitle("Neo NEXUS")
+        self.setWindowTitle("Neo (Beta) — NEXUS")
         self._window_settings = QSettings("JarvisNexus", "workspace")
         screen = QApplication.primaryScreen()
         available = screen.availableGeometry() if screen else QRect(0, 0, 1280, 720)
@@ -411,7 +387,7 @@ class NexusWindow(QMainWindow):
                 available.y() + (available.height() - height) // 2,
                 width, height)
         try:
-            self.setWindowIcon(QIcon(str(BASE / "assets" / "nexus.png")))
+            self.setWindowIcon(QIcon(str(BASE / "assets" / "neo-icon.png")))
         except Exception:
             pass
         self._dark_titlebar()
